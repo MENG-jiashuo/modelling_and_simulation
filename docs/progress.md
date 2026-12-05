@@ -22,7 +22,8 @@
 - 原 `Henan_SDD/` 改名为 `docs/`，与 CLAUDE.md §3 一致（文档内容未改动）。
 - 新建 `src/`、`src/experiments/`、`notebooks/`、`figures/`、`results/`；`git init`（分支 `main`，仅本地，尚无 GitHub 远程仓库）。
 - `.gitignore` 排除 `.DS_Store`、个人课程练习 `wolfram/` 与日程页 `Modelling & Simulation 日程.html`。
-- 遗留：GitHub 远程仓库需组员自己创建后 `git remote add`；README（面向老师）在 T14 完成。
+- 远程仓库：https://github.com/MENG-jiashuo/modelling_and_simulation （2026-12-05 推送；Jerrold-jiale0623 为 collaborator）。
+- 遗留：README（面向老师）在 T14 完成。
 
 ---
 
@@ -145,7 +146,7 @@
 
 ## 下次从这里开始（2026-12-05 结束时）
 
-- **已完成**：T01、T02（本地仓库；GitHub 远程未建）、T03、T04、T08b（代码与结果已完成，但 tasks.md 无此 ID，未打勾）；notebook 01。
-- **卡在**：docs 升级到 v1.3（M1b/M5/E6/T08b/T11b）需要组员确认；GitHub 远程仓库需组员创建。
+- **已完成**：T01、T02（已推送到 GitHub：MENG-jiashuo/modelling_and_simulation）、T03、T04、T08b（代码与结果已完成，但 tasks.md 无此 ID，未打勾）；notebook 01。
+- **卡在**：docs 升级到 v1.3（M1b/M5/E6/T08b/T11b）需要组员确认。
 - **下一步**（12/6）：T05（自写 Euler/RK4 → `src/integrators.wl`，log-log 收敛斜率 1 与 4，Euler 稳定性 \|1 + λΔt\| < 1），T06（M2：共存平衡、入侵条件、相图），T07（M3：h = 0 退化，M3 有/无量纲数值等价），T11b（M5 Feigenbaum + Lyapunov，需先把 M5 写进 design.md）。
 - 基线参数下的 M3 预测（写在这里供 T07 对照，尚未计算）：x* = δ/(α − δq) = 0.2222，与 c 无关；c = 0.3 时猎物零增长线峰值 x_p = 0.1833 < x* → 预计共存平衡稳定；c = 0 时 x_p = 0.3333 > x* → 预计不稳定（极限环）。即"停止人为控制"在 M3 里可能把系统推过 Hopf 点。T07/T08 需用特征值与长时间积分验证，**不要先当结论写**。
