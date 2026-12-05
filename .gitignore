@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# 个人课程练习与日程，不属于本项目提交内容
+wolfram/
+Modelling & Simulation 日程.html
+
+# Mathematica 临时文件
+*.nb~
+*.mx
