@@ -109,7 +109,7 @@ Print["Predator persistence threshold c = 1 - delta/alpha = ", cThresh, " (u = "
 longRunM2[c_] := Module[{sol = solve2D[rhsM2Nondim[#, c, alB, deB] &, {x0B, y0B}, 4000., refOpts[]]}, Through[sol[4000.]]];
 Do[With[{st = longRunM2[c], th = If[alB (1 - c) > deB, {deB/alB, 1 - c - deB/alB}, {1 - c, 0.}]},
     recordM2["long-run state at c = " <> ToString[c], Max[Abs[st - th]] < 1.*^-6,
-      "state " <> ToString[st] <> " vs theory " <> ToString[th]]], {c, {0.85, 0.9}}];
+      "state " <> ToString[st, InputForm] <> " vs theory " <> ToString[th, InputForm]]], {c, {0.85, 0.9}}];
 exportCSV["T06_M2_invasion", {"c", "x_b", "theory_rate", "measured_rate"}, invTab];
 
 (* ================= 6. 图 ================= *)
