@@ -1,0 +1,7 @@
+"quantity","value"
+"Euler dt=0.5 tau x range tau 300-400","{0.10043, 0.414555}"
+"RK4 dt=0.5 tau x range tau 300-400","{0.220756, 0.223552}"
+"NDSolve x range tau 300-400","{0.220756, 0.223552}"
+"Euler dt=0.5 tau x range tau 1000-1200","{0.100432, 0.414545}"
+"Euler dt=0.5 tau x range tau 1800-2000","{0.100435, 0.41451}"
+"Euler dt=0.5 tau min(x,y) over run","0.06"

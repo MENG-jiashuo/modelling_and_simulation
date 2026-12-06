@@ -10,14 +10,25 @@ $resDir = FileNameJoin[{$projectRoot, "results"}];
 Get[FileNameJoin[{$srcDir, "params.wl"}]];
 Get[FileNameJoin[{$srcDir, "models.wl"}]];
 Get[FileNameJoin[{$srcDir, "analysis.wl"}]];
+Get[FileNameJoin[{$srcDir, "integrators.wl"}]];
 
 SeedRandom[numerics["seed"]];
 
+(* 导出时固定用浅色外观：macOS 处于 dark mode 时，前端会把带图例/Column 的图渲染成深色背景、白色文字。
+   只临时修改本会话（$FrontEndSession，不写入用户偏好），导出后恢复原值。 *)
+SetAttributes[withLightFE, HoldFirst];
+withLightFE[expr_] := Module[{old, res},
+  old = UsingFrontEnd[CurrentValue[$FrontEndSession, LightDark]];
+  UsingFrontEnd[SetOptions[$FrontEndSession, LightDark -> "Light"]];
+  res = expr;
+  UsingFrontEnd[SetOptions[$FrontEndSession, LightDark -> old]];
+  res];
+
 (* 图：PNG（报告用）+ PDF，文件名带任务 ID *)
-exportFig[name_String, g_] := (
+exportFig[name_String, g_] := withLightFE[
   Export[FileNameJoin[{$figDir, name <> ".png"}], g, ImageResolution -> 200];
   Export[FileNameJoin[{$figDir, name <> ".pdf"}], g];
-  name);
+  name];
 
 (* 数值结果：CSV，第一行为表头 *)
 exportCSV[name_String, header_List, rows_List] :=

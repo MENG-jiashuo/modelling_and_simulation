@@ -73,6 +73,65 @@ sci[x_?NumericQ] := If[x == 0, "0",
   Module[{ex = Floor[Log10[Abs[x]]]}, ToString[Round[x/10.^ex, 0.01]] <> "e" <> ToString[ex]]];
 sci[l_List] := sci /@ l;
 sci[x_] := ToString[x];
+(* 打印用：定点小数（wolframscript 的 Print 不渲染 NumberForm，要先转字符串） *)
+nf[x_?NumericQ, spec_] := ToString[NumberForm[x, spec]];
+nf[l_List, spec_] := nf[#, spec] & /@ l;
+nf[x_, _] := ToString[x];
 
 (* ---------- 二维（M2/M3 用，T06 起使用） ---------- *)
 jacobian2D[rhs_List, vars_List] := D[rhs, {vars}];
+
+(* 二维自治系统 {x, y}' = rhs[{x, y}]：积分到 T，返回 {xFun, yFun}；opts 一般传 refOpts[] *)
+solve2D[rhs_, ini_List, T_?NumericQ, opts___] := Module[{x, y, t},
+  NDSolveValue[{
+      x'[t] == rhs[{x[t], y[t]}][[1]], y'[t] == rhs[{x[t], y[t]}][[2]],
+      x[0] == ini[[1]], y[0] == ini[[2]]},
+    {x, y}, {t, 0, T}, opts]];
+
+(* 同上，并用 WhenEvent 记录 x 的每个极大值 {t, x, y}（x' 由正变负；x > 0 时 x' 的符号即 rhs[[1]] 的符号） *)
+(* 只屏蔽 NDSolveValue::evcvmit：t 很大（~10^3）时，AccuracyGoal 14 要求事件时刻绝对误差 1e-14，
+   相对精度超过机器精度，定位迭代达不到"要求"而报告；实际定位精度用相邻周期的一致性检查（T07：~1e-10）。 *)
+solve2DWithMaxima[rhs_, ini_List, T_?NumericQ, opts___] := Module[{x, y, t, sol, pk},
+  {sol, pk} = Quiet[Reap[NDSolveValue[{
+      x'[t] == rhs[{x[t], y[t]}][[1]], y'[t] == rhs[{x[t], y[t]}][[2]],
+      x[0] == ini[[1]], y[0] == ini[[2]],
+      WhenEvent[rhs[{x[t], y[t]}][[1]] < 0, Sow[{t, x[t], y[t]}]]},
+    {x, y}, {t, 0, T}, opts]], NDSolveValue::evcvmit];
+  <|"sol" -> sol, "xMax" -> If[pk === {}, {}, First[pk]]|>];
+
+(* 由相邻极大值测线性振荡：x - x* = A e^{σt} cos(ωt + φ) 时，极大值间隔恰为 2π/ω，高度比为 e^{σ·2π/ω}。
+   只用高度 h = x_max - x* 落在 [hLo, hHi] 的极大值（线性区间、且高于积分误差）。 *)
+oscillationFromMaxima[xMax_List, xstar_?NumericQ, {hLo_, hHi_}] := Module[{pk, dt, rates},
+  pk = Select[xMax, hLo <= #[[2]] - xstar <= hHi &];
+  If[Length[pk] < 3, Return[<|"n" -> Length[pk], "omega" -> Missing[], "sigma" -> Missing[]|>]];
+  dt = Differences[pk[[All, 1]]];
+  rates = Log[Rest[pk[[All, 2]] - xstar]/Most[pk[[All, 2]] - xstar]]/dt;
+  <|"n" -> Length[pk], "omega" -> 2 Pi/Mean[dt], "sigma" -> Mean[rates],
+    "periodSpread" -> (Max[dt] - Min[dt]), "sigmaSpread" -> (Max[rates] - Min[rates])|>];
+
+(* 相图：方向场 + 非平凡零增长线 + 轨迹 + 平衡点
+   nullX：x 的非平凡零增长线 y = nullX[x]；xVert：y 的非平凡零增长线 x = xVert（M2/M3 都是竖线）
+   trajs：{{sol, T, style}, ...}；eqPts：{{{x, y}, "stable"|"unstable"|"saddle"}, ...} *)
+phasePortrait2D[rhs_, {xr_, yr_}, nullX_, xVert_, trajs_List, eqPts_List, title_, extra_: {}] :=
+  Module[{xv, yv, eqG},
+    (* 用 Point 画标记：Disk + Scaled 半径在非正方形坐标下会变成椭圆 *)
+    eqG = {If[#[[2]] == "stable", {Black, AbsolutePointSize[11], Point[#[[1]]]},
+        {Black, AbsolutePointSize[11], Point[#[[1]]], White, AbsolutePointSize[7], Point[#[[1]]]}]} & /@ eqPts;
+    Legended[Show[
+      StreamPlot[rhs[{xv, yv}], {xv, xr[[1]], xr[[2]]}, {yv, yr[[1]], yr[[2]]},
+        StreamStyle -> GrayLevel[0.78], StreamColorFunction -> None, StreamPoints -> Medium],
+      Plot[nullX[xv], {xv, xr[[1]], xr[[2]]},
+        PlotStyle -> Directive[RGBColor[0.2, 0.6, 0.2], Dashed, AbsoluteThickness[1.6]]],
+      Graphics[{RGBColor[0.6, 0.2, 0.6], Dashed, AbsoluteThickness[1.6], Line[{{xVert, yr[[1]]}, {xVert, yr[[2]]}}]}],
+      Sequence @@ (ParametricPlot[Through[#[[1]][t]], {t, 0, #[[2]]}, PlotStyle -> #[[3]], PlotPoints -> 800,
+          MaxRecursion -> 4] & /@ trajs),
+      Graphics[{eqG, extra}],
+      PlotRange -> {xr, yr}, PlotRangeClipping -> True, AspectRatio -> 0.8,
+      FrameLabel -> {"x = N/K (boar)", "y = aP/r (predator)"},
+      PlotLabel -> title, Evaluate[Sequence @@ $plotStyle]],
+     Placed[Column[{
+        LineLegend[{Directive[RGBColor[0.2, 0.6, 0.2], Dashed], Directive[RGBColor[0.6, 0.2, 0.6], Dashed]},
+          {"boar nullcline x' = 0", "predator nullcline y' = 0"}, LabelStyle -> 10],
+        PointLegend[{Black, White}, {"stable equilibrium", "unstable / saddle"},
+          LegendMarkers -> {Graphics[{Black, Disk[]}], Graphics[{EdgeForm[Black], White, Disk[]}]}, LabelStyle -> 10]}],
+      After]]];

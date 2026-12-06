@@ -1,0 +1,10 @@
+"case","target_error","euler_rhs_evals","rk4_rhs_evals"
+"M0",0.001,"1252",80
+"M0",0.000001,"~1256000 (extrapolated)",233
+"M0",1e-9,"~1261829000 (extrapolated)",1332
+"M1crit",0.001,"905",80
+"M1crit",0.000001,"~882000 (extrapolated)",207
+"M1crit",1e-9,"~849291000 (extrapolated)",1181
+"M3",0.001,"2566",120
+"M3",0.000001,"~2563000 (extrapolated)",213
+"M3",1e-9,"~2559027000 (extrapolated)",1197
