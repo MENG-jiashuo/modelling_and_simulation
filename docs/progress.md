@@ -293,3 +293,27 @@
   - 另外，t ≈ 2000 时 WhenEvent 会报 evcvmit：AccuracyGoal 14 对事件时刻的绝对要求超过机器精度。实际定位精度由相邻周期一致性（2e-10）检查，所以在 `solve2DWithMaxima` 里只屏蔽这一条消息，代码里写明了原因。
 - 和 M2 对比（只是同一基线下的观察，正式比较是 E3/T08 的任务）：M2 的共存点总是稳定，不会有极限环；M3 在 c < 2/9 时失稳并出现极限环。
 - 图：`figures/T07_M3_phase_c03.png`、`T07_M3_phase_c0_limit_cycle.png`、`T07_M3_timeseries_physical.png`。
+
+## 2026-12-06 · Notebook 02、03
+
+- `notebooks/02_numerics.nb`（T05，13 个输出格，2.1 MB，执行 153 s）与 `notebooks/03_M2_M3.nb`（T06/T07，9 个输出格，7.1 MB，执行 14 s）。
+  - 构建脚本：`src/tools/build_nb02.wl`、`src/tools/build_nb03.wl`，共用 `src/tools/nbtools.wl`。生成方式与 notebook 01 相同（在内核里逐格求值）。
+  - 每节开头都写了 What / Prediction / Result。
+  - 构建日志中没有任何 Mathematica 消息。
+- notebook 03 较大（7.1 MB），主要来自 StreamPlot 和长轨迹的 ParametricPlot。T14 如有需要，可以降低 PlotPoints 或把图改成 Rasterize 后的图片。
+- 重建 notebook 时会重新导出图（内容不变，PNG/PDF 元数据变化），`T05_convergence.csv` 的运行时间列会因为计时噪声略有变化。
+
+---
+
+## 下次从这里开始（2026-12-06 结束时）
+
+- **已完成**：T01–T07、T08b，notebook 01–03。tasks.md 里 T01–T07 已打勾（T08b、T11b 不在 tasks.md v1.2 中）。
+- **与预测不一致、已如实记录的结果**：RK4 在 M0 上从 Δτ = 2.746 起收敛到假不动点，早于线性稳定界 2.785（见 T05 结果）。
+- **卡在**：T11b（M5 Feigenbaum + Lyapunov）需要先把 M5 写进 design.md（v1.3 升级要组员确认），所以今天没做。
+- **下一步**（按 CLAUDE.md §6，12/7）：
+  - T08：E1/E3 参数扫描。M3 扫描 K 找 Hopf。基线下 c_H = 2/9 已有解析式；K 的扫描要通过 q = ahK 与 α = eaK/r 一起变化，不能只改一个无量纲数。
+  - T09：E2，P₀ = 0 与 P₀ = 2 的对比。T06 已有 M2 的物理单位时间序列可复用。
+  - T10：E4 干预比较。
+- **提醒**：
+  - M3 基线的衰减时间（128 年）远长于 30 年评价窗口，E4/E5 的指标都是暂态指标。
+  - 年步长 Euler 会在 M3 上产生假振荡，所以干预实验一律用 NDSolve（refOpts）。
