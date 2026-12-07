@@ -1,13 +1,13 @@
 (* ::Package:: *)
-(* src/tools/build_nb03.wl — 生成并执行 notebooks/03_M2_M3.nb（T06、T07）
+(* src/tools/build_nb03.wl — 生成并执行 notebooks/03_M2_M3.nb（T06、T07、T08）
    运行：在仓库根目录
      "/Applications/Wolfram.app/Contents/MacOS/wolframscript" -file src/tools/build_nb03.wl *)
 
 Get[FileNameJoin[{DirectoryName[$InputFileName], "nbtools.wl"}]];
 
 cells = {
-  Cell["03 \[LongDash] M2 and M3: predator\[Dash]prey models with control (T06, T07)", "Title"],
-  txt["Project: Modelling Wild Boar Population Management under Predator Recovery Scenarios in Henan (DESE71019). This notebook covers T06 (M2, linear predation) and T07 (M3, Holling type II predation). Dimensionless variables x = N/K, y = aP/r, \[Tau] = r t; groups c = u/r, q = a h K, \[Alpha] = e a K/r, \[Delta] = m/r (design.md \[Section]3). Baseline: c = 0.3, q = 3, \[Alpha] = 3, \[Delta] = 0.4, starting from N0 = 7000 boar and P0 = 2 leopards (x0 = 0.7, y0 = 0.06). All parameter values are scenario values (src/params.wl). Every claim below is checked against eigenvalues and long integrations; the full parameter scans (E1/E3, Hopf in K) belong to T08."],
+  Cell["03 \[LongDash] M2 and M3: predator\[Dash]prey models with control (T06, T07, T08)", "Title"],
+  txt["Project: Modelling Wild Boar Population Management under Predator Recovery Scenarios in Henan (DESE71019). This notebook covers T06 (M2, linear predation), T07 (M3, Holling type II predation) and T08 (parameter scans and bifurcations, experiments E1 and E3). Dimensionless variables x = N/K, y = aP/r, \[Tau] = r t; groups c = u/r, q = a h K, \[Alpha] = e a K/r, \[Delta] = m/r (design.md \[Section]3). Baseline: c = 0.3, q = 3, \[Alpha] = 3, \[Delta] = 0.4, starting from N0 = 7000 boar and P0 = 2 leopards (x0 = 0.7, y0 = 0.06). All parameter values are scenario values (src/params.wl). Every claim below is checked against eigenvalues and long integrations."],
 
   sec["0. Setup"],
   setupCell,
@@ -26,7 +26,16 @@ cells = {
   in["Dataset[AssociationThread[{\"check\", \"result\", \"detail\"}, #] & /@ checksM3]"],
   in["figPhaseB"],
   in["figPhase0"],
-  in["figTs3"]
+  in["figTs3"],
+
+  sec["3. Parameter scans and bifurcations: control u, carrying capacity K, handling time h (T08)"],
+  txt["What: (E1) the control rate is scanned over c = u/r \[Element] [0, 1.2] (121 values) for M2 and M3, and compared with M1; (E3) for M3, K is scanned from 3000 to 20 000 head (69 values, u = 0.15 /yr) and h from 0 to 0.04 (K = 10 000); two-parameter maps cover (u, K) and (h, K). At every point the attractor is first classified from the eigenvalues (stable coexistence, limit cycle, predator-free, extinct) and then checked by a long integration (\[Tau] = 8000, i.e. 16 000 years) that compares the oscillation amplitude in two late windows. Points within 0.005 in c (2% in K) of a transition converge too slowly to classify and are listed separately. Near the Hopf point, cycles are started from inside and outside to test that the bifurcation is supercritical. Changing K or h changes several dimensionless groups at once (q = ahK, \[Alpha] = eaK/r), so the scans are done in physical parameters and converted.\nPrediction: in the coexistence region the boar equilibrium does not depend on control: N* = 1333 head (M2) and 2222 head (M3); control only lowers the predator. M2: stable for c < 1 \[Minus] \[Delta]/\[Alpha] = 0.8667 (u < 0.433 /yr), never a cycle. M3: supercritical Hopf at c_H = 2/9 (u_H = 0.111 /yr) with limit cycles for u < u_H; amplitude \[Proportional] (c_H \[Minus] c)^(1/2); period \[RightArrow] 2\[Pi]/\[Omega]_H = 17.207 \[Tau] = 34.41 years; predator lost at c_T3 = 1 \[Minus] x* = 0.7778 (u = 0.389 /yr); decay time diverges at each transition. K scan (paradox of enrichment): Hopf at K_H = (1 + 2ahN*)/(ah(1 \[Minus] c)) = 11 111 head, predator persists only for K > K_T = N*/(1 \[Minus] c) = 3175 head, and K_H(c = 0) = 7778 < 10 000 explains the T07 cycle at c = 0; with h = 0 there is no Hopf for any K. h scan: no Hopf at K = 10 000, because the trace indicator f(h) = ahK(1 \[Minus] c) \[Minus] 1 \[Minus] 2ahN*(h) has maximum \[Minus]0.231 at h \[TildeTilde] 0.019; coexistence is lost at h = 0.0405.\nResult: 20/20 checks pass.\n\[Bullet] Control scan: eigenvalue classification and long integration agree at all 117 points away from transitions for M3 and at every point for M2 (0 mismatches). For c_H < c < c_T3 the boar settles at x* = 0.2222 (largest deviation 2.3\[Times]10^-8). FindRoot on Re \[Lambda](c) = 0 gives c_H = 0.222222222222 (error 3\[Times]10^-16); d(trace)/dc = \[Minus]0.4 as predicted.\n\[Bullet] Hopf: at c_H \[Minus] c = 0.004 to 0.064, cycles started inside and outside agree in amplitude to 2.4\[Times]10^-7; log-log slope of amplitude 0.5025 on the three smallest distances (0.506 on all five); period 17.209 \[Tau] (34.42 years) at c_H \[Minus] 0.004, versus 17.207. So the Hopf point is supercritical: small stable cycles appear when control is reduced below u_H.\n\[Bullet] K scan: 0 mismatches at 67 points; K_H = 11 111.11 head (theory 11 111.11); N* = 2222 head to 9\[Times]10^-13 for every K in the stable range. M2 (h = 0): largest Re \[Lambda] over feasible K is \[Minus]0.0333 per \[Tau], no Hopf. Cycles appear for K \[GreaterEqual] 11 250 on the grid; 68% of the parameter-table K range [7000, 20 000] lies above K_H, so many ensemble samples (T11) will oscillate.\n\[Bullet] h scan: max f = \[Minus]0.2307 at h = 0.0191, max Re \[Lambda] = \[Minus]0.0042 /yr; coexistence lost at h = 0.040476; five long integrations agree. No Hopf in h at the baseline K, as predicted; the (h, K) map shows Hopf requires both h > 0 and K above a U-shaped curve with minimum about 11 100 head near h = 0.02.\n\[Bullet] Maps: 10 101 (u, K) and 8 827 (h, K) grid points, 0 disagreements with the analytic Hopf and transcritical curves away from the curves; six spot checks by long integration agree. The Hopf control rate rises with K: u_H = 0.111, 0.241, 0.306 /yr at K = 10 000, 15 000, 20 000 (no Hopf for K = 7000).\n\[Bullet] Decay time at baseline (u = 0.15 /yr): 128.6 years for M3 and 30.0 years for M2, so with predators the 30-year window always shows a transient (see T07)."],
+  in["Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \"T08_scans.wl\"}]];"],
+  in["Dataset[AssociationThread[{\"check\", \"result\", \"detail\"}, #] & /@ checksT08]"],
+  in["figControl"],
+  in["figHopf"],
+  in["figK"],
+  in["figMaps"]
 };
 
 buildNotebook["03_M2_M3.nb", cells];
