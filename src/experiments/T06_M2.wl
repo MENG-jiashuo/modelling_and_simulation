@@ -142,7 +142,7 @@ figInvM2 = Show[
   Plot[alB Max[1 - c, 0] - deB, {c, 0, 1.4}, PlotStyle -> Directive[Black, AbsoluteThickness[1.4]]],
   ListPlot[invTab[[All, {1, 4}]], PlotStyle -> Directive[RGBColor[0.85, 0.37, 0.01], PointSize[0.014]]],
   Epilog -> {Dashed, GrayLevel[0.5], Line[{{0, 0}, {1.4, 0}}], Line[{{cThresh, -0.6}, {cThresh, 2.6}}],
-    Text[Style[Row[{"c = 1 \[Minus] \[Delta]/\[Alpha] = ", NumberForm[cThresh, 3]}], 10], {cThresh, 2.3}, {-1.1, 0}],
+    Text[Style[Row[{"c = 1 \[Minus] \[Delta]/\[Alpha] = ", NumberForm[cThresh, 3]}], 10], {cThresh, 1.2}, {-1.1, 0}],   (* T12 定稿：原位置 y = 2.3 与图例重叠 *)
     Inset[SwatchLegend[{Black, RGBColor[0.85, 0.37, 0.01]}, {"theory \[Alpha] x_b \[Minus] \[Delta]", "measured (log-slope of y)"},
      LabelStyle -> 10], Scaled[{0.97, 0.97}], {Right, Top}]},
   PlotRange -> {{0, 1.4}, {-0.6, 2.6}}, FrameLabel -> {"control intensity c = u/r", "predator invasion rate (per \[Tau])"},

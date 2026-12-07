@@ -1,0 +1,2 @@
+"check","result","detail"
+"system diagram fluxes: growth - control - predation = dN/dt and conversion - mortality = dP/dt (models.wl); h -> 0 gives M2; P = 0 gives M1","PASS","differences: M3 {0, 0}, M2 {0, 0}, M1 0"

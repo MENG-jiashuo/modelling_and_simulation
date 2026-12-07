@@ -1,12 +1,12 @@
 (* ::Package:: *)
-(* src/tools/build_nb04.wl — 生成并执行 notebooks/04_interventions_ensemble.nb（T09、T10、T11）
+(* src/tools/build_nb04.wl — 生成并执行 notebooks/04_interventions_ensemble.nb（T09、T10、T11、T12 的交互与交叉核对）
    运行：在仓库根目录
      "/Applications/Wolfram.app/Contents/MacOS/wolframscript" -file src/tools/build_nb04.wl *)
 
 Get[FileNameJoin[{DirectoryName[$InputFileName], "nbtools.wl"}]];
 
 cells = {
-  Cell["04 \[LongDash] Interventions and ensemble: predator increment, constant-control strategies, parameter uncertainty (T09\[Dash]T11)", "Title"],
+  Cell["04 \[LongDash] Interventions and ensemble: predator increment, constant-control strategies, parameter uncertainty (T09\[Dash]T11), interactive explorer and cross-check (T12)", "Title"],
   txt["Project: Modelling Wild Boar Population Management under Predator Recovery Scenarios in Henan (DESE71019). This notebook covers experiment E2 (T09: the increment from predators at identical control), E4 (T10: constant-control strategies, effect against effort) and E5 (T11: parameter and initial-condition ensemble). All runs are in physical units (boar in head, leopards, years) with NDSolve; the annual-step Euler method is not used because it creates spurious oscillations in M3 (notebook 02). Common settings: r = 0.5 /yr, K = 10 000, N0 = 7000, evaluation window T = 30 yr, management target N_target = 3500 head (a scenario value). Indicators (experiments.md \[Section]2): time above target T_exc, peak N, cumulative removal H = \[Integral] u N dt (integrated as an extra ODE variable), N(30), the range and mean of N over years 20\[Dash]30, P(30), and the time for N to exceed N_target again after control stops. Code checks and predictions are kept in separate tables: the predictions were written before coding, and the ones that failed are kept as they are.\nThese results describe the model under scenario parameters; they are not management conclusions."],
 
   sec["0. Setup"],
@@ -39,7 +39,19 @@ cells = {
   in["figShare"],
   in["figClass"],
   in["figIC"],
-  in["figConv"]
+  in["figConv"],
+
+  sec["4. Interactive M3 explorer (T12)"],
+  txt["What: a Manipulate for M3 in physical units. Sliders: control rate u \[Element] [0, 0.45] /yr, carrying capacity K \[Element] [7000, 20 000] head, handling time h \[Element] [0.01, 0.05] yr, arriving leopards P0 \[Element] {0, \[Ellipsis], 10}, window 30\[Dash]100 yr; r, a, e, m and N0 = 7000 are fixed at baseline. Panels: boar N(t) with the same-u no-predator curve and the 3500 target, leopard P(t), and the phase plane with both nullclines and the long-run equilibrium; the table gives the long-run state from the T08 conditions, the eigenvalues there, and T_exc, H, N(30), P(30) for the first 30 years. The slider box lies inside the parameter-table ranges, where the classification was verified against eigenvalues (T08, T11). The interaction is for exploration only: every number used in the report comes from the fixed experiments. Because SaveDefinitions is on, the explorer works when the notebook is opened, without re-running this section; slider updates happen on release.\nPrediction (docs/progress.md, T12): the displayed state equals the eigenvalue class on the whole slider grid; the baseline setting reproduces T09; u = 0.05 / 0.15 / 0.40 give limit cycle / stable coexistence / predator cannot persist (N \[RightArrow] 2000); N* = 1667 / 3333 / 6667 at h = 0.01 / 0.03 / 0.04 and the predator is lost from h = 0.0405 (none at h = 0.05, where e = m h); P0 = 0 gives the M1 logistic solution; a panel rebuild takes < 0.1 s.\nResult: 5 of 6 predictions match.\n\[Bullet] Slider grid (46 \[Times] 27 \[Times] 17 = 21 114 points): 0 disagreements between the displayed state and the eigenvalue class (8724 stable coexistence, 5018 limit cycle, 7372 predator cannot persist).\n\[Bullet] Baseline: T_exc = 24.933733 yr, H = 24 070.08 head, N(30) = 1874.99, P(30) = 41.124, identical to results/T09_baseline_metrics.csv.\n\[Bullet] Snapshots: limit cycle (K_H(0.05) = 8642 < 10 000) / stable coexistence / predator cannot persist. At u = 0.40 the leopards decline at only e F(2000) \[Minus] m = \[Minus]0.0125 /yr (time scale 80 yr). The first version of this check integrated 400 yr and found N = 1998.72, P = 6.0\[Times]10^-3, not yet converged; with 2000 yr, N = 2000.0 and P = 1.2\[Times]10^-11. Within the 60-yr snapshot window the boar is therefore still below 2000 and some leopards remain.\n\[Bullet] Handling time: N* = 1667 / 3333 / 6667 and h_loss = 0.0404762 (T08: 0.040476). (The first version used FindRoot, which failed on the If inside N*; the closed form h = (e \[Minus] m/(a K_eff))/m is now used.)\n\[Bullet] P0 = 0: largest relative difference from the logistic solution 1.7\[Times]10^-11.\n\[Bullet] Speed (prediction not met): median 52 ms, but up to 285 ms for long windows with cycles, above the predicted 0.1 s. Updates happen when the slider is released, so this does not affect use."],
+  in["Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \"T12_interactive.wl\"}]];"],
+  in["Dataset[AssociationThread[{\"quantity\", \"prediction\", \"result\", \"verdict\"}, #] & /@ predT12]"],
+  in["manipT12"],
+  in["figSnap"],
+
+  sec["5. Cross-check of shared numbers across experiments (T12)"],
+  txt["What: quantities that appear in more than one experiment are recomputed analytically from the parameter table and compared with every results/*.csv file that records them: M3 and M2 coexistence points, P* at u = 0.15, invasion rates, the no-predator removal at u = 0.15, the baseline T_exc, H and N(30), and the positions of the Hopf and transcritical points in the T08 and T10 grid scans (checked by bracketing: the analytic value must lie between the two grid points where the class changes). The measured limit-cycle period of T07 (c = 0) and the Hopf period 2\[Pi]/\[Omega]_H are different quantities and are not compared.\nPrediction: analytic quantities agree to a relative 10^-9, integrated quantities to 10^-6, and every analytic threshold lies inside its grid bracket.\nResult: 44 comparisons agree, 0 differ, 1 excluded. The excluded row is T08's K scan at K = 11 000, 1% below K_H = 11 111, where Re \[Lambda] = \[Minus]0.0007 /yr: T08 itself marked this run \"decaying\" (not converged), and its end values (2222.21\[Dash]2222.23 head) are not an equilibrium value. The first version of this check compared all stable rows and reported this one as a difference (relative 4.8\[Times]10^-6); it now compares only rows that T08 marked converged and lists this one separately."],
+  in["Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \"T12_cross_check.wl\"}]];"],
+  in["Dataset[AssociationThread[{\"quantity\", \"analytic or reference\", \"file\", \"where\", \"value in file\", \"relative difference\", \"verdict\"}, #] & /@ rows]"]
 };
 
 buildNotebook["04_interventions_ensemble.nb", cells];

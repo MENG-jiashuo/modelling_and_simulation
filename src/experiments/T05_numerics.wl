@@ -297,14 +297,14 @@ convPts[cn_, m_, key_] := {#[key], #["error"]} & /@ Select[conv, #["case"] == cn
 sty[m_, cn_] := Directive[If[m == "Euler", colE, colR], AbsoluteThickness[1.3],
   Switch[cn, "M0", Dashing[{}], "M1crit", Dashing[{0.02, 0.01}], "M3", Dashing[{0.005, 0.01}]]];
 legendItems = Flatten[Table[m <> ", " <> cases[cn, "label"], {m, methods}, {cn, Keys[cases]}]];
-convPlot[key_, xlabel_, title_, guides_] := ListLogLogPlot[
+convPlot[key_, xlabel_, title_, guides_, extra___] := ListLogLogPlot[
   Flatten[Table[convPts[cn, m, key], {m, methods}, {cn, Keys[cases]}], 1],
   Joined -> True, PlotMarkers -> Flatten[Table[{caseMarker[cn], 9}, {m, methods}, {cn, Keys[cases]}], 1],
   PlotStyle -> Flatten[Table[sty[m, cn], {m, methods}, {cn, Keys[cases]}]],
   Epilog -> guides,
   PlotLegends -> Placed[LineLegend[legendItems, LegendLayout -> {"Column", 2}, LabelStyle -> 10], Below],
   FrameLabel -> {xlabel, "max error on \[Tau] grid (dimensionless)"}, PlotLabel -> title,
-  PlotRange -> {{Automatic, Automatic}, {1.*^-17, 1}}, Evaluate[Sequence @@ $plotStyle]];
+  PlotRange -> {{Automatic, Automatic}, {1.*^-17, 1}}, extra, Evaluate[Sequence @@ $plotStyle]];
 
 (* 参考斜率线；标签放在线段中点下方 *)
 slopeGuide[p_, {x1_, x2_}, y1_, lab_] := {GrayLevel[0.35], Dashed, AbsoluteThickness[1],
@@ -314,10 +314,12 @@ figConv = convPlot["dt", "step size \[CapitalDelta]\[Tau] (dimensionless; 1 \[Ta
   "T05: global error vs step size",
   {slopeGuide[1, {2.^-12, 2.^-2}, 1.*^-5, "slope 1"], slopeGuide[4, {2.^-9, 2.^-3}, 1.*^-15, "slope 4"]}];
 
-figCost = GraphicsRow[{
-   convPlot["rhsEvals", "right-hand-side evaluations", "Error vs work", {}],
-   convPlot["runtime", "run time (s, RepeatedTiming)", "Error vs run time", {}]},
-  ImageSize -> 1000, Spacings -> 10];
+(* T12 定稿：原图在 GraphicsRow 中被裁掉了 y 轴标签、小标题顶部和右端刻度；改为固定 ImagePadding，并加总标题 *)
+figCost = Labeled[GraphicsRow[{
+   convPlot["rhsEvals", "right-hand-side evaluations", "error vs work", {}, ImagePadding -> {{85, 25}, {50, 30}}, ImageSize -> 540],
+   convPlot["runtime", "run time (s, RepeatedTiming)", "error vs run time", {}, ImagePadding -> {{85, 25}, {50, 30}}, ImageSize -> 540]},
+  Spacings -> 10],
+  Style["T05: cost of reaching a given accuracy, Euler vs RK4 (left: right-hand-side evaluations; right: wall-clock time)", 13, FontFamily -> "Helvetica"], Top];
 
 (* 稳定性时间序列 *)
 stabPanel[dt_] := Module[{e = integrateFixed["Euler", fM0, 0.1, 60. - Mod[60., dt], dt],

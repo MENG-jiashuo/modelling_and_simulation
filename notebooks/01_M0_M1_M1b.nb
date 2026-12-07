@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[   1047381,      19459]
-NotebookOptionsPosition[   1035466,      19326]
-NotebookOutlinePosition[   1035808,      19341]
-CellTagsIndexPosition[   1035765,      19338]
+NotebookDataLength[   1109988,      20678]
+NotebookOptionsPosition[   1097295,      20537]
+NotebookOutlinePosition[   1097637,      20552]
+CellTagsIndexPosition[   1097594,      20549]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -21,32 +21,789 @@ Notebook[{
 Cell["\<\
 01 \[LongDash] M0, M1 and M1b: logistic growth, constant control, \
 predator-pit hysteresis\
-\>", "Title",ExpressionUUID->"721305c7-1a6a-4ce1-b654-a99bac99b9c8"],
+\>", "Title",ExpressionUUID->"67e8e214-654a-4da4-abf3-99e394b96d53"],
 
 Cell["\<\
 Project: Modelling Wild Boar Population Management under Predator Recovery \
-Scenarios in Henan (DESE71019). This notebook covers tasks T01 (parameters), \
-T03 (M0/M1), T04 (non-dimensionalisation) and T08b (M1b hysteresis). All \
-model and analysis code lives in src/*.wl; this notebook loads it, runs the \
-experiment scripts and displays the results. Run it top to bottom from a \
-fresh kernel. Figures are exported to figures/ and numbers to results/.\
-\>", "Text",ExpressionUUID->"6c13416b-ce4a-4a61-ab96-48bf6f26e0f7"],
+Scenarios in Henan (DESE71019). This notebook covers the system diagram (T12, \
+core figure 1), tasks T01 (parameters), T03 (M0/M1), T04 \
+(non-dimensionalisation) and T08b (M1b hysteresis). All model and analysis \
+code lives in src/*.wl; this notebook loads it, runs the experiment scripts \
+and displays the results. Run it top to bottom from a fresh kernel. Figures \
+are exported to figures/ and numbers to results/.\
+\>", "Text",ExpressionUUID->"54244f94-ea50-4c8e-9d10-d59276142c3e"],
 
-Cell["0. Setup", "Section",ExpressionUUID->"a19f0a84-20a3-44c6-9611-c128fdb57372"],
+Cell["0. Setup", "Section",ExpressionUUID->"3dadc69e-5b46-4b04-872e-ee4315894b2a"],
 
 Cell["\<\
 $projectRoot = ParentDirectory[NotebookDirectory[]];
 Get[FileNameJoin[{$projectRoot, \"src\", \"init.wl\"}]];
 {$Version, numerics[\"seed\"]}\
-\>", "Input",ExpressionUUID->"c5088156-d532-46f6-a076-615411d771e6"],
+\>", "Input",ExpressionUUID->"0510a76c-5538-4dc9-9a1a-c039ba850ed1"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"\<\"15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)\"\>", ",", 
-   "2026"}], "}"}]], "Output",ExpressionUUID->"7e9eebc3-1d1c-4e22-a6bc-\
-15f49a5d8c0b"],
+   "2026"}], "}"}]], "Output",ExpressionUUID->"de1ef7bf-5d98-454d-b263-\
+1cf14569bdb0"],
 
-Cell["1. Parameters and dimensionless groups (T01)", "Section",ExpressionUUID->"ffd39d52-1b93-471b-9b74-0578e315b659"],
+Cell["1. System boundary and model relations (T12, core figure 1)", "Section",ExpressionUUID->"f560b4b6-109c-4f91-bd91-97b2c47b9631"],
+
+Cell["\<\
+What: one diagram of what is inside the model and what is not (spec.md \
+\[Section]2.1\[Dash]2.2): two state variables (wild boar N in head, one \
+representative large predator P, the North China leopard as ecological \
+background), the flows between them (net logistic growth, predation with a \
+saturating functional response, conversion to leopard gain, leopard \
+mortality, human removal u N), the predator-arrival scenario P(0) = P0, and a \
+list of processes outside the boundary.
+Prediction: the five flows written on the diagram add up exactly to the model \
+equations in src/models.wl: growth \[Minus] removal \[Minus] predation = \
+dN/dt and gain \[Minus] mortality = dP/dt for M3; setting h = 0 gives M2 and \
+P = 0 gives M1.
+Result: the symbolic differences are {0, 0} (M3), {0, 0} (M2) and 0 (M1), so \
+the diagram and the code describe the same model.\
+\>", "Text",ExpressionUUID->"7327802d-8497-4206-bc65-061822d6cd84"],
+
+Cell["\<\
+Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \
+\"T12_system_diagram.wl\"}]];\
+\>", "Input",ExpressionUUID->"fa96bff3-eecf-4826-ba04-ef7ea8540d01"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "\"PASS  \"", 
+   "\"system diagram fluxes: growth - control - predation = dN/dt and \
+conversion - mortality = dP/dt (models.wl); h -> 0 gives M2; P = 0 gives \
+M1\"", "\"  \"", "\"differences: M3 {0, 0}, M2 {0, 0}, M1 0\""},
+  "RowDefault"]], "Print",ExpressionUUID->"427630e9-45a8-447e-9c00-\
+9eaaae6fdc56"],
+
+Cell["\<\
+Dataset[AssociationThread[{\"check\", \"result\", \"detail\"}, #] & /@ \
+checksT12d]\
+\>", "Input",ExpressionUUID->"9a378423-96a1-4c85-839f-17acc05f893e"],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[
+   DynamicModuleBox[{TypeSystem`NestedGrid`PackagePrivate`$state$$ = <|
+    "InitialData" -> {<|
+       "check" -> 
+        "system diagram fluxes: growth - control - predation = dN/dt and \
+conversion - mortality = dP/dt (models.wl); h -> 0 gives M2; P = 0 gives M1", 
+        "result" -> "PASS", "detail" -> 
+        "differences: M3 {0, 0}, M2 {0, 0}, M1 0"|>}, "AllowEmbedding" -> 
+     True, "InitialShape" -> TypeSystem`PackageScope`Limited[
+       TypeSystem`PackageScope`ColumnShape[
+        TypeSystem`PackageScope`Limited[
+         TypeSystem`PackageScope`ColumnShape[
+          TypeSystem`PackageScope`KeyValueShape[
+           TypeSystem`PackageScope`AtomShape[63.], 
+           TypeSystem`PackageScope`AtomShape[560.]]], 3, 
+         DirectedInfinity[1], {All}]], 1, 
+       DirectedInfinity[1], {}], "InitialType" -> TypeSystem`Vector[
+       TypeSystem`Assoc[
+        TypeSystem`Atom[
+         TypeSystem`Enumeration["check", "detail", "result"]], 
+        TypeSystem`Atom[String], 3], 1], "Meta" -> <||>, "RowTarget" -> 20, 
+     "ColumnTarget" -> 10, "Shape" -> TypeSystem`PackageScope`Limited[
+       TypeSystem`PackageScope`ColumnShape[
+        TypeSystem`PackageScope`Limited[
+         TypeSystem`PackageScope`ColumnShape[
+          TypeSystem`PackageScope`KeyValueShape[
+           TypeSystem`PackageScope`AtomShape[63.], 
+           TypeSystem`PackageScope`AtomShape[560.]]], 3, 
+         DirectedInfinity[1], {All}]], 1, 
+       DirectedInfinity[1], {}], "Type" -> TypeSystem`Vector[
+       TypeSystem`Assoc[
+        TypeSystem`Atom[
+         TypeSystem`Enumeration["check", "detail", "result"]], 
+        TypeSystem`Atom[String], 3], 1], "Path" -> {}, "DisplayedRowCount" -> 
+     1, "DisplayedColumnCount" -> 1, "DataRowCount" -> 1, "DataColumnCount" -> 
+     1, "SortPaths" -> {}, "SortDirections" -> {}, "HiddenItemsMap" -> Null, 
+     "UpdateType" -> 1|>, TypeSystem`NestedGrid`PackagePrivate`$outputID$$, 
+    TypeSystem`NestedGrid`PackagePrivate`$path$$ = {}, 
+    TypeSystem`NestedGrid`PackagePrivate`$vPos$$ = 1, 
+    TypeSystem`NestedGrid`PackagePrivate`$hPos$$ = 1, 
+    TypeSystem`NestedGrid`PackagePrivate`$grid$$ = 
+    DynamicModule[{
+     TypeSystem`NestedGrid`PackagePrivate`renderedGrid = Deploy[
+        Style[
+         Grid[{{
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["check", 
+                  Style[
+                  "check", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{1, 
+                    Key["check"]}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["check"]}, "RowHeader", False], "Mouse"], 
+              ImageSize -> {{63., Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+              "system diagram fluxes: growth - control - predation = dN/dt \
+and conversion - mortality = dP/dt (models.wl); h -> 0 gives M2; P = 0 gives \
+M1", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["check"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{560., Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}, {
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["result", 
+                  Style[
+                  "result", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{1, 
+                    Key["result"]}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["result"]}, "RowHeader", False], "Mouse"], 
+              ImageSize -> {{63., Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation["PASS", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["result"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{560., Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}, {
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["detail", 
+                  Style[
+                  "detail", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{1, 
+                    Key["detail"]}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["detail"]}, "RowHeader", False], "Mouse"], 
+              ImageSize -> {{63., Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation["differences: M3 {0, 0}, M2 {0, 0}, M1 0", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["detail"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{560., Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}}, 
+          BaseStyle -> {
+           ContextMenu -> 
+            Dynamic[TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger; 
+              Which[TypeSystem`NestedGrid`PackagePrivate`$lastOutputID =!= 
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$], {}, 
+                TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger === 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenuTrigger, 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenu, True, 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenuTrigger = 
+                 TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger; 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenu = 
+                 Block[{TypeSystem`NestedGrid`PackagePrivate`$globalScrollPos = \
+{TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$}}, 
+                   
+                   With[{TypeSystem`NestedGrid`PackagePrivate`lastPath$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPathType, 
+                    TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`$\
+lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
+                    MatchQ[TypeSystem`NestedGrid`PackagePrivate`$lastPathType, 
+                    Alternatives["RowHeader", "ColumnHeader"]], 
+                    TypeSystem`NestedGrid`PackagePrivate`headerHiddenQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$]], 
+                    TypeSystem`NestedGrid`PackagePrivate`allHidden$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`allHiddenQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                    TypeSystem`NestedGrid`PackagePrivate`anyHidden$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`anyHiddenQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`columnSortDirection[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$[
+                    "SortPaths"], 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$[
+                    "SortDirections"]], 
+                    TypeSystem`NestedGrid`PackagePrivate`haveData$ = Not[
+                    FailureQ[
+                    TypeSystem`NestedGrid`PackagePrivate`datasetInitialData[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$]]], 
+                    TypeSystem`NestedGrid`PackagePrivate`isKeyDummy$ = Not[
+                    FreeQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, Keys]]}, 
+                    Join[{
+                    If[
+                    Or[
+                    Not[TypeSystem`NestedGrid`PackagePrivate`haveData$], 
+                    Not[TypeSystem`NestedGrid`PackagePrivate`anyHidden$], 
+                    TypeSystem`NestedGrid`PackagePrivate`isKeyDummy$], 
+                    Nothing, 
+                    MenuItem[
+                    "Show " <> 
+                    Which[TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "Item", "", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "RowHeader", "Row", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "ColumnHeader", "Column", True, ""], 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateHiddenItems[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, 
+                    "remove"]], MenuEvaluator -> Automatic]], 
+                    If[
+                    Or[
+                    Not[TypeSystem`NestedGrid`PackagePrivate`haveData$], 
+                    TypeSystem`NestedGrid`PackagePrivate`pathEmptyQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                    TypeSystem`NestedGrid`PackagePrivate`isKeyDummy$, 
+                    And[
+                    TypeSystem`NestedGrid`PackagePrivate`allHidden$, 
+                    TypeSystem`NestedGrid`PackagePrivate`headerHidden$]], 
+                    Nothing, 
+                    MenuItem[
+                    "Hide " <> 
+                    Which[TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "Item", "", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "RowHeader", "Row", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "ColumnHeader", "Column", True, ""], 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateHiddenItems[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, "add"]], 
+                    MenuEvaluator -> Automatic]], Delimiter}, 
+                    If[
+                    And[TypeSystem`NestedGrid`PackagePrivate`haveData$, 
+                    MatchQ[TypeSystem`NestedGrid`PackagePrivate`lastPathType$, 
+                    Alternatives["ColumnHeader", "KeyDummy"]], 
+                    TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$, 
+                    Not[TypeSystem`NestedGrid`PackagePrivate`allHidden$]], {
+                    If[
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ =!= 
+                    "Ascending", 
+                    MenuItem["Sort", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateSort[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, 
+                    "Ascending"]], MenuEvaluator -> Automatic], Nothing], 
+                    If[
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ =!= 
+                    "Descending", 
+                    MenuItem["Reverse Sort", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateSort[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, 
+                    "Descending"]], MenuEvaluator -> Automatic], Nothing], 
+                    If[
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ =!= 
+                    None, 
+                    MenuItem["Unsort", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateSort[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, None]], 
+                    MenuEvaluator -> Automatic], Nothing], Delimiter}, {}], {
+                    MenuItem["Copy Position to Clipboard", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentPosition[
+                    TypeSystem`NestedGrid`PackagePrivate`copyClip]], 
+                    MenuEvaluator -> Automatic], 
+                    If[TypeSystem`NestedGrid`PackagePrivate`haveData$, 
+                    MenuItem["Copy Data to Clipboard", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentData[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`copyClip]], 
+                    MenuEvaluator -> Automatic], Nothing], Delimiter, 
+                    MenuItem["Paste Position in New Cell", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentPosition[
+                    TypeSystem`NestedGrid`PackagePrivate`cellPaste]], 
+                    MenuEvaluator -> Automatic], 
+                    If[TypeSystem`NestedGrid`PackagePrivate`haveData$, 
+                    MenuItem["Paste Data in New Cell", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentData[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`cellPaste]], 
+                    MenuEvaluator -> Automatic], Nothing]}]]]]], FontFamily -> 
+            "Source Sans Pro", FontSize -> 14, FontWeight -> Plain}, Dividers -> 
+          All, FrameStyle -> 
+          RGBColor[0.749003690406716, 0.749003690406716, 0.749003690406716], 
+          Spacings -> {0, 0}, Alignment -> Left, 
+          BaseStyle -> {
+           FontFamily -> "Source Sans Pro", FontSize -> 14, FontWeight -> 
+            Plain}], LineBreakWithin -> False, ContextMenu -> {}, NumberMarks -> 
+         False, ShowAutoStyles -> False]], 
+      TypeSystem`NestedGrid`PackagePrivate`initialQ = True}, 
+     Dynamic[
+      TypeSystem`NestedGrid`PackagePrivate`setupViewPath[
+      TypeSystem`NestedGrid`PackagePrivate`$path$$, If[
+         Not[TypeSystem`NestedGrid`PackagePrivate`initialQ], 
+         Module[{
+          TypeSystem`NestedGrid`PackagePrivate`tmpGrid$ = $Failed, 
+           TypeSystem`NestedGrid`PackagePrivate`tmpData$ = 
+           TypeSystem`NestedGrid`PackagePrivate`datasetData[
+            TypeSystem`NestedGrid`PackagePrivate`$state$$]}, 
+          TypeSystem`NestedGrid`PackagePrivate`tmpGrid$ = If[
+             FailureQ[TypeSystem`NestedGrid`PackagePrivate`tmpData$], 
+             TypeSystem`NestedGrid`PackagePrivate`renderedGrid, 
+             TypeSystem`NestedGrid`PackagePrivate`renderGrid[
+             TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+              TypeSystem`NestedGrid`PackagePrivate`localHold[
+              TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+             TypeSystem`NestedGrid`PackagePrivate`tmpData$]]; If[
+            Not[
+             FailureQ[TypeSystem`NestedGrid`PackagePrivate`tmpGrid$]], 
+            TypeSystem`NestedGrid`PackagePrivate`renderedGrid = 
+            TypeSystem`NestedGrid`PackagePrivate`tmpGrid$]; Null]]; 
+       TypeSystem`NestedGrid`PackagePrivate`initialQ = False; 
+       TypeSystem`NestedGrid`PackagePrivate`$vPos$$; 
+       TypeSystem`NestedGrid`PackagePrivate`$hPos$$; If[
+         FailureQ[TypeSystem`NestedGrid`PackagePrivate`renderedGrid], 
+         TypeSystem`SparseGrid[
+          TypeSystem`H["(data no longer present)"]], 
+         TypeSystem`NestedGrid`PackagePrivate`renderedGrid]], 
+      TrackedSymbols :> {
+       TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$hPos$$}], 
+     DynamicModuleValues :> {}], 
+    TypeSystem`NestedGrid`PackagePrivate`$topBar$$ = Dynamic[
+     TypeSystem`NestedGrid`PackagePrivate`makeFramedBar[
+      TypeSystem`PackageScope`SubViewPathbar[
+      TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+       TypeSystem`NestedGrid`PackagePrivate`updateState[
+       TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+        TypeSystem`NestedGrid`PackagePrivate`localHold[
+        TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]]], 
+     TrackedSymbols :> {TypeSystem`NestedGrid`PackagePrivate`$path$$}], 
+    TypeSystem`NestedGrid`PackagePrivate`$bottomBar$$ = Dynamic[
+     Replace[
+      Replace[
+      TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$, {
+       TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+          TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][Null, 
+          Blank[]] -> "", TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+          TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+          Pattern[TypeSystem`NestedGrid`PackagePrivate`path$, 
+           Blank[]], 
+          Pattern[TypeSystem`NestedGrid`PackagePrivate`pathType$, 
+           Blank[]], 
+          Pattern[TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$, 
+           Blank[]]] :> (
+         Increment[TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger]; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastPath = 
+          TypeSystem`NestedGrid`PackagePrivate`path$; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastPathType = 
+          TypeSystem`NestedGrid`PackagePrivate`pathType$; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastPathIsLeafHeader = 
+          TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastOutputID = 
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+           TypeSystem`NestedGrid`PackagePrivate`$outputID$$]; 
+         TypeSystem`NestedGrid`PackagePrivate`makePathTrail[
+          TypeSystem`NestedGrid`PackagePrivate`path$, 
+           TypeSystem`NestedGrid`PackagePrivate`makePathElements]), Null :> 
+        Spacer[10], Blank[] :> Spacer[10]}], 
+      Pattern[TypeSystem`NestedGrid`PackagePrivate`bar, 
+        Except[
+         Alternatives[
+          Blank[Spacer], ""]]] :> 
+      TypeSystem`NestedGrid`PackagePrivate`makeFramedPathbar[
+       TypeSystem`NestedGrid`PackagePrivate`bar]], 
+     TrackedSymbols :> {
+      TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$}], 
+    TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$}, 
+    DynamicWrapperBox[
+     DynamicBox[ToBoxes[
+       Dataset`DatasetContent[
+       2, "Path" -> Hold[TypeSystem`NestedGrid`PackagePrivate`$path$$], 
+        "Grid" -> Hold[TypeSystem`NestedGrid`PackagePrivate`$grid$$], "State" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$state$$], "VPos" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$vPos$$], "HPos" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$hPos$$], "TopBar" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$topBar$$], "BottomBar" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$bottomBar$$], "OutputID" -> 
+        Hold[
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+          TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]], StandardForm],
+      TrackedSymbols:>{
+       TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$grid$$}], 
+     TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$ = 
+     MouseAnnotation[],
+     ImageSizeCache->{204.0484, {10.304549761116505`, 16.036483354866505`}}],
+    BaseStyle->{
+     LineBreakWithin -> False, 
+      LightDarkAutoColorRules -> <|"MarkedColors" -> True|>},
+    DynamicModuleValues:>{},
+    Initialization:>(TypeSystem`NestedGrid`PackagePrivate`$outputID$$ = 
+     CreateUUID[]),
+    UnsavedVariables:>{TypeSystem`NestedGrid`PackagePrivate`$outputID$$}],
+   Deploy,
+   DefaultBaseStyle->"Deploy"],
+  Dataset`InterpretDataset[1],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",ExpressionUUID->"534fb4e0-a9c8-4803-b5f5-\
+d17c69245bea"],
+
+Cell["figSystem", "Input",ExpressionUUID->"bf3528bf-b76f-4950-9839-cc05ca369d5f"],
+
+Cell[BoxData[
+ GraphicsBox[{
+   {EdgeForm[{GrayLevel[0.4], AbsoluteThickness[1.5], 
+    Dashing[{0.012, 0.008}]}], FaceForm[None], RectangleBox[{0, 0}, {78, 56},
+     RoundingRadius->2]}, InsetBox[
+    StyleBox[
+     StyleBox["\<\"System boundary: a hypothetical mountain\[Dash]farmland \
+management area in Henan\"\>",
+      StripOnInput->False,
+      FontWeight->Bold],
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->12], {2, 53.5}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], InsetBox[
+    StyleBox["\<\"well-mixed area totals; time in years; resources summarised \
+by the carrying capacity K\"\>",
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->10], {2, 50.5}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], 
+   {EdgeForm[{RGBColor[0.85, 0.35, 0.1], AbsoluteThickness[2]}], FaceForm[
+    RGBColor[0.97, 0.87, 0.8200000000000001]], 
+    RectangleBox[{6, 25}, {30, 35},
+     RoundingRadius->1.5], InsetBox[
+     TagBox[GridBox[{
+        {
+         StyleBox["\<\"Wild boar  N\"\>",
+          StripOnInput->False,
+          FontFamily->"Helvetica",
+          FontSize->14,
+          FontWeight->Bold]},
+        {
+         StyleBox["\<\"(head)\"\>",
+          StripOnInput->False,
+          FontFamily->"Helvetica",
+          FontSize->11]}
+       },
+       DefaultBaseStyle->"Column",
+       GridBoxAlignment->{"Columns" -> {{Center}}},
+       GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+       
+       GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.2}}}],
+      "Column"], {18, 30}]}, 
+   {EdgeForm[{RGBColor[0.2, 0.45, 0.7], AbsoluteThickness[2]}], FaceForm[
+    RGBColor[0.8400000000000001, 0.8900000000000001, 0.9400000000000001]], 
+    RectangleBox[{48, 25}, {72, 35},
+     RoundingRadius->1.5], InsetBox[
+     TagBox[GridBox[{
+        {
+         StyleBox["\<\"Leopard  P\"\>",
+          StripOnInput->False,
+          FontFamily->"Helvetica",
+          FontSize->14,
+          FontWeight->Bold]},
+        {
+         StyleBox["\<\"(individuals; one representative predator)\"\>",
+          StripOnInput->False,
+          FontFamily->"Helvetica",
+          FontSize->10]}
+       },
+       DefaultBaseStyle->"Column",
+       GridBoxAlignment->{"Columns" -> {{Center}}},
+       GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+       
+       GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.2}}}],
+      "Column"], {60, 30}]}, 
+   {RGBColor[0.3, 0.6, 0.35], AbsoluteThickness[2], {}, 
+    {Arrowheads[0.025], ArrowBox[{{18, 46}, {18, 35.2}}]}}, InsetBox[
+    StyleBox["\<\"net growth (births \[Minus] natural deaths)\"\>",
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->10], {19.5, 44}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], InsetBox[
+    StyleBox[
+     TemplateBox[{"\"r N (1 \[Minus] N/K)\""},
+      "RowDefault"],
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->12], {19.5, 40.5}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], 
+   {GrayLevel[0.25], AbsoluteThickness[2], {}, 
+    {Arrowheads[0.025], ArrowBox[{{30.2, 31.5}, {47.8, 31.5}}]}}, InsetBox[
+    StyleBox["\<\"boar killed:  F(N) P\"\>",
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->11], {39, 34}, NCache[
+    ImageScaled[{Rational[1, 2], Rational[1, 2]}], ImageScaled[{0.5, 0.5}]]], 
+   InsetBox[
+    StyleBox["\<\"leopard gain:  e F(N) P\"\>",
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->11], {39, 28.2}, NCache[
+    ImageScaled[{Rational[1, 2], Rational[1, 2]}], ImageScaled[{0.5, 0.5}]]], 
+   InsetBox[
+    StyleBox[
+     TemplateBox[{"\"F(N) = a N / (1 + a h N)   (M3)\""},
+      "RowDefault"],
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->10], {39, 24.5}, NCache[
+    ImageScaled[{Rational[1, 2], Rational[1, 2]}], ImageScaled[{0.5, 0.5}]]], 
+   InsetBox[
+    StyleBox["\<\"F(N) = a N   (M2, h = 0)\"\>",
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->10], {39, 21.8}, NCache[
+    ImageScaled[{Rational[1, 2], Rational[1, 2]}], 
+     ImageScaled[{0.5, 0.5}]]], 
+   {GrayLevel[0.25], AbsoluteThickness[2], {}, 
+    {Arrowheads[0.025], ArrowBox[{{18, 24.8}, {18, 14.2}}]}}, InsetBox[
+    StyleBox["\<\"removal  u N\"\>",
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->12], {19.5, 19.5}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], 
+   {EdgeForm[{GrayLevel[0.45], AbsoluteThickness[2]}], FaceForm[RGBColor[
+    0.8900000000000001, 0.8900000000000001, 0.8900000000000001]], 
+    RectangleBox[{4, 4}, {32, 14},
+     RoundingRadius->1.5], InsetBox[
+     TagBox[GridBox[{
+        {
+         StyleBox["\<\"Human control\"\>",
+          StripOnInput->False,
+          FontFamily->"Helvetica",
+          FontSize->12,
+          FontWeight->Bold]},
+        {
+         StyleBox["\<\"constant rate u (1/yr), adjustable\"\>",
+          StripOnInput->False,
+          FontFamily->"Helvetica",
+          FontSize->10]},
+        {
+         StyleBox["\<\"effort: H = \[Integral] u N dt (head)\"\>",
+          StripOnInput->False,
+          FontFamily->"Helvetica",
+          FontSize->10]}
+       },
+       DefaultBaseStyle->"Column",
+       GridBoxAlignment->{"Columns" -> {{Center}}},
+       GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+       
+       GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.2}}}],
+      "Column"], {18, 9}]}, 
+   {GrayLevel[0.25], AbsoluteThickness[2], {}, 
+    {Arrowheads[0.025], ArrowBox[{{60, 24.8}, {60, 12}}]}}, InsetBox[
+    StyleBox["\<\"mortality  m P\"\>",
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->12], {61.5, 18.5}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], 
+   {RGBColor[0.2, 0.45, 0.7], AbsoluteThickness[2], Dashing[{Small, Small}], 
+    Arrowheads[0.025], ArrowBox[{{92, 41}, {68, 35.3}}]}, InsetBox[
+    StyleBox[
+     TagBox[GridBox[{
+        {"\<\"scenario: P(0) = P0 leopards arrive\"\>"},
+        {"\<\"(conditional recovery; no return\"\>"},
+        {"\<\"year predicted, no release plan)\"\>"}
+       },
+       DefaultBaseStyle->"Column",
+       GridBoxAlignment->{"Columns" -> {{Left}}},
+       GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+       
+       GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.1}}}],
+      "Column"],
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->10], {81, 46.5}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], 
+   {EdgeForm[{GrayLevel[0.6], AbsoluteThickness[1]}], FaceForm[GrayLevel[
+    0.96]], RectangleBox[{81, 16}, {119, 37},
+     RoundingRadius->1.5]}, InsetBox[
+    StyleBox[
+     StyleBox["\<\"Outside the boundary (not modelled)\"\>",
+      StripOnInput->False,
+      FontWeight->Bold],
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->11], {83, 34.5}, NCache[
+    ImageScaled[{0, Rational[1, 2]}], ImageScaled[{0, 0.5}]]], InsetBox[
+    StyleBox[
+     TagBox[GridBox[{
+        {"\<\"\[Bullet] space: positions, terrain, migration\"\>"},
+        {"\<\"\[Bullet] age, sex, disease, seasons\"\>"},
+        {"\<\"\[Bullet] other prey of the leopard\"\>"},
+        {"\<\"\[Bullet] vegetation dynamics (only K)\"\>"},
+        {"\<\"\[Bullet] crop damage, monetary loss\"\>"},
+        {"\<\"\[Bullet] climate (background only)\"\>"},
+        {"\<\"\[Bullet] human population\"\>"},
+        {"\<\"\[Bullet] demographic randomness, extinction\"\>"},
+        {"\<\"   of small numbers (deterministic ODE)\"\>"}
+       },
+       DefaultBaseStyle->"Column",
+       GridBoxAlignment->{"Columns" -> {{Left}}},
+       GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+       
+       GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.25}}}],
+      "Column"],
+     StripOnInput->False,
+     FontFamily->"Helvetica",
+     FontSize->10], {83, 32.5}, ImageScaled[{0, 1}]]},
+  Epilog->{
+    InsetBox[
+     FormBox[
+      StyleBox[
+      "\"Model ladder:  M0 growth only  \[Rule]  M1 + control u  \[Rule]  M2 \
++ predation F = aN  \[Rule]  M3 saturating F = aN/(1 + ahN)  \[Rule]  M4 \
+control strategies compared in M3   (side branches: M1b, M5)\"", 10, 
+       FontFamily -> "Helvetica", StripOnInput -> False], TraditionalForm], {
+     59, -3.5}, 
+     NCache[
+      ImageScaled[{
+        Rational[1, 2], 
+        Rational[1, 2]}], 
+      ImageScaled[{0.5, 0.5}]]]},
+  ImageSize->1000,
+  PlotLabel->FormBox[
+    StyleBox[
+    "\"T12 \[CenterDot] system boundary and the growth, predation and control \
+relations (M3; dN/dt = growth \[Minus] predation \[Minus] removal, dP/dt = \
+gain \[Minus] mortality)\"", 13, FontFamily -> "Helvetica", StripOnInput -> 
+     False], TraditionalForm],
+  PlotRange->{{-1, 120}, {-6, 57}}]], "Output",ExpressionUUID->"4d608de3-e727-\
+493f-9a86-53994d282b3f"],
+
+Cell["2. Parameters and dimensionless groups (T01)", "Section",ExpressionUUID->"f31795fe-bec7-4dbd-a3ee-48c785d71a8c"],
 
 Cell["\<\
 What: the single parameter table (src/params.wl) with value, unit, source and \
@@ -57,9 +814,9 @@ entry. Wild boar r is anchored below by Servanty et al. (2011): asymptotic \
 \[Lambda] = 0.217 and 0.109 per year including hunting mortality. N0 = 7000 \
 is the Luanchuan estimate reported by Xinhua (2024). K is back-calculated by \
 assuming N0 is the M1 equilibrium under the current control u0.\
-\>", "Text",ExpressionUUID->"cf5f151a-f24b-4168-96bc-35aff7b5108e"],
+\>", "Text",ExpressionUUID->"1d0f4d43-4c6d-47da-adb6-06b96a1a0ef2"],
 
-Cell["paramTable[]", "Input",ExpressionUUID->"7f2c80e4-6663-494d-977b-c1ccc221c3bd"],
+Cell["paramTable[]", "Input",ExpressionUUID->"6cc39dec-c8d6-40df-b5bd-9417dc03d9b8"],
 
 Cell[BoxData[
  TagBox[
@@ -67,7 +824,7 @@ Cell[BoxData[
    DynamicModuleBox[{TypeSystem`NestedGrid`PackagePrivate`$state$$ = <|
     "InitialData" -> {<|
        "symbol" -> "r", "value" -> 0.5, "unit" -> "1/yr", "source" -> 
-        "scenario", "range" -> {0.2, 1.}|>, <|
+        "BieberRuf2005", "range" -> {0.2, 0.5}|>, <|
        "symbol" -> "N0", "value" -> 7000., "unit" -> "boar", "source" -> 
         "Xinhua2024", "range" -> {5000., 10000.}|>, <|
        "symbol" -> "u0", "value" -> 0.15, "unit" -> "1/yr", "source" -> 
@@ -87,8 +844,25 @@ Cell[BoxData[
        "symbol" -> "m", "value" -> 0.2, "unit" -> "1/yr", "source" -> 
         "scenario", "range" -> {0.1, 0.3}|>, <|
        "symbol" -> "P0", "value" -> 2., "unit" -> "leopard", "source" -> 
-        "scenario", "range" -> {1., 10.}|>}, "AllowEmbedding" -> True, 
-     "InitialShape" -> 
+        "scenario", "range" -> {1., 10.}|>, <|
+       "symbol" -> "cd", "value" -> 0., "unit" -> 
+        "1 (fraction removed per year)", "source" -> "scenario", 
+        "range" -> {0., 0.5}|>, <|
+       "symbol" -> "lambdaLight", "value" -> 1.242, "unit" -> 
+        "1 (annual multiplier)", "source" -> "Servanty2011", 
+        "range" -> {1.242, 1.242}|>, <|
+       "symbol" -> "lambdaHeavy", "value" -> 1.115, "unit" -> 
+        "1 (annual multiplier)", "source" -> "Servanty2011", 
+        "range" -> {1.115, 1.115}|>, <|
+       "symbol" -> "lambdaGood", "value" -> 1.63, "unit" -> 
+        "1 (annual multiplier)", "source" -> "BieberRuf2005", 
+        "range" -> {1.63, 1.63}|>, <|
+       "symbol" -> "lambdaLongRun", "value" -> 1.05, "unit" -> 
+        "1 (annual multiplier)", "source" -> "BieberRuf2005", 
+        "range" -> {1.046, 1.058}|>, <|
+       "symbol" -> "lambdaYearMax", "value" -> 3., "unit" -> 
+        "1 (annual multiplier)", "source" -> "BieberRuf2005", 
+        "range" -> {0.3, 3.}|>}, "AllowEmbedding" -> True, "InitialShape" -> 
      TypeSystem`PackageScope`HeaderShape[<|{All, "symbol"} -> 
         1, {All, "value"} -> 1, {All, "unit"} -> 1, {All, "source"} -> 
         1, {All, "range"} -> 1|>, 
@@ -97,21 +871,22 @@ Cell[BoxData[
          TypeSystem`PackageScope`Limited[
           
           TypeSystem`PackageScope`RowShape[<|
-           "symbol" -> TypeSystem`PackageScope`AtomShape[78.4], "value" -> 
-            TypeSystem`PackageScope`AtomShape[60], "unit" -> 
-            TypeSystem`PackageScope`AtomShape[168.00000000000003`], "source" -> 
-            TypeSystem`PackageScope`AtomShape[105.], "range" -> 
+           "symbol" -> TypeSystem`PackageScope`AtomShape[145.60000000000002`],
+             "value" -> TypeSystem`PackageScope`AtomShape[60], "unit" -> 
+            TypeSystem`PackageScope`AtomShape[235.20000000000002`], "source" -> 
+            TypeSystem`PackageScope`AtomShape[136.5], "range" -> 
             TypeSystem`PackageScope`UnknownShape[False]|>], 
-          DirectedInfinity[1], 5, {All}]], 11, 
+          DirectedInfinity[1], 5, {All}]], 17, 
         DirectedInfinity[1], {}]], "InitialType" -> TypeSystem`Vector[
        TypeSystem`Struct[{"symbol", "value", "unit", "source", "range"}, {
          TypeSystem`Atom[String], 
          TypeSystem`Atom[Real], 
          TypeSystem`Atom[String], 
          TypeSystem`Atom[
-          TypeSystem`Enumeration["scenario", "Xinhua2024"]], 
+          TypeSystem`Enumeration[
+          "BieberRuf2005", "scenario", "Servanty2011", "Xinhua2024"]], 
          TypeSystem`Vector[
-          TypeSystem`Atom[Real], 2]}], 11], "Meta" -> <||>, "RowTarget" -> 20,
+          TypeSystem`Atom[Real], 2]}], 17], "Meta" -> <||>, "RowTarget" -> 20,
       "ColumnTarget" -> 10, "Shape" -> 
      TypeSystem`PackageScope`HeaderShape[<|{All, "symbol"} -> 
         1, {All, "value"} -> 1, {All, "unit"} -> 1, {All, "source"} -> 
@@ -121,22 +896,23 @@ Cell[BoxData[
          TypeSystem`PackageScope`Limited[
           
           TypeSystem`PackageScope`RowShape[<|
-           "symbol" -> TypeSystem`PackageScope`AtomShape[78.4], "value" -> 
-            TypeSystem`PackageScope`AtomShape[60], "unit" -> 
-            TypeSystem`PackageScope`AtomShape[168.00000000000003`], "source" -> 
-            TypeSystem`PackageScope`AtomShape[105.], "range" -> 
+           "symbol" -> TypeSystem`PackageScope`AtomShape[145.60000000000002`],
+             "value" -> TypeSystem`PackageScope`AtomShape[60], "unit" -> 
+            TypeSystem`PackageScope`AtomShape[235.20000000000002`], "source" -> 
+            TypeSystem`PackageScope`AtomShape[136.5], "range" -> 
             TypeSystem`PackageScope`UnknownShape[False]|>], 
-          DirectedInfinity[1], 5, {All}]], 11, 
+          DirectedInfinity[1], 5, {All}]], 17, 
         DirectedInfinity[1], {}]], "Type" -> TypeSystem`Vector[
        TypeSystem`Struct[{"symbol", "value", "unit", "source", "range"}, {
          TypeSystem`Atom[String], 
          TypeSystem`Atom[Real], 
          TypeSystem`Atom[String], 
          TypeSystem`Atom[
-          TypeSystem`Enumeration["scenario", "Xinhua2024"]], 
+          TypeSystem`Enumeration[
+          "BieberRuf2005", "scenario", "Servanty2011", "Xinhua2024"]], 
          TypeSystem`Vector[
-          TypeSystem`Atom[Real], 2]}], 11], "Path" -> {}, "DisplayedRowCount" -> 
-     11, "DisplayedColumnCount" -> 5, "DataRowCount" -> 11, "DataColumnCount" -> 
+          TypeSystem`Atom[Real], 2]}], 17], "Path" -> {}, "DisplayedRowCount" -> 
+     17, "DisplayedColumnCount" -> 5, "DataRowCount" -> 17, "DataColumnCount" -> 
      5, "SortPaths" -> {}, "SortDirections" -> {}, "HiddenItemsMap" -> Null, 
      "UpdateType" -> 1|>, TypeSystem`NestedGrid`PackagePrivate`$outputID$$, 
     TypeSystem`NestedGrid`PackagePrivate`$path$$ = {}, 
@@ -319,7 +1095,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -340,17 +1116,17 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
              Pane[
-              Annotation["scenario", 
+              Annotation["BieberRuf2005", 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -359,9 +1135,10 @@ Cell[BoxData[
                EventHandler[
                 MouseAppearance[
                  Mouseover[
-                  Style[{0.2, 1.}, ShowStringCharacters -> False], 
+                  Style[{0.2, 0.5}, ShowStringCharacters -> False], 
                   Style[
-                   Style[{0.2, 1.}, ShowStringCharacters -> False], FontColor -> 
+                   Style[{0.2, 0.5}, ShowStringCharacters -> False], 
+                   FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
                     0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
@@ -390,7 +1167,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -411,7 +1188,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -421,7 +1198,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -462,7 +1239,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -483,7 +1260,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -493,7 +1270,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -533,7 +1310,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -554,7 +1331,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -564,7 +1341,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -605,7 +1382,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -626,7 +1403,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -636,7 +1413,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -677,7 +1454,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{6, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -698,7 +1475,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{6, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -708,7 +1485,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{6, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -749,7 +1526,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{7, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -770,7 +1547,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{7, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -780,7 +1557,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{7, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -821,7 +1598,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{8, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -842,7 +1619,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{8, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -852,7 +1629,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{8, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -893,7 +1670,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{9, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -914,7 +1691,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{9, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -924,7 +1701,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{9, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -965,7 +1742,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{10, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -986,7 +1763,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{10, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -996,7 +1773,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{10, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -1037,7 +1814,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{11, 
                  Key["symbol"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{78.4, Full}, Automatic}, 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -1058,7 +1835,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{11, 
                  Key["unit"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{168.00000000000003`, Full}, Automatic}, 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -1068,7 +1845,7 @@ Cell[BoxData[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{11, 
                  Key["source"]}, "Item", False], "Mouse"], 
-              ImageSize -> {{105., Full}, Automatic}, 
+              ImageSize -> {{136.5, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
              ItemSize -> {Full, Automatic}], 
             Item[
@@ -1099,6 +1876,436 @@ Cell[BoxData[
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{11, 
+                 Key["range"]}, "Item", False], "Mouse"], 
+              ImageMargins -> {{5, 3}, {4, 5}}]]}, {
+            Item[
+             Pane[
+              Annotation["cd", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{12, 
+                 Key["symbol"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{12, 
+                 Key["value"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["1 (fraction removed per year)", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{12, 
+                 Key["unit"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["scenario", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{12, 
+                 Key["source"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{136.5, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover[
+                  Style[{0., 0.5}, ShowStringCharacters -> False], 
+                  Style[
+                   Style[{0., 0.5}, ShowStringCharacters -> False], FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{12, 
+                    Key["range"]}, 4]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{12, 
+                 Key["range"]}, "Item", False], "Mouse"], 
+              ImageMargins -> {{5, 3}, {4, 5}}]]}, {
+            Item[
+             Pane[
+              Annotation["lambdaLight", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{13, 
+                 Key["symbol"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1.242"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{13, 
+                 Key["value"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["1 (annual multiplier)", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{13, 
+                 Key["unit"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["Servanty2011", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{13, 
+                 Key["source"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{136.5, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover[
+                  Style[{1.242, 1.242}, ShowStringCharacters -> False], 
+                  Style[
+                   Style[{1.242, 1.242}, ShowStringCharacters -> False], 
+                   FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{13, 
+                    Key["range"]}, 4]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{13, 
+                 Key["range"]}, "Item", False], "Mouse"], 
+              ImageMargins -> {{5, 3}, {4, 5}}]]}, {
+            Item[
+             Pane[
+              Annotation["lambdaHeavy", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{14, 
+                 Key["symbol"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1.115"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{14, 
+                 Key["value"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["1 (annual multiplier)", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{14, 
+                 Key["unit"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["Servanty2011", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{14, 
+                 Key["source"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{136.5, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover[
+                  Style[{1.115, 1.115}, ShowStringCharacters -> False], 
+                  Style[
+                   Style[{1.115, 1.115}, ShowStringCharacters -> False], 
+                   FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{14, 
+                    Key["range"]}, 4]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{14, 
+                 Key["range"]}, "Item", False], "Mouse"], 
+              ImageMargins -> {{5, 3}, {4, 5}}]]}, {
+            Item[
+             Pane[
+              Annotation["lambdaGood", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{15, 
+                 Key["symbol"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1.63"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{15, 
+                 Key["value"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["1 (annual multiplier)", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{15, 
+                 Key["unit"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["BieberRuf2005", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{15, 
+                 Key["source"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{136.5, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover[
+                  Style[{1.63, 1.63}, ShowStringCharacters -> False], 
+                  Style[
+                   Style[{1.63, 1.63}, ShowStringCharacters -> False], 
+                   FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{15, 
+                    Key["range"]}, 4]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{15, 
+                 Key["range"]}, "Item", False], "Mouse"], 
+              ImageMargins -> {{5, 3}, {4, 5}}]]}, {
+            Item[
+             Pane[
+              Annotation["lambdaLongRun", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{16, 
+                 Key["symbol"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1.05"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{16, 
+                 Key["value"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["1 (annual multiplier)", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{16, 
+                 Key["unit"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["BieberRuf2005", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{16, 
+                 Key["source"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{136.5, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover[
+                  Style[{1.046, 1.058}, ShowStringCharacters -> False], 
+                  Style[
+                   Style[{1.046, 1.058}, ShowStringCharacters -> False], 
+                   FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{16, 
+                    Key["range"]}, 4]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{16, 
+                 Key["range"]}, "Item", False], "Mouse"], 
+              ImageMargins -> {{5, 3}, {4, 5}}]]}, {
+            Item[
+             Pane[
+              Annotation["lambdaYearMax", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{17, 
+                 Key["symbol"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{145.60000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["3.0"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{17, 
+                 Key["value"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["1 (annual multiplier)", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{17, 
+                 Key["unit"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{235.20000000000002`, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation["BieberRuf2005", 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{17, 
+                 Key["source"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{136.5, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover[
+                  Style[{0.3, 3.}, ShowStringCharacters -> False], 
+                  Style[
+                   Style[{0.3, 3.}, ShowStringCharacters -> False], FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{17, 
+                    Key["range"]}, 4]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{17, 
                  Key["range"]}, "Item", False], "Mouse"], 
               ImageMargins -> {{5, 3}, {4, 5}}]]}}, 
           BaseStyle -> {
@@ -1412,10 +2619,10 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"ddb80255-3875-4f51-97c4-\
-b019cfd0756a"],
+  Selectable->False]], "Output",ExpressionUUID->"4515d4ff-ab9d-4df6-95b0-\
+2628578ee7e6"],
 
-Cell["nondimGroups[]", "Input",ExpressionUUID->"abf02f9e-a9dc-48be-9da2-7b0c15b306c8"],
+Cell["nondimGroups[]", "Input",ExpressionUUID->"e8160f45-9347-487c-b4a7-d4a7223b4bd1"],
 
 Cell[BoxData[
  RowBox[{"\[LeftAssociation]", 
@@ -1430,10 +2637,10 @@ Cell[BoxData[
    RowBox[{"\<\"tauT\"\>", "\[Rule]", "15.`"}], ",", 
    RowBox[{"\<\"ts\"\>", "\[Rule]", "2.`"}], ",", 
    RowBox[{"\<\"Ps\"\>", "\[Rule]", "33.333333333333336`"}]}], 
-  "\[RightAssociation]"}]], "Output",ExpressionUUID->"0aa2671f-493a-4cc6-ae09-\
-b03cfeef0496"],
+  "\[RightAssociation]"}]], "Output",ExpressionUUID->"59ce5b43-40be-45c1-9030-\
+d91f40ffb803"],
 
-Cell["Column[Values[refs]]", "Input",ExpressionUUID->"d59aa415-d73a-4d29-b05e-c8aafac0cd7a"],
+Cell["Column[Values[refs]]", "Input",ExpressionUUID->"832d1fcd-e988-462f-92e1-105f42251216"],
 
 Cell[BoxData[
  TagBox[GridBox[{
@@ -1453,16 +2660,20 @@ tactics: implications for wildlife management. Journal of Applied Ecology 48, \
 835-843. doi:10.1111/j.1365-2664.2011.02017.x\"\>"},
     {"\<\"Human activities reshape the spatial overlap between North Chinese \
 leopard and its wild ungulate prey. Frontiers in Zoology (2024). \
-doi:10.1186/s12983-024-00545-z\"\>"}
+doi:10.1186/s12983-024-00545-z\"\>"},
+    {"\<\"Bieber, C. & Ruf, T. (2005). Population dynamics in wild boar Sus \
+scrofa: ecology, elasticity of growth rate and implications for the \
+management of pulsed resource consumers. Journal of Applied Ecology 42(6), \
+1203-1213. doi:10.1111/j.1365-2664.2005.01094.x\"\>"}
    },
    DefaultBaseStyle->"Column",
    GridBoxAlignment->{"Columns" -> {{Left}}},
    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
-  "Column"]], "Output",ExpressionUUID->"9514d150-017f-4e0e-8f5e-691ce26f9a26"],
+  "Column"]], "Output",ExpressionUUID->"82f5a348-8615-46a6-9cde-46c8a43b8883"],
 
 Cell["\<\
-2. M0 and M1: analytic check, equilibria and the c = 1 threshold (T03)\
-\>", "Section",ExpressionUUID->"cb22e364-d6c9-4169-9128-523bcb230eeb"],
+3. M0 and M1: analytic check, equilibria and the c = 1 threshold (T03)\
+\>", "Section",ExpressionUUID->"8325b76b-eb8f-4413-96e8-51a84119b7e4"],
 
 Cell["\<\
 What: compare NDSolve with the M0 analytic solution; scan c = u/r for M1 and \
@@ -1480,25 +2691,25 @@ scan: |x_end \[Minus] x*| \[LessEqual] 1.4\[Times]10^-16 for |c \[Minus] 1| \
 \[GreaterEqual] 0.05; at c = 1, x(2000) = 4.9964\[Times]10^-4, equal to x0/(1 \
 + x0 \[Tau]). Fitted relaxation rates match |1 \[Minus] c| within 0.21% for \
 149 values of c (critical slowing down at c = 1).\
-\>", "Text",ExpressionUUID->"a466143e-baa7-4e81-806f-40e66fc71f39"],
+\>", "Text",ExpressionUUID->"ca2ae317-0298-4025-b6b1-f7642390d683"],
 
 Cell["\<\
 Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \"T03_M0_M1.wl\"}]];\
-\>", "Input",ExpressionUUID->"4bf4eb52-14db-4857-8114-4354997f24d2"],
+\>", "Input",ExpressionUUID->"acc1f97a-907d-4fb7-9ea6-839b5353da54"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"== T03  r = \"", "0.5`", "\" /yr, K = \"", "10000.`", "\", N0 = \"", 
    "7000.`", "\", u0 = \"", "0.15`", "\" /yr, c0 = \"", "0.3`"},
-  "RowDefault"]], "Print",ExpressionUUID->"2515cafb-30fe-4efa-a70f-\
-dddcbf17d7b6"],
+  "RowDefault"]], "Print",ExpressionUUID->"2dfd16eb-0edf-4811-bcfd-\
+be0e93791c3c"],
 
 Cell[BoxData[
  TemplateBox[{"\"M0 max|N_num - N_exact|/K  (NDSolve default):        \"", 
    RowBox[{"{", 
      RowBox[{"\"1.63e-7\"", ",", "\"1.29e-7\"", ",", "\"4.13e-8\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"217f6b7e-9f83-442f-a7e4-\
-44ffd5353da2"],
+  "RowDefault"]], "Print",ExpressionUUID->"3819ce01-83f1-4793-b01b-\
+931483d48c63"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -1506,53 +2717,53 @@ Cell[BoxData[
 InterpolationOrder All): \"", 
    RowBox[{"{", 
      RowBox[{"\"3.6e-12\"", ",", "\"7.32e-12\"", ",", "\"3.05e-12\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"d5ef2bd0-ed67-4d54-8bcf-\
-7e69503c8eb5"],
+  "RowDefault"]], "Print",ExpressionUUID->"7e50d6d2-a6be-4425-a28b-\
+f5750e710c86"],
 
 Cell[BoxData[
  TemplateBox[{"\"M0 default NDSolve, error only at solver steps /K: \"", 
    RowBox[{"{", 
      RowBox[{"\"2.72e-8\"", ",", "\"2.31e-8\"", ",", "\"2.28e-8\""}], "}"}], 
    "\"  -> default dense-output interpolation dominates the grid error\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d396e64e-899d-46f3-86db-\
-c17e1d730956"],
+  "RowDefault"]], "Print",ExpressionUUID->"8e25cbb4-60da-4408-90a7-\
+caeddf71b4b6"],
 
 Cell[BoxData[
  TemplateBox[{"\"M1 equilibria (symbolic c): x* = \"", 
    RowBox[{"{", 
      RowBox[{"0", ",", 
        RowBox[{"1", "-", "cs"}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"76642be5-9662-478b-9a00-\
-35f9d5dcb331"],
+  "RowDefault"]], "Print",ExpressionUUID->"ab5ee0b0-c498-48b6-8168-\
+44b5bf997d0d"],
 
 Cell[BoxData[
  TemplateBox[{"\"M1 eigenvalue at x=0: \"", 
    RowBox[{"1", "-", "cs"}], "\" ; at x=1-c: \"", 
    RowBox[{
      RowBox[{"-", "1"}], "+", "cs"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"9a20a451-6483-49f3-ba9f-\
-94202e739659"],
+  "RowDefault"]], "Print",ExpressionUUID->"a88c5020-f509-4016-b39c-\
+d9e47e2a9478"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"M1 scan: max |x_end - x*| for |c-1| >= 0.05: \"", "\"1.39e-16\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1ebc2192-a000-40cf-bc99-\
-dc77491089ea"],
+  "RowDefault"]], "Print",ExpressionUUID->"a33e53a1-c6b1-4afc-a96f-\
+1e07ad32e0ce"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"M1 scan: |x_end - 0| at c = 1 (tau_end = \"", "2000.`", "\"): \"", 
    "0.0004996431120773402`", "\"  (theory x0/(1+x0 tau) = \"", 
    "0.0004996431120628123`", "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"5c771209-91e7-4c06-8966-\
-76d8a416a3a6"],
+  "RowDefault"]], "Print",ExpressionUUID->"7e5dbc4f-0c1b-4f99-a663-\
+3bf3685abb95"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"M1 measured relaxation rate vs |1-c|: max relative error = \"", 
    "\"2.14e-3\"", "\" over \"", "149", "\" values of c\""},
-  "RowDefault"]], "Print",ExpressionUUID->"743e51c3-99a0-4cf3-8d90-\
-efb73e20a025"],
+  "RowDefault"]], "Print",ExpressionUUID->"2d0dbfd6-607a-4f37-8df5-\
+6c82e9bec3ea"],
 
 Cell[BoxData[
  TemplateBox[{"\"M1 physical, N(60 yr) vs K(1-u/r): \"", 
@@ -1576,17 +2787,17 @@ Cell[BoxData[
        RowBox[{"{", 
          RowBox[{"0.6`", ",", "3.8632848170233474`", ",", "0.`"}], "}"}]}], 
      "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"dce6c056-4ea6-45f4-b93a-\
-2447ffbf6142"],
+  "RowDefault"]], "Print",ExpressionUUID->"541f9c1f-04d1-48b1-ac8b-\
+9c2a01e1f1f3"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"== T03 done. Figures: T03_M0_analytic_vs_numeric, T03_M1_bifurcation_c, \
 T03_M1_relaxation_rate, T03_M1_time_series\""},
-  "RowDefault"]], "Print",ExpressionUUID->"dc183b42-9f1a-44c1-b8f5-\
-f9585dcfd191"],
+  "RowDefault"]], "Print",ExpressionUUID->"8d50ac75-c617-4aae-8093-\
+425ca1f588b4"],
 
-Cell["Column[{figM0a, figM0b}, Spacings -> 2]", "Input",ExpressionUUID->"2196af26-b0e8-4ece-8c93-ed12d7f54896"],
+Cell["Column[{figM0a, figM0b}, Spacings -> 2]", "Input",ExpressionUUID->"8c80d19d-3f00-4a5c-9b3a-6efd2fe96768"],
 
 Cell[BoxData[
  TagBox[GridBox[{
@@ -6955,9 +8166,9 @@ SNdj/iGNmX9IY+Yf0t8b/LxYOs78Qzpu8POf0v0y/9Dx7zMx/9Dx/V/mH3E8
    GridBoxAlignment->{"Columns" -> {{Left}}},
    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
    GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{2}}}],
-  "Column"]], "Output",ExpressionUUID->"55142ce1-f5b0-44c1-8936-377c5f4072e2"],
+  "Column"]], "Output",ExpressionUUID->"348378f1-7937-4ca5-a551-366c690bbf7c"],
 
-Cell["figM1bif", "Input",ExpressionUUID->"54dfe7b3-1596-4b90-ad72-edaa5a6cbad2"],
+Cell["figM1bif", "Input",ExpressionUUID->"e139db28-cb5b-4d0d-84ee-efc81fcd60cd"],
 
 Cell[BoxData[
  GraphicsBox[{
@@ -7930,10 +9141,10 @@ bHiqpHPt0+AReL85/GicYTGWeczTnb+LEtfdWohlHoH/12Sdz7w2Hss8Fig5
      Scaled[0.02]}, {
      Scaled[0.05], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"6748215d-c071-\
-41c5-b3aa-95cd0caa0375"],
+  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"562f9af8-127f-\
+4db7-a9ca-47e4461f9590"],
 
-Cell["figM1rate", "Input",ExpressionUUID->"6945a262-ea50-4f84-99be-15dae97dcce7"],
+Cell["figM1rate", "Input",ExpressionUUID->"09bbadff-f8c8-4abd-b256-2b2d764c30ba"],
 
 Cell[BoxData[
  GraphicsBox[{
@@ -8576,10 +9787,10 @@ yDJKjGzfEg8XhgYddbJ9TDxcmC976dYh7Gvi4cLahYE92T4nHi6cWZHQl+17
      Scaled[0.02]}, {
      Scaled[0.05], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"8acc5030-3206-\
-47f6-8268-3af710477123"],
+  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"10ef14b7-0cbe-\
+4da9-821e-6a64a2bee857"],
 
-Cell["figM1ts", "Input",ExpressionUUID->"f1929043-3ad6-432e-931e-ee8157841ee7"],
+Cell["figM1ts", "Input",ExpressionUUID->"fab2d277-6f7a-40a5-8c49-1749bc11f7cb"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -11482,9 +12693,9 @@ zm3fqXcAwRflytnoG+4L59+ynnx52WoEf17urq///yP4APyK9pA=
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"2f1c2da8-5a30-45a1-a127-88476a585e9b"],
+UID->"6c2f5e29-afb5-48ad-b0fd-4d0ccc2b661b"],
 
-Cell["3. Non-dimensionalisation, unit and degeneracy checks (T04)", "Section",ExpressionUUID->"4163e6ce-d6b1-4861-9fa7-901a3f6564e5"],
+Cell["4. Non-dimensionalisation, unit and degeneracy checks (T04)", "Section",ExpressionUUID->"99a15dca-a37b-4f26-a43a-fa54da993eab"],
 
 Cell["\<\
 What: substitute N = K x(r t), P = (r/a) y(r t) into the dimensional M1, M3 \
@@ -11498,17 +12709,17 @@ same time grid.
 Prediction: all checks pass; numerical difference at solver-tolerance level.
 Result: 31/31 checks pass; dimensional vs dimensionless maximum difference \
 1.6\[Times]10^-15 K (M1) and 2.4\[Times]10^-14 K (M1b).\
-\>", "Text",ExpressionUUID->"e826690e-a83f-4f5a-9f56-8bd6aae1976a"],
+\>", "Text",ExpressionUUID->"4bf5d688-857f-44cb-ab6a-d07119987099"],
 
 Cell["\<\
 Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \
 \"T04_nondim.wl\"}]];\
-\>", "Input",ExpressionUUID->"f7c8fe21-0cb3-4869-aae3-831677c3e052"],
+\>", "Input",ExpressionUUID->"53427e71-269c-4b91-970f-56c266a26981"],
 
 Cell[BoxData[
  TemplateBox[{"\"--- 1. Chain-rule substitution ---\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7a9c153f-33c8-4ccb-ad30-\
-4e22559fe309"],
+  "RowDefault"]], "Print",ExpressionUUID->"5e124a30-1f8c-41de-9d9a-\
+1fd4a730701b"],
 
 Cell[BoxData[
  TemplateBox[{"\"M1: d/dt[K x(rt)] = \"", 
@@ -11516,8 +12727,8 @@ Cell[BoxData[
      RowBox[{
        SuperscriptBox["x", "\[Prime]", MultilineFunction -> None], "[", 
        RowBox[{"r", " ", "t"}], "]"}]}]},
-  "RowDefault"]], "Print",ExpressionUUID->"66b269d5-5924-4108-9639-\
-100d29a81875"],
+  "RowDefault"]], "Print",ExpressionUUID->"20d2a981-6bf5-4ae4-a782-\
+989c1d0ad293"],
 
 Cell[BoxData[
  TemplateBox[{"\"M1: dx/dtau = \"", 
@@ -11526,15 +12737,15 @@ Cell[BoxData[
      RowBox[{"(", 
        RowBox[{
          RowBox[{"-", "1"}], "+", "c", "+", "xx"}], ")"}]}]},
-  "RowDefault"]], "Print",ExpressionUUID->"df331216-286b-40ea-bac7-\
-0b95af001106"],
+  "RowDefault"]], "Print",ExpressionUUID->"a313f7a8-3d35-4d0a-93f4-\
+a937aba11e13"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"M1 chain rule gives x' = x(1-x) - c x\"", 
    "\"  :: -(xx*(-1 + c + xx))\""},
-  "RowDefault"]], "Print",ExpressionUUID->"8b03509d-9c91-4e33-888c-\
-e31f4da1f993"],
+  "RowDefault"]], "Print",ExpressionUUID->"028ef56c-15ba-44e6-afbb-\
+6cca40b76ea5"],
 
 Cell[BoxData[
  TemplateBox[{"\"M3 prey LHS: \"", 
@@ -11548,8 +12759,8 @@ Cell[BoxData[
       RowBox[{
         SuperscriptBox["y", "\[Prime]", MultilineFunction -> None], "[", 
         RowBox[{"r", " ", "t"}], "]"}]}], "a"]},
-  "RowDefault"]], "Print",ExpressionUUID->"858b983b-b9dd-4cb8-8e8b-\
-bd9510b77732"],
+  "RowDefault"]], "Print",ExpressionUUID->"108406fe-ddc8-4ca2-8310-\
+301951244261"],
 
 Cell[BoxData[
  TemplateBox[{"\"M3: dx/dtau = \"", 
@@ -11565,8 +12776,8 @@ Cell[BoxData[
               SuperscriptBox["xx", "2"]}], "+", "yy"}], ")"}]}], 
       RowBox[{"1", "+", 
         RowBox[{"q", " ", "xx"}]}]]}]},
-  "RowDefault"]], "Print",ExpressionUUID->"d1683137-e8d9-47cc-a031-\
-99264bb7cc05"],
+  "RowDefault"]], "Print",ExpressionUUID->"50bbd76e-655b-456d-9a31-\
+04ddde751f24"],
 
 Cell[BoxData[
  TemplateBox[{"\"M3: dy/dtau = \"", 
@@ -11579,231 +12790,231 @@ Cell[BoxData[
             RowBox[{"delta", " ", "q", " ", "xx"}]}], ")"}], " ", "yy"}], 
       RowBox[{"1", "+", 
         RowBox[{"q", " ", "xx"}]}]]}]},
-  "RowDefault"]], "Print",ExpressionUUID->"837e1640-88be-49a1-92fe-\
-6b6e6652a7cd"],
+  "RowDefault"]], "Print",ExpressionUUID->"71efe91d-ee46-4de8-82ad-\
+766b75a2a824"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"M3 chain rule gives design.md eq. (prey)\"", 
    "\"  :: -((xx*(-1 + c + xx - q*xx + c*q*xx + q*xx^2 + yy))/(1 + q*xx))\""},
   
-  "RowDefault"]], "Print",ExpressionUUID->"e9f66f4b-ec7a-4988-a3fb-\
-d8895726110c"],
+  "RowDefault"]], "Print",ExpressionUUID->"a22b3da3-cb5b-4610-9a7a-\
+fda94e6df368"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"M3 chain rule gives design.md eq. (predator)\"", 
    "\"  :: -(((delta - alpha*xx + delta*q*xx)*yy)/(1 + q*xx))\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b60cffb1-028a-46c1-8828-\
-aa90d3ea5e53"],
+  "RowDefault"]], "Print",ExpressionUUID->"75c74aa1-0699-4977-9497-\
+5012412b81ec"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"F(Kx) = a K x/(1 + a h K x)\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"5c5ae961-dd62-445a-93d0-\
-f8e986621710"],
+  "RowDefault"]], "Print",ExpressionUUID->"2c97b194-2b75-4339-b87b-\
+7a3a405599ad"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"dP/dt = (r^2/a) dy/dtau\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4680b687-f099-42ce-9d46-\
-ef2fa118e289"],
+  "RowDefault"]], "Print",ExpressionUUID->"7e76ec47-8f6b-451b-b1ce-\
+abc06c23bf0c"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"M1b chain rule gives x' = x(1-x) - c x - x y0/(1+q x)\"", 
    "\"  :: -((xx*(-1 + c + xx - q*xx + c*q*xx + q*xx^2 + y0s))/(1 + q*xx))\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1f18856a-577e-4ab6-9fdd-\
-07a1dffdb1fb"],
+  "RowDefault"]], "Print",ExpressionUUID->"c005b1bc-6a5d-4c47-b7b7-\
+429ce07b99b1"],
 
 Cell[BoxData[
  TemplateBox[{"\"--- 2. Unit check ---\""},
-  "RowDefault"]], "Print",ExpressionUUID->"a60e13b7-5ba4-4579-bf71-\
-af46fbcae565"],
+  "RowDefault"]], "Print",ExpressionUUID->"0428cdc1-cfae-455e-af2f-\
+f04bf6ba0490"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"M3 prey equation: every term in boar/yr\"", 
    "\"  :: boar/yr\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d77ba356-e042-464d-95aa-\
-b3a53dfc9d24"],
+  "RowDefault"]], "Print",ExpressionUUID->"ab7a2a65-6258-44cf-9dec-\
+d8370cb1b983"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"M3 predator equation: every term in leopard/yr\"", 
    "\"  :: leopard/yr\""},
-  "RowDefault"]], "Print",ExpressionUUID->"10578f6d-b91f-4906-a5cd-\
-9173c9b83f34"],
+  "RowDefault"]], "Print",ExpressionUUID->"2fde9108-8883-49e3-a49b-\
+1827a2a6cc9f"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"M1 equation: every term in boar/yr\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1d550750-8e77-4e81-b36f-\
-e37bb7a9f58a"],
+  "RowDefault"]], "Print",ExpressionUUID->"6f20723a-380d-44a0-928e-\
+18edd2a3a66f"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"M1b equation (P0 in leopard): every term in boar/yr\"", 
    "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"c48952c9-bfba-44b9-ac67-\
-1b940dba6438"],
+  "RowDefault"]], "Print",ExpressionUUID->"4db0c1fb-0348-44e7-a2b7-\
+5c23f546c1e8"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"Holling denominator 1 + a h N is dimensionless\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"ec761af2-5c6d-487d-918a-\
-de666b5123ae"],
+  "RowDefault"]], "Print",ExpressionUUID->"bf981006-f31a-4c42-843f-\
+bd8b63cbb470"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"groups c, q, alpha, delta are dimensionless\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"522f7653-7725-4259-a7dd-\
-2290bb7dd2bb"],
+  "RowDefault"]], "Print",ExpressionUUID->"efa53e9b-6183-4686-8d5e-\
+b70528c5cb0d"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"scales: N_s = K [boar], P_s = r/a [leopard], t_s = 1/r [yr]\"", "\"\""},
   
-  "RowDefault"]], "Print",ExpressionUUID->"8fbc449a-3b24-4695-ac60-\
-67ab0c746e5e"],
+  "RowDefault"]], "Print",ExpressionUUID->"36cd60d5-4e40-4d5e-bcf4-\
+326459bb5a0e"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"unit checker rejects a wrong expression (r N + a N)\"", 
    "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"523404cc-96a5-4519-95fe-\
-a9db31ff2fd9"],
+  "RowDefault"]], "Print",ExpressionUUID->"956be58d-2e9c-49c8-b88f-\
+8bd90121fdbe"],
 
 Cell[BoxData[
  TemplateBox[{"\"--- 3. Degenerate cases ---\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4df238d4-1c35-4238-8f62-\
-ea97e3bad5f5"],
+  "RowDefault"]], "Print",ExpressionUUID->"e395d714-8a9c-4e02-9427-\
+b2862213f764"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"nondim: M3 with q = 0 equals M2\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"54268f96-6df4-4df0-8a49-\
-1511920dba6a"],
+  "RowDefault"]], "Print",ExpressionUUID->"2a48d11d-1a37-42ee-8a82-\
+579fdf7c4053"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"nondim: M3 with y = 0 equals {M1, 0}\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"755b2156-c9c9-49ea-9c97-\
-986a8ce1c050"],
+  "RowDefault"]], "Print",ExpressionUUID->"2f328308-5e30-4b31-9a7b-\
+011be129355e"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"nondim: M1 with c = 0 equals M0\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"9f3a40cb-3658-45df-ad3a-\
-4ef232b18bf0"],
+  "RowDefault"]], "Print",ExpressionUUID->"d8d82bcd-5c04-4701-8926-\
+0cf62c35690a"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"nondim: M1b with y0 = 0 equals M1\"", "\"\""},
   
-  "RowDefault"]], "Print",ExpressionUUID->"d10a6015-5ed6-4c49-bd4d-\
-6ae5745d574d"],
+  "RowDefault"]], "Print",ExpressionUUID->"ff4eadbf-4a19-477d-bb1b-\
+b73ebd3b6231"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"nondim: M1b is the M3 prey equation with y frozen at y0\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"a1af690b-95ae-4b5f-b6bf-\
-8516813a4dde"],
+  "RowDefault"]], "Print",ExpressionUUID->"ed94a591-d7e9-4f5b-8685-\
+3d90dd8a7010"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"dim: M3 with h = 0 equals M2\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"6d0c3394-5132-4654-8a35-\
-de4031896fc7"],
+  "RowDefault"]], "Print",ExpressionUUID->"a2968805-85ed-4e2d-8c47-\
+6a53b79b0dec"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"dim: M2 with P = 0 equals {M1, 0}\"", "\"\""},
   
-  "RowDefault"]], "Print",ExpressionUUID->"8af4db4f-bd59-435a-8a50-\
-6c6afde70c6e"],
+  "RowDefault"]], "Print",ExpressionUUID->"db9c87c2-98e4-4edf-92fc-\
+6516802c1341"],
 
 Cell[BoxData[
  TemplateBox[{"\"[PASS] \"", "\"dim: M1 with u = 0 equals M0\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2b16147f-4f1a-45ae-9981-\
-1a5e03430272"],
+  "RowDefault"]], "Print",ExpressionUUID->"9b02058c-1bb1-445c-80f3-\
+8d64451e2b1a"],
 
 Cell[BoxData[
  TemplateBox[{"\"--- 4. Equilibrium formulas in design.md ---\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2b809b71-e112-4f07-b610-\
-632a05ad3ae8"],
+  "RowDefault"]], "Print",ExpressionUUID->"e3841aee-4f2a-47ca-bce0-\
+279505894e3d"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"M2 coexistence (N*, P*) = (m/(ea), [r(1-N*/K)-u]/a) makes RHS zero\"", 
    "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b47e12f7-b795-4703-b1a4-\
-204ea349a60c"],
+  "RowDefault"]], "Print",ExpressionUUID->"7d0817d7-71f4-43dd-9df7-\
+f9eb57a403ed"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"M3 coexistence N* = m/[a(e - m h)], P* = N*[r(1-N*/K)-u]/F(N*) makes \
 RHS zero\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"169f7b72-ae05-4a08-9d4c-\
-232bcab84aa8"],
+  "RowDefault"]], "Print",ExpressionUUID->"523a939d-e803-40b6-8844-\
+edc71e7f972f"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"M3 nondim x* = delta/(alpha - delta q), y* = (1-c-x*)(1+q x*) makes RHS \
 zero\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7fcd1ad5-471a-4c7a-b85b-\
-9f59384503b0"],
+  "RowDefault"]], "Print",ExpressionUUID->"31690a85-c74d-4ccd-ae35-\
+76fcbe471841"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"back-transform: K x* = N* and (r/a) y* = P* (M3)\"", 
    "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e6d9349a-4093-409d-a736-\
-4a0900c0392e"],
+  "RowDefault"]], "Print",ExpressionUUID->"7a0795cc-4709-48f9-84f3-\
+2fcb310703c5"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"M2 invasion: growth rate of rare predator at N_b = K(1-u/r) is e a N_b \
 - m\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"77416122-7b03-4293-8dd6-\
-d1405d368307"],
+  "RowDefault"]], "Print",ExpressionUUID->"e5f104ae-821f-4892-bb62-\
+159ff85b96e7"],
 
 Cell[BoxData[
  TemplateBox[{"\"--- 5. Metric transformation ---\""},
-  "RowDefault"]], "Print",ExpressionUUID->"688a8dc0-1f10-425d-8e6e-\
-9020dd771bd6"],
+  "RowDefault"]], "Print",ExpressionUUID->"6799c995-e0ca-4005-b474-\
+44a79739c2da"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"H transform with test x(tau) = E^(-tau)\"", "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"eb60ee5a-6624-4bb5-84b9-\
-97d231a2bdd1"],
+  "RowDefault"]], "Print",ExpressionUUID->"86e3accd-cf6a-49b4-bfdd-\
+edde3525d496"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", "\"H transform with test x(tau) = (1 + tau^2)^(-1)\"", 
    "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"9c3f12f5-60ba-4926-b0e4-\
-b884f61b8b9d"],
+  "RowDefault"]], "Print",ExpressionUUID->"72f90c8c-49c4-4c35-83c3-\
+049dc769c088"],
 
 Cell[BoxData[
  TemplateBox[{"\"--- 6. Numerical equivalence (dim vs nondim) ---\""},
-  "RowDefault"]], "Print",ExpressionUUID->"02fa7f43-6b81-41f1-87ce-\
-d5435700a27b"],
+  "RowDefault"]], "Print",ExpressionUUID->"b69db552-2d5a-4348-b644-\
+57ffd58fad21"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"M1 dim vs nondim (u = u0, N0 = 7000, T = 30 yr): max |dN|/K < 1e-9\"", 
    "\"  :: \\\"1.64e-15\\\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"a6352b37-8754-41ea-92bd-\
-ca3bd69e3e54"],
+  "RowDefault"]], "Print",ExpressionUUID->"510d4507-e9cf-4930-876c-\
+02eeb0a218b4"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[PASS] \"", 
    "\"M1b dim vs nondim (P0 = 38.3 leopards, u = 0): max |dN|/K < 1e-9\"", 
    "\"  :: \\\"2.35e-14\\\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b1bd63de-de1e-4ea6-9000-\
-bc0488ccde5f"],
+  "RowDefault"]], "Print",ExpressionUUID->"a98012f7-da13-41fb-b29a-\
+832d3f6a8ae4"],
 
 Cell[BoxData[
  TemplateBox[{"\"Baseline nondimensional groups: \"", 
@@ -11820,19 +13031,19 @@ Cell[BoxData[
        RowBox[{"\"ts\"", "\[Rule]", "2.`"}], ",", 
        RowBox[{"\"Ps\"", "\[Rule]", "33.333333333333336`"}]}], 
      "\[RightAssociation]"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"07d14277-3417-4b14-918d-\
-5974b1d47403"],
+  "RowDefault"]], "Print",ExpressionUUID->"ca7fbffb-a30b-4dbc-a07d-\
+36dd41dc970a"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"== T04 done: \"", "31", "\" / \"", "31", 
    "\" checks passed. Saved results/T04_checks.csv\""},
-  "RowDefault"]], "Print",ExpressionUUID->"bb09c937-1ad8-41db-a803-\
-c3cf13cb5124"],
+  "RowDefault"]], "Print",ExpressionUUID->"ed5efa8d-81c0-46cd-ab80-\
+618e92abee2c"],
 
 Cell["\<\
 Dataset[AssociationThread[{\"check\", \"pass\", \"detail\"}, #] & /@ checks]\
-\>", "Input",ExpressionUUID->"a4f47af9-6c6d-45bf-b2d5-2d2ece76bb30"],
+\>", "Input",ExpressionUUID->"60882290-dbd2-4aaf-8fd7-f235af67f0bf"],
 
 Cell[BoxData[
  TagBox[
@@ -13281,12 +14492,12 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"26fd4850-f7cf-4fce-b1f8-\
-2603d973aaa1"],
+  Selectable->False]], "Output",ExpressionUUID->"f8100ee3-6022-47a1-8689-\
+86e4767a9787"],
 
 Cell["\<\
-4. M1b: fixed predator density, saddle-node and hysteresis (T08b)\
-\>", "Section",ExpressionUUID->"a4c845e8-a63e-4fce-b5dd-75671b97bebe"],
+5. M1b: fixed predator density, saddle-node and hysteresis (T08b)\
+\>", "Section",ExpressionUUID->"97906c1d-1e72-466e-8981-513e1fbf5578"],
 
 Cell["\<\
 What: branch model M1b, x' = x(1 \[Minus] x) \[Minus] c x \[Minus] x y0/(1 + \
@@ -13309,56 +14520,56 @@ by the eigenvalue check); loop width 0.336 vs 0.333. q = 3, c = 0.3: 0.801 vs \
 the c = 0 bistable window corresponds to P0 \[TildeTilde] 33\[Dash]44 \
 leopards. Caveat: M1b is listed in CLAUDE.md but not yet in docs/design.md \
 v1.2.\
-\>", "Text",ExpressionUUID->"8a0ad0e9-d00d-4eb5-bc2f-369429dc7c5a"],
+\>", "Text",ExpressionUUID->"a0ac7b7b-292c-4bea-b626-72ccd14e64cf"],
 
 Cell["\<\
 Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \
 \"T08b_M1b_hysteresis.wl\"}]];\
-\>", "Input",ExpressionUUID->"104ab490-8751-4e5d-adac-254cf2afc2cd"],
+\>", "Input",ExpressionUUID->"1694ec6f-25f2-45f1-8369-b03eb49830ee"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"== T08b  q_hyst = \"", "3.`", "\" (physical a h K = \"", 
    "2.9999999999999996`", "\"), q_noHyst = \"", "0.5`", "\", y0 step = \"", 
    "0.001`", "\", T_settle = \"", "4000.`", "\", kick = \"", "1.`*^-6"},
-  "RowDefault"]], "Print",ExpressionUUID->"eed9fe08-4d38-479d-b485-\
-0a9d0444cadf"],
+  "RowDefault"]], "Print",ExpressionUUID->"c73415fe-93d5-4a86-ab70-\
+44a5bde1f763"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[\"", "\"PASS\"", 
    "\"] fold: x_p = (q(1-c)-1)/(2q), y_SN = (1+q(1-c))^2/(4q)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"bb82da1f-4fd2-41c3-9ba1-\
-811c6e965ceb"],
+  "RowDefault"]], "Print",ExpressionUUID->"48a5d71b-44fb-4def-8836-\
+d8a8097b37d9"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[\"", "\"PASS\"", 
    "\"] eigenvalue on positive branch = x* g'(x*)/(1+q x*)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"8544acbb-9e43-4c00-9c62-\
-ef88f93ce28f"],
+  "RowDefault"]], "Print",ExpressionUUID->"e7ef42da-cc34-4bc5-9a6e-\
+794d87104a18"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"[\"", "\"PASS\"", 
    "\"] eigenvalue at x = 0 is 1 - c - y0  -> x = 0 stable iff y0 > 1 - c\""},
   
-  "RowDefault"]], "Print",ExpressionUUID->"2d283cf4-1637-460c-9ee4-\
-bf7335191619"],
+  "RowDefault"]], "Print",ExpressionUUID->"45192908-4989-44ac-af08-\
+e8652e14d6a0"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"--- case \"", "\"q3_c0\"", "\": q = \"", "3.`", "\", c = \"", "0.`", 
    "\"  (\"", "0.9`", "\" s)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"011ae1a6-b925-4910-b43f-\
-a340b1362bc0"],
+  "RowDefault"]], "Print",ExpressionUUID->"130a5db2-e9eb-4470-b02a-\
+599f10e2b9a2"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  theory: y_TC = \"", "1.`", "\", y_SN = \"", "1.3333333333333333`", 
    "\", x_p = \"", "0.3333333333333333`"},
-  "RowDefault"]], "Print",ExpressionUUID->"71e5a6ff-be21-4d4c-bc83-\
-09e2ec165a7f"],
+  "RowDefault"]], "Print",ExpressionUUID->"3febdb17-c034-407e-b7d1-\
+fe95ca52f3bd"],
 
 Cell[BoxData[
  TemplateBox[{"\"  up-scan jump to x~0 between y0 = \"", 
@@ -13367,8 +14578,8 @@ Cell[BoxData[
    "1.334`", "\", error = \"", "\"6.67e-4\"", "\"  (x just before jump = \"", 
    "0.34387425886722855`", "\", theory x_p = \"", "0.3333333333333333`", 
    "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4193e905-996c-4ce7-8b40-\
-c5fa7e990319"],
+  "RowDefault"]], "Print",ExpressionUUID->"5e6cd519-4bc6-48c4-bbdf-\
+ae508d1ea398"],
 
 Cell[BoxData[
  TemplateBox[{"\"  down-scan jump up between y0 = \"", 
@@ -13376,49 +14587,49 @@ Cell[BoxData[
      RowBox[{"0.999`", ",", "0.998`"}], "}"}], "\" -> measured y_TC = \"", 
    "0.998`", "\", error = \"", "\"-2.e-3\"", "\"  (x after jump = \"", 
    "0.6676651711498622`", "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f0fccd8d-a49a-4636-9b15-\
-764014a2e3c0"],
+  "RowDefault"]], "Print",ExpressionUUID->"d3caefae-1ce0-48a4-ac0b-\
+a5d629e4263a"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  hysteresis width: measured \"", "0.3360000000000001`", 
    "\" vs theory \"", "0.33333333333333326`"},
-  "RowDefault"]], "Print",ExpressionUUID->"02f0d97d-92d6-44fc-9da3-\
-ea37f30044da"],
+  "RowDefault"]], "Print",ExpressionUUID->"d132d5b7-eb48-4f2d-a648-\
+eaf3023373e6"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  max |x_up - x_down| = \"", "\"6.67e-1\"", 
    "\" ; away from y_TC (|y0 - y_TC| > 0.02): \"", "\"6.56e-1\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7788a742-a472-4cfe-a596-\
-5ac36d5a6e37"],
+  "RowDefault"]], "Print",ExpressionUUID->"47a6c8c1-b830-4f33-abc6-\
+c7949ebf7ad6"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  eigenvalue check: max lambda over scan endpoints = \"", "\"1.56e-3\"", 
    "\"; endpoints with lambda > 1e-6 (not yet converged): \"", "2", 
    "\" at y0 = {1., 0.999}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"6ff14a7c-c76b-4773-995f-\
-dbf43ec0f7ac"],
+  "RowDefault"]], "Print",ExpressionUUID->"1fbaec18-bd1d-4e39-af47-\
+6772b3f3a1ec"],
 
 Cell[BoxData[
  TemplateBox[{"\"  min x over all scan endpoints = \"", "\"-2.79e-17\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e34a2967-3828-4460-9c9b-\
-883005c612c8"],
+  "RowDefault"]], "Print",ExpressionUUID->"91f5952c-91fd-493e-83c4-\
+10dbd1104476"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"--- case \"", "\"q3_c03\"", "\": q = \"", "3.`", "\", c = \"", "0.3`", 
    "\"  (\"", "0.9`", "\" s)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4087d42d-9fc4-4daa-ae30-\
-9654490c0cd5"],
+  "RowDefault"]], "Print",ExpressionUUID->"185305c3-18c7-4dc9-a7a9-\
+4d19ac960372"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  theory: y_TC = \"", "0.7`", "\", y_SN = \"", "0.8008333333333331`", 
    "\", x_p = \"", "0.18333333333333326`"},
-  "RowDefault"]], "Print",ExpressionUUID->"d5255a31-8aca-4563-8e17-\
-2254abf7e23e"],
+  "RowDefault"]], "Print",ExpressionUUID->"b49de6e7-f7e9-408b-ae30-\
+50aa6a549192"],
 
 Cell[BoxData[
  TemplateBox[{"\"  up-scan jump to x~0 between y0 = \"", 
@@ -13427,8 +14638,8 @@ Cell[BoxData[
    "0.801`", "\", error = \"", "\"1.67e-4\"", "\"  (x just before jump = \"", 
    "0.20000000000000004`", "\", theory x_p = \"", "0.18333333333333326`", 
    "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"a43c8b9c-3f31-4b56-a5e1-\
-bc570d222991"],
+  "RowDefault"]], "Print",ExpressionUUID->"1813c50f-3972-435b-9b78-\
+502c498dbf6c"],
 
 Cell[BoxData[
  TemplateBox[{"\"  down-scan jump up between y0 = \"", 
@@ -13436,49 +14647,49 @@ Cell[BoxData[
      RowBox[{"0.699`", ",", "0.698`"}], "}"}], "\" -> measured y_TC = \"", 
    "0.698`", "\", error = \"", "\"-2.e-3\"", "\"  (x after jump = \"", 
    "0.36847592102665094`", "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"a62fe238-33e1-4f12-a86b-\
-5be8505f10a6"],
+  "RowDefault"]], "Print",ExpressionUUID->"7603ea52-c328-45bf-816a-\
+610a3203ac77"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  hysteresis width: measured \"", "0.10300000000000009`", 
    "\" vs theory \"", "0.10083333333333311`"},
-  "RowDefault"]], "Print",ExpressionUUID->"22f5421c-4218-4e32-a324-\
-9ca0d8af16d3"],
+  "RowDefault"]], "Print",ExpressionUUID->"7b6e40d9-8d0b-4513-8403-\
+1e034718a1b7"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  max |x_up - x_down| = \"", "\"3.67e-1\"", 
    "\" ; away from y_TC (|y0 - y_TC| > 0.02): \"", "\"3.46e-1\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2f570851-7216-41a9-b8b3-\
-1073444c1b73"],
+  "RowDefault"]], "Print",ExpressionUUID->"a109e34f-8f3d-4ee5-ab0c-\
+e19bbcb189da"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  eigenvalue check: max lambda over scan endpoints = \"", "\"1.27e-3\"", 
    "\"; endpoints with lambda > 1e-6 (not yet converged): \"", "2", 
    "\" at y0 = {0.7, 0.699}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4fd5ef13-3efa-4630-8a4c-\
-9483f2d3dd85"],
+  "RowDefault"]], "Print",ExpressionUUID->"6d128ed7-6a17-4e43-bd49-\
+0efdee544389"],
 
 Cell[BoxData[
  TemplateBox[{"\"  min x over all scan endpoints = \"", "\"-2.81e-17\""},
-  "RowDefault"]], "Print",ExpressionUUID->"db1f9902-c51c-4b3a-a0cb-\
-e4baf850c377"],
+  "RowDefault"]], "Print",ExpressionUUID->"a12e344d-1721-4438-8371-\
+b1f83bd81339"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"--- case \"", "\"q05_c0\"", "\": q = \"", "0.5`", "\", c = \"", "0.`", 
-   "\"  (\"", "0.9`", "\" s)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f0e65efb-c299-444b-93f4-\
-d43227a43a06"],
+   "\"  (\"", "1.`", "\" s)\""},
+  "RowDefault"]], "Print",ExpressionUUID->"ddada3a6-b668-464b-9450-\
+9f2fba0c8e15"],
 
 Cell[BoxData[
  TemplateBox[{"\"  theory: y_TC = \"", "1.`", "\", y_SN = \"", 
    RowBox[{"Missing", "[", "\"NoFold\"", "]"}], "\", x_p = \"", 
    RowBox[{"-", "0.5`"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"eb5580ca-e3fa-495f-aa1a-\
-a3d280b36c91"],
+  "RowDefault"]], "Print",ExpressionUUID->"4393e51f-c8eb-4f76-b10d-\
+b70614d4d557"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -13488,28 +14699,28 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"0.999`", ",", "0.998`"}], "}"}], 
    "\" (continuous transition at y_TC = \"", "1.`", "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b9b8f850-6c89-4619-a718-\
-b1fe84811ff3"],
+  "RowDefault"]], "Print",ExpressionUUID->"f4bfcfc7-a932-45e4-a14a-\
+5f249d4198d3"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  max |x_up - x_down| = \"", "\"1.91e-3\"", 
    "\" ; away from y_TC (|y0 - y_TC| > 0.02): \"", "\"3.8e-15\""},
-  "RowDefault"]], "Print",ExpressionUUID->"a691cc20-2735-483c-aaa4-\
-fa3f438be8a9"],
+  "RowDefault"]], "Print",ExpressionUUID->"5aba5f0b-f2a4-42fc-a3b9-\
+69754c4bf212"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"  eigenvalue check: max lambda over scan endpoints = \"", "\"8.95e-4\"", 
    "\"; endpoints with lambda > 1e-6 (not yet converged): \"", "1", 
    "\" at y0 = {0.999}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7d3438c9-1005-4487-89be-\
-f435f6fb475a"],
+  "RowDefault"]], "Print",ExpressionUUID->"0375bb77-7411-4a7e-97db-\
+44b853f39f4f"],
 
 Cell[BoxData[
  TemplateBox[{"\"  min x over all scan endpoints = \"", "\"-2.84e-17\""},
-  "RowDefault"]], "Print",ExpressionUUID->"dcc474be-85e8-45a6-83f3-\
-d1b32fea2cbf"],
+  "RowDefault"]], "Print",ExpressionUUID->"b3b455cd-36fd-40de-abf8-\
+3234ea327180"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -13521,17 +14732,17 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"861", ",", "5805"}], "}"}], 
    "\" boar; separatrix (unstable) N = \"", "861"},
-  "RowDefault"]], "Print",ExpressionUUID->"29d267f1-ad18-4824-9f08-\
-494eae123ebd"],
+  "RowDefault"]], "Print",ExpressionUUID->"233c821e-8a77-454d-871e-\
+bb56e801dfe8"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"== T08b done. Figures: T08b_hysteresis_loop, T08b_hysteresis_controls, \
 T08b_bistability_timeseries\""},
-  "RowDefault"]], "Print",ExpressionUUID->"ebf83e76-10ad-4f57-9758-\
-c20a0f4ee0cf"],
+  "RowDefault"]], "Print",ExpressionUUID->"41c6694a-0761-49e8-a9ea-\
+666f9399b2a0"],
 
-Cell["figMain", "Input",ExpressionUUID->"e713c459-1166-4463-a643-0f8db2cbfbfc"],
+Cell["figMain", "Input",ExpressionUUID->"d726aba9-5951-46ca-8169-a41bb9541789"],
 
 Cell[BoxData[
  GraphicsBox[{{{
@@ -14190,10 +15401,10 @@ eO3CC8zRMVvQxzgM3aa52jB70Mc4Hm0r7riw3h70YUL7r1FsTKE96MOEY/IC
    "\"M1b hysteresis: q = 3, c = 0 (fixed predator density y0)\"", 
     TraditionalForm],
   PlotRange->{{0.5, 1.6}, {-0.05, 1.05}},
-  PlotRangeClipping->True]], "Output",ExpressionUUID->"8b2c7843-232c-4316-\
-8a07-b15cdaccc145"],
+  PlotRangeClipping->True]], "Output",ExpressionUUID->"0cd123f7-a45d-4a93-\
+92c2-3ea3c9caea9b"],
 
-Cell["figCtrl", "Input",ExpressionUUID->"01d59515-8968-4755-b6ac-618b4265754b"],
+Cell["figCtrl", "Input",ExpressionUUID->"3e27d893-e4f0-4764-bc37-f1b4692b8f1a"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -15517,10 +16728,10 @@ CDIPAd6luwF3qkPmIWBPgyvmhs0h8+DlnkdlHjxWqBLOq8+P4n+3oTiP
   ImageSize->1100,
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 1080.}, {-381.0502294921875, 0}},
-  PlotRangePadding->Automatic]], "Output",ExpressionUUID->"8e724112-a5e2-4c69-\
-8447-2c73d9655cba"],
+  PlotRangePadding->Automatic]], "Output",ExpressionUUID->"2f9aa129-dc2d-4392-\
+bc2d-77ec27753767"],
 
-Cell["figBi", "Input",ExpressionUUID->"e4303507-4700-4f03-a37f-2420ed0e93b7"],
+Cell["figBi", "Input",ExpressionUUID->"d055e68b-b5c4-4c7a-b495-f8d3ead4b632"],
 
 Cell[BoxData[
  GraphicsBox[{
@@ -19321,13 +20532,13 @@ OF86t32n3gEEX5QrZ6NveCycf8t68uVlqxH8ebm7vv7/j+ADAEPXa3A=
   PlotRangePadding->{{
      Scaled[0.02], 
      Scaled[0.02]}, {0, 0}},
-  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"f31cf539-59b5-\
-4731-84d0-45763957c217"]
+  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"43eef5c7-edb7-\
+436e-876a-5b53c62cfbf6"]
 },
 WindowSize->{1100, 900},
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
-ExpressionUUID->"0e8cbafc-734f-437e-9664-415008927647"
+ExpressionUUID->"8199b021-233a-4466-92e9-c69d1ad4eb16"
 ]
 (* End of Notebook Content *)
 
@@ -19340,127 +20551,135 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[554, 20, 171, 3, 70, "Title",ExpressionUUID->"721305c7-1a6a-4ce1-b654-a99bac99b9c8"],
-Cell[728, 25, 534, 7, 70, "Text",ExpressionUUID->"6c13416b-ce4a-4a61-ab96-48bf6f26e0f7"],
-Cell[1265, 34, 82, 0, 70, "Section",ExpressionUUID->"a19f0a84-20a3-44c6-9611-c128fdb57372"],
-Cell[1350, 36, 220, 4, 70, "Input",ExpressionUUID->"c5088156-d532-46f6-a076-615411d771e6"],
-Cell[1573, 42, 191, 4, 70, "Output",ExpressionUUID->"7e9eebc3-1d1c-4e22-a6bc-15f49a5d8c0b"],
-Cell[1767, 48, 118, 0, 70, "Section",ExpressionUUID->"ffd39d52-1b93-471b-9b74-0578e315b659"],
-Cell[1888, 50, 671, 9, 70, "Text",ExpressionUUID->"cf5f151a-f24b-4168-96bc-35aff7b5108e"],
-Cell[2562, 61, 84, 0, 70, "Input",ExpressionUUID->"7f2c80e4-6663-494d-977b-c1ccc221c3bd"],
-Cell[2649, 63, 71236, 1352, 70, "Output",ExpressionUUID->"ddb80255-3875-4f51-97c4-b019cfd0756a"],
-Cell[73888, 1417, 86, 0, 70, "Input",ExpressionUUID->"abf02f9e-a9dc-48be-9da2-7b0c15b306c8"],
-Cell[73977, 1419, 755, 14, 70, "Output",ExpressionUUID->"0aa2671f-493a-4cc6-ae09-b03cfeef0496"],
-Cell[74735, 1435, 92, 0, 70, "Input",ExpressionUUID->"d59aa415-d73a-4d29-b05e-c8aafac0cd7a"],
-Cell[74830, 1437, 1411, 23, 70, "Output",ExpressionUUID->"9514d150-017f-4e0e-8f5e-691ce26f9a26"],
-Cell[76244, 1462, 152, 2, 70, "Section",ExpressionUUID->"cb22e364-d6c9-4169-9128-523bcb230eeb"],
-Cell[76399, 1466, 1126, 16, 70, "Text",ExpressionUUID->"a466143e-baa7-4e81-806f-40e66fc71f39"],
-Cell[77528, 1484, 158, 2, 70, "Input",ExpressionUUID->"4bf4eb52-14db-4857-8114-4354997f24d2"],
-Cell[77689, 1488, 252, 5, 70, "Print",ExpressionUUID->"2515cafb-30fe-4efa-a70f-dddcbf17d7b6"],
-Cell[77944, 1495, 268, 5, 70, "Print",ExpressionUUID->"217f6b7e-9f83-442f-a7e4-44ffd5353da2"],
-Cell[78215, 1502, 310, 7, 70, "Print",ExpressionUUID->"d5ef2bd0-ed67-4d54-8bcf-7e69503c8eb5"],
-Cell[78528, 1511, 342, 6, 70, "Print",ExpressionUUID->"d396e64e-899d-46f3-86db-c17e1d730956"],
-Cell[78873, 1519, 237, 6, 70, "Print",ExpressionUUID->"76642be5-9662-478b-9a00-35f9d5dcb331"],
-Cell[79113, 1527, 244, 6, 70, "Print",ExpressionUUID->"9a20a451-6483-49f3-ba9f-94202e739659"],
-Cell[79360, 1535, 184, 4, 70, "Print",ExpressionUUID->"1ebc2192-a000-40cf-bc99-dc77491089ea"],
-Cell[79547, 1541, 288, 6, 70, "Print",ExpressionUUID->"5c771209-91e7-4c06-8966-76d8a416a3a6"],
-Cell[79838, 1549, 242, 5, 70, "Print",ExpressionUUID->"743e51c3-99a0-4cf3-8d90-efb73e20a025"],
-Cell[80083, 1556, 856, 23, 70, "Print",ExpressionUUID->"dce6c056-4ea6-45f4-b93a-2447ffbf6142"],
-Cell[80942, 1581, 239, 5, 70, "Print",ExpressionUUID->"dc183b42-9f1a-44c1-b8f5-f9585dcfd191"],
-Cell[81184, 1588, 111, 0, 70, "Input",ExpressionUUID->"2196af26-b0e8-4ece-8c93-ed12d7f54896"],
-Cell[81298, 1590, 303152, 5367, 70, "Output",ExpressionUUID->"55142ce1-f5b0-44c1-8936-377c5f4072e2"],
-Cell[384453, 6959, 80, 0, 70, "Input",ExpressionUUID->"54dfe7b3-1596-4b90-ad72-edaa5a6cbad2"],
-Cell[384536, 6961, 46736, 972, 70, "Output",ExpressionUUID->"6748215d-c071-41c5-b3aa-95cd0caa0375"],
-Cell[431275, 7935, 81, 0, 70, "Input",ExpressionUUID->"6945a262-ea50-4f84-99be-15dae97dcce7"],
-Cell[431359, 7937, 31833, 642, 70, "Output",ExpressionUUID->"8acc5030-3206-47f6-8268-3af710477123"],
-Cell[463195, 8581, 79, 0, 70, "Input",ExpressionUUID->"f1929043-3ad6-432e-931e-ee8157841ee7"],
-Cell[463277, 8583, 158367, 2901, 70, "Output",ExpressionUUID->"2f1c2da8-5a30-45a1-a127-88476a585e9b"],
-Cell[621647, 11486, 133, 0, 70, "Section",ExpressionUUID->"4163e6ce-d6b1-4861-9fa7-901a3f6564e5"],
-Cell[621783, 11488, 836, 12, 70, "Text",ExpressionUUID->"e826690e-a83f-4f5a-9f56-8bd6aae1976a"],
-Cell[622622, 11502, 161, 3, 70, "Input",ExpressionUUID->"f7c8fe21-0cb3-4869-aae3-831677c3e052"],
-Cell[622786, 11507, 154, 3, 70, "Print",ExpressionUUID->"7a9c153f-33c8-4ccb-ad30-4e22559fe309"],
-Cell[622943, 11512, 302, 7, 70, "Print",ExpressionUUID->"66b269d5-5924-4108-9639-100d29a81875"],
-Cell[623248, 11521, 275, 8, 70, "Print",ExpressionUUID->"df331216-286b-40ea-bac7-0b95af001106"],
-Cell[623526, 11531, 211, 5, 70, "Print",ExpressionUUID->"8b03509d-9c91-4e33-888c-e31f4da1f993"],
-Cell[623740, 11538, 525, 13, 70, "Print",ExpressionUUID->"858b983b-b9dd-4cb8-8e8b-bd9510b77732"],
-Cell[624268, 11553, 555, 15, 70, "Print",ExpressionUUID->"d1683137-e8d9-47cc-a031-99264bb7cc05"],
-Cell[624826, 11570, 427, 12, 70, "Print",ExpressionUUID->"837e1640-88be-49a1-92fe-6b6e6652a7cd"],
-Cell[625256, 11584, 260, 6, 70, "Print",ExpressionUUID->"e9f66f4b-ec7a-4988-a3fb-d8895726110c"],
-Cell[625519, 11592, 249, 5, 70, "Print",ExpressionUUID->"b60cffb1-028a-46c1-8828-aa90d3ea5e53"],
-Cell[625771, 11599, 170, 3, 70, "Print",ExpressionUUID->"5c5ae961-dd62-445a-93d0-f8e986621710"],
-Cell[625944, 11604, 166, 3, 70, "Print",ExpressionUUID->"4680b687-f099-42ce-9d46-ef2fa118e289"],
-Cell[626113, 11609, 271, 5, 70, "Print",ExpressionUUID->"1f18856a-577e-4ab6-9fdd-07a1dffdb1fb"],
-Cell[626387, 11616, 141, 3, 70, "Print",ExpressionUUID->"a60e13b7-5ba4-4579-bf71-af46fbcae565"],
-Cell[626531, 11621, 201, 5, 70, "Print",ExpressionUUID->"d77ba356-e042-464d-95aa-b3a53dfc9d24"],
-Cell[626735, 11628, 211, 5, 70, "Print",ExpressionUUID->"10578f6d-b91f-4906-a5cd-9173c9b83f34"],
-Cell[626949, 11635, 177, 3, 70, "Print",ExpressionUUID->"1d550750-8e77-4e81-b36f-e37bb7a9f58a"],
-Cell[627129, 11640, 201, 5, 70, "Print",ExpressionUUID->"c48952c9-bfba-44b9-ac67-1b940dba6438"],
-Cell[627333, 11647, 192, 4, 70, "Print",ExpressionUUID->"ec761af2-5c6d-487d-918a-de666b5123ae"],
-Cell[627528, 11653, 189, 4, 70, "Print",ExpressionUUID->"522f7653-7725-4259-a7dd-2290bb7dd2bb"],
-Cell[627720, 11659, 212, 6, 70, "Print",ExpressionUUID->"8fbc449a-3b24-4695-ac60-67ab0c746e5e"],
-Cell[627935, 11667, 201, 5, 70, "Print",ExpressionUUID->"523404cc-96a5-4519-95fe-a9db31ff2fd9"],
-Cell[628139, 11674, 147, 3, 70, "Print",ExpressionUUID->"4df238d4-1c35-4238-8f62-ea97e3bad5f5"],
-Cell[628289, 11679, 174, 3, 70, "Print",ExpressionUUID->"54268f96-6df4-4df0-8a49-1511920dba6a"],
-Cell[628466, 11684, 182, 4, 70, "Print",ExpressionUUID->"755b2156-c9c9-49ea-9c97-986a8ce1c050"],
-Cell[628651, 11690, 174, 3, 70, "Print",ExpressionUUID->"9f3a40cb-3658-45df-ad3a-4ef232b18bf0"],
-Cell[628828, 11695, 179, 4, 70, "Print",ExpressionUUID->"d10a6015-5ed6-4c49-bd4d-6ae5745d574d"],
-Cell[629010, 11701, 205, 5, 70, "Print",ExpressionUUID->"a1af690b-95ae-4b5f-b6bf-8516813a4dde"],
-Cell[629218, 11708, 171, 3, 70, "Print",ExpressionUUID->"6d0c3394-5132-4654-8a35-de4031896fc7"],
-Cell[629392, 11713, 179, 4, 70, "Print",ExpressionUUID->"8af4db4f-bd59-435a-8a50-6c6afde70c6e"],
-Cell[629574, 11719, 171, 3, 70, "Print",ExpressionUUID->"2b16147f-4f1a-45ae-9981-1a5e03430272"],
-Cell[629748, 11724, 164, 3, 70, "Print",ExpressionUUID->"2b809b71-e112-4f07-b610-632a05ad3ae8"],
-Cell[629915, 11729, 220, 6, 70, "Print",ExpressionUUID->"b47e12f7-b795-4703-b1a4-204ea349a60c"],
-Cell[630138, 11737, 229, 6, 70, "Print",ExpressionUUID->"169f7b72-ae05-4a08-9d4c-232bcab84aa8"],
-Cell[630370, 11745, 228, 6, 70, "Print",ExpressionUUID->"7fcd1ad5-471a-4c7a-b85b-9f59384503b0"],
-Cell[630601, 11753, 198, 5, 70, "Print",ExpressionUUID->"e6d9349a-4093-409d-a736-4a0900c0392e"],
-Cell[630802, 11760, 226, 6, 70, "Print",ExpressionUUID->"77416122-7b03-4293-8dd6-d1405d368307"],
-Cell[631031, 11768, 152, 3, 70, "Print",ExpressionUUID->"688a8dc0-1f10-425d-8e6e-9020dd771bd6"],
-Cell[631186, 11773, 185, 4, 70, "Print",ExpressionUUID->"eb60ee5a-6624-4bb5-84b9-97d231a2bdd1"],
-Cell[631374, 11779, 197, 5, 70, "Print",ExpressionUUID->"9c3f12f5-60ba-4926-b0e4-b884f61b8b9d"],
-Cell[631574, 11786, 168, 3, 70, "Print",ExpressionUUID->"02fa7f43-6b81-41f1-87ce-d5435700a27b"],
-Cell[631745, 11791, 241, 6, 70, "Print",ExpressionUUID->"a6352b37-8754-41ea-92bd-ca3bd69e3e54"],
-Cell[631989, 11799, 239, 6, 70, "Print",ExpressionUUID->"b1bd63de-de1e-4ea6-9000-bc0488ccde5f"],
-Cell[632231, 11807, 835, 16, 70, "Print",ExpressionUUID->"07d14277-3417-4b14-918d-5974b1d47403"],
-Cell[633069, 11825, 215, 5, 70, "Print",ExpressionUUID->"bb09c937-1ad8-41db-a803-c3cf13cb5124"],
-Cell[633287, 11832, 156, 2, 70, "Input",ExpressionUUID->"a4f47af9-6c6d-45bf-b2d5-2d2ece76bb30"],
-Cell[633446, 11836, 75666, 1448, 70, "Output",ExpressionUUID->"26fd4850-f7cf-4fce-b1f8-2603d973aaa1"],
-Cell[709115, 13286, 147, 2, 70, "Section",ExpressionUUID->"a4c845e8-a63e-4fce-b5dd-75671b97bebe"],
-Cell[709265, 13290, 1427, 21, 70, "Text",ExpressionUUID->"8a0ad0e9-d00d-4eb5-bc2f-369429dc7c5a"],
-Cell[710695, 13313, 170, 3, 70, "Input",ExpressionUUID->"104ab490-8751-4e5d-adac-254cf2afc2cd"],
-Cell[710868, 13318, 325, 6, 70, "Print",ExpressionUUID->"eed9fe08-4d38-479d-b485-0a9d0444cadf"],
-Cell[711196, 13326, 203, 5, 70, "Print",ExpressionUUID->"bb82da1f-4fd2-41c3-9ba1-811c6e965ceb"],
-Cell[711402, 13333, 200, 5, 70, "Print",ExpressionUUID->"8544acbb-9e43-4c00-9c62-ef88f93ce28f"],
-Cell[711605, 13340, 218, 6, 70, "Print",ExpressionUUID->"2d283cf4-1637-460c-9ee4-bf7335191619"],
-Cell[711826, 13348, 221, 5, 70, "Print",ExpressionUUID->"011ae1a6-b925-4910-b43f-a340b1362bc0"],
-Cell[712050, 13355, 230, 5, 70, "Print",ExpressionUUID->"71e5a6ff-be21-4d4c-bc83-09e2ec165a7f"],
-Cell[712283, 13362, 414, 8, 70, "Print",ExpressionUUID->"4193e905-996c-4ce7-8b40-c5fa7e990319"],
-Cell[712700, 13372, 354, 7, 70, "Print",ExpressionUUID->"f0fccd8d-a49a-4636-9b15-764014a2e3c0"],
-Cell[713057, 13381, 222, 5, 70, "Print",ExpressionUUID->"02f0d97d-92d6-44fc-9da3-ea37f30044da"],
-Cell[713282, 13388, 229, 5, 70, "Print",ExpressionUUID->"7788a742-a472-4cfe-a596-5ac36d5a6e37"],
-Cell[713514, 13395, 292, 6, 70, "Print",ExpressionUUID->"6ff14a7c-c76b-4773-995f-dbf43ec0f7ac"],
-Cell[713809, 13403, 171, 3, 70, "Print",ExpressionUUID->"e34a2967-3828-4460-9c9b-883005c612c8"],
-Cell[713983, 13408, 223, 5, 70, "Print",ExpressionUUID->"4087d42d-9fc4-4daa-ae30-9654490c0cd5"],
-Cell[714209, 13415, 232, 5, 70, "Print",ExpressionUUID->"d5255a31-8aca-4563-8e17-2254abf7e23e"],
-Cell[714444, 13422, 413, 8, 70, "Print",ExpressionUUID->"a43c8b9c-3f31-4b56-a5e1-bc570d222991"],
-Cell[714860, 13432, 355, 7, 70, "Print",ExpressionUUID->"a62fe238-33e1-4f12-a86b-5be8505f10a6"],
-Cell[715218, 13441, 223, 5, 70, "Print",ExpressionUUID->"22f5421c-4218-4e32-a324-9ca0d8af16d3"],
-Cell[715444, 13448, 229, 5, 70, "Print",ExpressionUUID->"2f570851-7216-41a9-b8b3-1073444c1b73"],
-Cell[715676, 13455, 293, 6, 70, "Print",ExpressionUUID->"4fd5ef13-3efa-4630-8a4c-9483f2d3dd85"],
-Cell[715972, 13463, 171, 3, 70, "Print",ExpressionUUID->"db1f9902-c51c-4b3a-a0cb-e4baf850c377"],
-Cell[716146, 13468, 223, 5, 70, "Print",ExpressionUUID->"f0e65efb-c299-444b-93f4-d43227a43a06"],
-Cell[716372, 13475, 253, 5, 70, "Print",ExpressionUUID->"eb5580ca-e3fa-495f-aa1a-a3d280b36c91"],
-Cell[716628, 13482, 392, 9, 70, "Print",ExpressionUUID->"b9b8f850-6c89-4619-a718-b1fe84811ff3"],
-Cell[717023, 13493, 229, 5, 70, "Print",ExpressionUUID->"a691cc20-2735-483c-aaa4-fa3f438be8a9"],
-Cell[717255, 13500, 288, 6, 70, "Print",ExpressionUUID->"7d3438c9-1005-4487-89be-f435f6fb475a"],
-Cell[717546, 13508, 171, 3, 70, "Print",ExpressionUUID->"dcc474be-85e8-45a6-83f3-d1b32fea2cbf"],
-Cell[717720, 13513, 467, 11, 70, "Print",ExpressionUUID->"29d267f1-ad18-4824-9f08-494eae123ebd"],
-Cell[718190, 13526, 223, 5, 70, "Print",ExpressionUUID->"ebf83e76-10ad-4f57-9758-c20a0f4ee0cf"],
-Cell[718416, 13533, 79, 0, 70, "Input",ExpressionUUID->"e713c459-1166-4463-a643-0f8db2cbfbfc"],
-Cell[718498, 13535, 32929, 658, 70, "Output",ExpressionUUID->"8b2c7843-232c-4316-8a07-b15cdaccc145"],
-Cell[751430, 14195, 79, 0, 70, "Input",ExpressionUUID->"01d59515-8968-4755-b6ac-618b4265754b"],
-Cell[751512, 14197, 67594, 1323, 70, "Output",ExpressionUUID->"8e724112-a5e2-4c69-8447-2c73d9655cba"],
-Cell[819109, 15522, 77, 0, 70, "Input",ExpressionUUID->"e4303507-4700-4f03-a37f-2420ed0e93b7"],
-Cell[819189, 15524, 216273, 3800, 70, "Output",ExpressionUUID->"f31cf539-59b5-4731-84d0-45763957c217"]
+Cell[554, 20, 171, 3, 70, "Title",ExpressionUUID->"67e8e214-654a-4da4-abf3-99e394b96d53"],
+Cell[728, 25, 577, 8, 70, "Text",ExpressionUUID->"54244f94-ea50-4c8e-9d10-d59276142c3e"],
+Cell[1308, 35, 82, 0, 70, "Section",ExpressionUUID->"3dadc69e-5b46-4b04-872e-ee4315894b2a"],
+Cell[1393, 37, 220, 4, 70, "Input",ExpressionUUID->"0510a76c-5538-4dc9-9a1a-c039ba850ed1"],
+Cell[1616, 43, 191, 4, 70, "Output",ExpressionUUID->"de1ef7bf-5d98-454d-b263-1cf14569bdb0"],
+Cell[1810, 49, 133, 0, 70, "Section",ExpressionUUID->"f560b4b6-109c-4f91-bd91-97b2c47b9631"],
+Cell[1946, 51, 944, 14, 70, "Text",ExpressionUUID->"7327802d-8497-4206-bc65-061822d6cd84"],
+Cell[2893, 67, 169, 3, 70, "Input",ExpressionUUID->"fa96bff3-eecf-4826-ba04-ef7ea8540d01"],
+Cell[3065, 72, 341, 7, 70, "Print",ExpressionUUID->"427630e9-45a8-447e-9c00-9eaaae6fdc56"],
+Cell[3409, 81, 164, 3, 70, "Input",ExpressionUUID->"9a378423-96a1-4c85-839f-17acc05f893e"],
+Cell[3576, 86, 27355, 491, 70, "Output",ExpressionUUID->"534fb4e0-a9c8-4803-b5f5-d17c69245bea"],
+Cell[30934, 579, 81, 0, 70, "Input",ExpressionUUID->"bf3528bf-b76f-4950-9839-cc05ca369d5f"],
+Cell[31018, 581, 8985, 222, 70, "Output",ExpressionUUID->"4d608de3-e727-493f-9a86-53994d282b3f"],
+Cell[40006, 805, 118, 0, 70, "Section",ExpressionUUID->"f31795fe-bec7-4dbd-a3ee-48c785d71a8c"],
+Cell[40127, 807, 671, 9, 70, "Text",ExpressionUUID->"1d0f4d43-4c6d-47da-adb6-06b96a1a0ef2"],
+Cell[40801, 818, 84, 0, 70, "Input",ExpressionUUID->"6cc39dec-c8d6-40df-b5bd-9417dc03d9b8"],
+Cell[40888, 820, 94547, 1802, 70, "Output",ExpressionUUID->"4515d4ff-ab9d-4df6-95b0-2628578ee7e6"],
+Cell[135438, 2624, 86, 0, 70, "Input",ExpressionUUID->"e8160f45-9347-487c-b4a7-d4a7223b4bd1"],
+Cell[135527, 2626, 755, 14, 70, "Output",ExpressionUUID->"59ce5b43-40be-45c1-9030-d91f40ffb803"],
+Cell[136285, 2642, 92, 0, 70, "Input",ExpressionUUID->"832d1fcd-e988-462f-92e1-105f42251216"],
+Cell[136380, 2644, 1691, 27, 70, "Output",ExpressionUUID->"82f5a348-8615-46a6-9cde-46c8a43b8883"],
+Cell[138074, 2673, 152, 2, 70, "Section",ExpressionUUID->"8325b76b-eb8f-4413-96e8-51a84119b7e4"],
+Cell[138229, 2677, 1126, 16, 70, "Text",ExpressionUUID->"ca2ae317-0298-4025-b6b1-f7642390d683"],
+Cell[139358, 2695, 158, 2, 70, "Input",ExpressionUUID->"acc1f97a-907d-4fb7-9ea6-839b5353da54"],
+Cell[139519, 2699, 252, 5, 70, "Print",ExpressionUUID->"2dfd16eb-0edf-4811-bcfd-be0e93791c3c"],
+Cell[139774, 2706, 268, 5, 70, "Print",ExpressionUUID->"3819ce01-83f1-4793-b01b-931483d48c63"],
+Cell[140045, 2713, 310, 7, 70, "Print",ExpressionUUID->"7e50d6d2-a6be-4425-a28b-f5750e710c86"],
+Cell[140358, 2722, 342, 6, 70, "Print",ExpressionUUID->"8e25cbb4-60da-4408-90a7-caeddf71b4b6"],
+Cell[140703, 2730, 237, 6, 70, "Print",ExpressionUUID->"ab5ee0b0-c498-48b6-8168-44b5bf997d0d"],
+Cell[140943, 2738, 244, 6, 70, "Print",ExpressionUUID->"a88c5020-f509-4016-b39c-d9e47e2a9478"],
+Cell[141190, 2746, 184, 4, 70, "Print",ExpressionUUID->"a33e53a1-c6b1-4afc-a96f-1e07ad32e0ce"],
+Cell[141377, 2752, 288, 6, 70, "Print",ExpressionUUID->"7e5dbc4f-0c1b-4f99-a663-3bf3685abb95"],
+Cell[141668, 2760, 242, 5, 70, "Print",ExpressionUUID->"2d0dbfd6-607a-4f37-8df5-6c82e9bec3ea"],
+Cell[141913, 2767, 856, 23, 70, "Print",ExpressionUUID->"541f9c1f-04d1-48b1-ac8b-9c2a01e1f1f3"],
+Cell[142772, 2792, 239, 5, 70, "Print",ExpressionUUID->"8d50ac75-c617-4aae-8093-425ca1f588b4"],
+Cell[143014, 2799, 111, 0, 70, "Input",ExpressionUUID->"8c80d19d-3f00-4a5c-9b3a-6efd2fe96768"],
+Cell[143128, 2801, 303152, 5367, 70, "Output",ExpressionUUID->"348378f1-7937-4ca5-a551-366c690bbf7c"],
+Cell[446283, 8170, 80, 0, 70, "Input",ExpressionUUID->"e139db28-cb5b-4d0d-84ee-efc81fcd60cd"],
+Cell[446366, 8172, 46736, 972, 70, "Output",ExpressionUUID->"562f9af8-127f-4db7-a9ca-47e4461f9590"],
+Cell[493105, 9146, 81, 0, 70, "Input",ExpressionUUID->"09bbadff-f8c8-4abd-b256-2b2d764c30ba"],
+Cell[493189, 9148, 31833, 642, 70, "Output",ExpressionUUID->"10ef14b7-0cbe-4da9-821e-6a64a2bee857"],
+Cell[525025, 9792, 79, 0, 70, "Input",ExpressionUUID->"fab2d277-6f7a-40a5-8c49-1749bc11f7cb"],
+Cell[525107, 9794, 158367, 2901, 70, "Output",ExpressionUUID->"6c2f5e29-afb5-48ad-b0fd-4d0ccc2b661b"],
+Cell[683477, 12697, 133, 0, 70, "Section",ExpressionUUID->"99a15dca-a37b-4f26-a43a-fa54da993eab"],
+Cell[683613, 12699, 836, 12, 70, "Text",ExpressionUUID->"4bf5d688-857f-44cb-ab6a-d07119987099"],
+Cell[684452, 12713, 161, 3, 70, "Input",ExpressionUUID->"53427e71-269c-4b91-970f-56c266a26981"],
+Cell[684616, 12718, 154, 3, 70, "Print",ExpressionUUID->"5e124a30-1f8c-41de-9d9a-1fd4a730701b"],
+Cell[684773, 12723, 302, 7, 70, "Print",ExpressionUUID->"20d2a981-6bf5-4ae4-a782-989c1d0ad293"],
+Cell[685078, 12732, 275, 8, 70, "Print",ExpressionUUID->"a313f7a8-3d35-4d0a-93f4-a937aba11e13"],
+Cell[685356, 12742, 211, 5, 70, "Print",ExpressionUUID->"028ef56c-15ba-44e6-afbb-6cca40b76ea5"],
+Cell[685570, 12749, 525, 13, 70, "Print",ExpressionUUID->"108406fe-ddc8-4ca2-8310-301951244261"],
+Cell[686098, 12764, 555, 15, 70, "Print",ExpressionUUID->"50bbd76e-655b-456d-9a31-04ddde751f24"],
+Cell[686656, 12781, 427, 12, 70, "Print",ExpressionUUID->"71efe91d-ee46-4de8-82ad-766b75a2a824"],
+Cell[687086, 12795, 260, 6, 70, "Print",ExpressionUUID->"a22b3da3-cb5b-4610-9a7a-fda94e6df368"],
+Cell[687349, 12803, 249, 5, 70, "Print",ExpressionUUID->"75c74aa1-0699-4977-9497-5012412b81ec"],
+Cell[687601, 12810, 170, 3, 70, "Print",ExpressionUUID->"2c97b194-2b75-4339-b87b-7a3a405599ad"],
+Cell[687774, 12815, 166, 3, 70, "Print",ExpressionUUID->"7e76ec47-8f6b-451b-b1ce-abc06c23bf0c"],
+Cell[687943, 12820, 271, 5, 70, "Print",ExpressionUUID->"c005b1bc-6a5d-4c47-b7b7-429ce07b99b1"],
+Cell[688217, 12827, 141, 3, 70, "Print",ExpressionUUID->"0428cdc1-cfae-455e-af2f-f04bf6ba0490"],
+Cell[688361, 12832, 201, 5, 70, "Print",ExpressionUUID->"ab7a2a65-6258-44cf-9dec-d8370cb1b983"],
+Cell[688565, 12839, 211, 5, 70, "Print",ExpressionUUID->"2fde9108-8883-49e3-a49b-1827a2a6cc9f"],
+Cell[688779, 12846, 177, 3, 70, "Print",ExpressionUUID->"6f20723a-380d-44a0-928e-18edd2a3a66f"],
+Cell[688959, 12851, 201, 5, 70, "Print",ExpressionUUID->"4db0c1fb-0348-44e7-a2b7-5c23f546c1e8"],
+Cell[689163, 12858, 192, 4, 70, "Print",ExpressionUUID->"bf981006-f31a-4c42-843f-bd8b63cbb470"],
+Cell[689358, 12864, 189, 4, 70, "Print",ExpressionUUID->"efa53e9b-6183-4686-8d5e-b70528c5cb0d"],
+Cell[689550, 12870, 212, 6, 70, "Print",ExpressionUUID->"36cd60d5-4e40-4d5e-bcf4-326459bb5a0e"],
+Cell[689765, 12878, 201, 5, 70, "Print",ExpressionUUID->"956be58d-2e9c-49c8-b88f-8bd90121fdbe"],
+Cell[689969, 12885, 147, 3, 70, "Print",ExpressionUUID->"e395d714-8a9c-4e02-9427-b2862213f764"],
+Cell[690119, 12890, 174, 3, 70, "Print",ExpressionUUID->"2a48d11d-1a37-42ee-8a82-579fdf7c4053"],
+Cell[690296, 12895, 182, 4, 70, "Print",ExpressionUUID->"2f328308-5e30-4b31-9a7b-011be129355e"],
+Cell[690481, 12901, 174, 3, 70, "Print",ExpressionUUID->"d8d82bcd-5c04-4701-8926-0cf62c35690a"],
+Cell[690658, 12906, 179, 4, 70, "Print",ExpressionUUID->"ff4eadbf-4a19-477d-bb1b-b73ebd3b6231"],
+Cell[690840, 12912, 205, 5, 70, "Print",ExpressionUUID->"ed94a591-d7e9-4f5b-8685-3d90dd8a7010"],
+Cell[691048, 12919, 171, 3, 70, "Print",ExpressionUUID->"a2968805-85ed-4e2d-8c47-6a53b79b0dec"],
+Cell[691222, 12924, 179, 4, 70, "Print",ExpressionUUID->"db9c87c2-98e4-4edf-92fc-6516802c1341"],
+Cell[691404, 12930, 171, 3, 70, "Print",ExpressionUUID->"9b02058c-1bb1-445c-80f3-8d64451e2b1a"],
+Cell[691578, 12935, 164, 3, 70, "Print",ExpressionUUID->"e3841aee-4f2a-47ca-bce0-279505894e3d"],
+Cell[691745, 12940, 220, 6, 70, "Print",ExpressionUUID->"7d0817d7-71f4-43dd-9df7-f9eb57a403ed"],
+Cell[691968, 12948, 229, 6, 70, "Print",ExpressionUUID->"523a939d-e803-40b6-8844-edc71e7f972f"],
+Cell[692200, 12956, 228, 6, 70, "Print",ExpressionUUID->"31690a85-c74d-4ccd-ae35-76fcbe471841"],
+Cell[692431, 12964, 198, 5, 70, "Print",ExpressionUUID->"7a0795cc-4709-48f9-84f3-2fcb310703c5"],
+Cell[692632, 12971, 226, 6, 70, "Print",ExpressionUUID->"e5f104ae-821f-4892-bb62-159ff85b96e7"],
+Cell[692861, 12979, 152, 3, 70, "Print",ExpressionUUID->"6799c995-e0ca-4005-b474-44a79739c2da"],
+Cell[693016, 12984, 185, 4, 70, "Print",ExpressionUUID->"86e3accd-cf6a-49b4-bfdd-edde3525d496"],
+Cell[693204, 12990, 197, 5, 70, "Print",ExpressionUUID->"72f90c8c-49c4-4c35-83c3-049dc769c088"],
+Cell[693404, 12997, 168, 3, 70, "Print",ExpressionUUID->"b69db552-2d5a-4348-b644-57ffd58fad21"],
+Cell[693575, 13002, 241, 6, 70, "Print",ExpressionUUID->"510d4507-e9cf-4930-876c-02eeb0a218b4"],
+Cell[693819, 13010, 239, 6, 70, "Print",ExpressionUUID->"a98012f7-da13-41fb-b29a-832d3f6a8ae4"],
+Cell[694061, 13018, 835, 16, 70, "Print",ExpressionUUID->"ca7fbffb-a30b-4dbc-a07d-36dd41dc970a"],
+Cell[694899, 13036, 215, 5, 70, "Print",ExpressionUUID->"ed5efa8d-81c0-46cd-ab80-618e92abee2c"],
+Cell[695117, 13043, 156, 2, 70, "Input",ExpressionUUID->"60882290-dbd2-4aaf-8fd7-f235af67f0bf"],
+Cell[695276, 13047, 75666, 1448, 70, "Output",ExpressionUUID->"f8100ee3-6022-47a1-8689-86e4767a9787"],
+Cell[770945, 14497, 147, 2, 70, "Section",ExpressionUUID->"97906c1d-1e72-466e-8981-513e1fbf5578"],
+Cell[771095, 14501, 1427, 21, 70, "Text",ExpressionUUID->"a0ac7b7b-292c-4bea-b626-72ccd14e64cf"],
+Cell[772525, 14524, 170, 3, 70, "Input",ExpressionUUID->"1694ec6f-25f2-45f1-8369-b03eb49830ee"],
+Cell[772698, 14529, 325, 6, 70, "Print",ExpressionUUID->"c73415fe-93d5-4a86-ab70-44a5bde1f763"],
+Cell[773026, 14537, 203, 5, 70, "Print",ExpressionUUID->"48a5d71b-44fb-4def-8836-d8a8097b37d9"],
+Cell[773232, 14544, 200, 5, 70, "Print",ExpressionUUID->"e7ef42da-cc34-4bc5-9a6e-794d87104a18"],
+Cell[773435, 14551, 218, 6, 70, "Print",ExpressionUUID->"45192908-4989-44ac-af08-e8652e14d6a0"],
+Cell[773656, 14559, 221, 5, 70, "Print",ExpressionUUID->"130a5db2-e9eb-4470-b02a-599f10e2b9a2"],
+Cell[773880, 14566, 230, 5, 70, "Print",ExpressionUUID->"3febdb17-c034-407e-b7d1-fe95ca52f3bd"],
+Cell[774113, 14573, 414, 8, 70, "Print",ExpressionUUID->"5e6cd519-4bc6-48c4-bbdf-ae508d1ea398"],
+Cell[774530, 14583, 354, 7, 70, "Print",ExpressionUUID->"d3caefae-1ce0-48a4-ac0b-a5d629e4263a"],
+Cell[774887, 14592, 222, 5, 70, "Print",ExpressionUUID->"d132d5b7-eb48-4f2d-a648-eaf3023373e6"],
+Cell[775112, 14599, 229, 5, 70, "Print",ExpressionUUID->"47a6c8c1-b830-4f33-abc6-c7949ebf7ad6"],
+Cell[775344, 14606, 292, 6, 70, "Print",ExpressionUUID->"1fbaec18-bd1d-4e39-af47-6772b3f3a1ec"],
+Cell[775639, 14614, 171, 3, 70, "Print",ExpressionUUID->"91f5952c-91fd-493e-83c4-10dbd1104476"],
+Cell[775813, 14619, 223, 5, 70, "Print",ExpressionUUID->"185305c3-18c7-4dc9-a7a9-4d19ac960372"],
+Cell[776039, 14626, 232, 5, 70, "Print",ExpressionUUID->"b49de6e7-f7e9-408b-ae30-50aa6a549192"],
+Cell[776274, 14633, 413, 8, 70, "Print",ExpressionUUID->"1813c50f-3972-435b-9b78-502c498dbf6c"],
+Cell[776690, 14643, 355, 7, 70, "Print",ExpressionUUID->"7603ea52-c328-45bf-816a-610a3203ac77"],
+Cell[777048, 14652, 223, 5, 70, "Print",ExpressionUUID->"7b6e40d9-8d0b-4513-8403-1e034718a1b7"],
+Cell[777274, 14659, 229, 5, 70, "Print",ExpressionUUID->"a109e34f-8f3d-4ee5-ab0c-e19bbcb189da"],
+Cell[777506, 14666, 293, 6, 70, "Print",ExpressionUUID->"6d128ed7-6a17-4e43-bd49-0efdee544389"],
+Cell[777802, 14674, 171, 3, 70, "Print",ExpressionUUID->"a12e344d-1721-4438-8371-b1f83bd81339"],
+Cell[777976, 14679, 222, 5, 70, "Print",ExpressionUUID->"ddada3a6-b668-464b-9450-9f2fba0c8e15"],
+Cell[778201, 14686, 253, 5, 70, "Print",ExpressionUUID->"4393e51f-c8eb-4f76-b10d-b70614d4d557"],
+Cell[778457, 14693, 392, 9, 70, "Print",ExpressionUUID->"f4bfcfc7-a932-45e4-a14a-5f249d4198d3"],
+Cell[778852, 14704, 229, 5, 70, "Print",ExpressionUUID->"5aba5f0b-f2a4-42fc-a3b9-69754c4bf212"],
+Cell[779084, 14711, 288, 6, 70, "Print",ExpressionUUID->"0375bb77-7411-4a7e-97db-44b853f39f4f"],
+Cell[779375, 14719, 171, 3, 70, "Print",ExpressionUUID->"b3b455cd-36fd-40de-abf8-3234ea327180"],
+Cell[779549, 14724, 467, 11, 70, "Print",ExpressionUUID->"233c821e-8a77-454d-871e-bb56e801dfe8"],
+Cell[780019, 14737, 223, 5, 70, "Print",ExpressionUUID->"41c6694a-0761-49e8-a9ea-666f9399b2a0"],
+Cell[780245, 14744, 79, 0, 70, "Input",ExpressionUUID->"d726aba9-5951-46ca-8169-a41bb9541789"],
+Cell[780327, 14746, 32929, 658, 70, "Output",ExpressionUUID->"0cd123f7-a45d-4a93-92c2-3ea3c9caea9b"],
+Cell[813259, 15406, 79, 0, 70, "Input",ExpressionUUID->"3e27d893-e4f0-4764-bc37-f1b4692b8f1a"],
+Cell[813341, 15408, 67594, 1323, 70, "Output",ExpressionUUID->"2f9aa129-dc2d-4392-bc2d-77ec27753767"],
+Cell[880938, 16733, 77, 0, 70, "Input",ExpressionUUID->"d055e68b-b5c4-4c7a-b495-f8d3ead4b632"],
+Cell[881018, 16735, 216273, 3800, 70, "Output",ExpressionUUID->"43eef5c7-edb7-436e-876a-5b53c62cfbf6"]
 }
 ]
 *)
