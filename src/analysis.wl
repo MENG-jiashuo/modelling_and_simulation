@@ -135,3 +135,47 @@ phasePortrait2D[rhs_, {xr_, yr_}, nullX_, xVert_, trajs_List, eqPts_List, title_
         PointLegend[{Black, White}, {"stable equilibrium", "unstable / saddle"},
           LegendMarkers -> {Graphics[{Black, Disk[]}], Graphics[{EdgeForm[Black], White, Disk[]}]}, LabelStyle -> 10]}],
       After]]];
+
+(* ---------- 管理实验：有量纲仿真与评价指标（experiments.md §2；T09、T10、T11 共用） ---------- *)
+(* model："M1"（无天敌）| "M2" | "M3"。物理单位：N 头、P 只、t 年。
+   uFun：控制率随时间的函数（常数控制用 (u &)）。
+   多积分一个变量 H' = u(t) N，得到累计移除头数，避免事后数值积分。 *)
+rhsDim[model_String, {nn_, pp_}, u_, p_] := Switch[model,
+  "M1", {rhsM1Dim[nn, u, p], 0},
+  "M2", rhsM2Dim[{nn, pp}, u, p],
+  "M3", rhsM3Dim[{nn, pp}, u, p]];
+
+simulateMgmt[model_String, uFun_, p_, {n0_, p0_}, tEnd_, opts___] := Module[{nn, pp, hh, t, f},
+  f = rhsDim[model, {nn[t], pp[t]}, uFun[t], p];
+  NDSolveValue[{nn'[t] == f[[1]], pp'[t] == f[[2]], hh'[t] == uFun[t] nn[t],
+      nn[0] == n0, pp[0] == p0, hh[0] == 0}, {nn, pp, hh}, {t, 0, tEnd}, opts]];
+
+(* f(t) = level 的所有穿越时刻：先在 dt 网格上找变号，再用 Brent 法在区间内求根。
+   只擦到阈值而不穿过（切触）的情况会被漏掉；这里 dt = 0.01 年。
+   AccuracyGoal 9：N ~ 10^3 时机器精度只能保证约 1e-12 的绝对误差，要求 1e-12 会报 brmp。 *)
+levelCrossings[f_, level_?NumericQ, {t0_?NumericQ, t1_?NumericQ}, dt_: 0.01] := Module[{ts, vals, idx, tt},
+  ts = Subdivide[N[t0], N[t1], Max[1, Round[(t1 - t0)/dt]]];
+  vals = (f /@ ts) - level;
+  idx = Flatten[Position[Sign[Most[vals]] Sign[Rest[vals]], -1]];
+  (tt /. FindRoot[f[tt] == level, {tt, ts[[#]], ts[[# + 1]]}, Method -> "Brent", AccuracyGoal -> 9]) & /@ idx];
+
+(* [t0, t1] 内 f > level 的总时长 *)
+timeAbove[f_, level_, {t0_, t1_}, crossings_List] := Module[{edges, mids},
+  edges = Join[{t0}, crossings, {t1}];
+  mids = (Most[edges] + Rest[edges])/2;
+  Total[Pick[Differences[edges], (f /@ mids) - level, _?Positive]]];
+
+(* 评价指标：sol = {N, P, H} 的 InterpolatingFunction；评价窗口 [0, tEnd]，尾段 [tailStart, tEnd] *)
+mgmtMetrics[sol_List, p_, tEnd_, tailStart_] := Module[{nf, pf, hf, grid, nv, pv, tail, cr, down, tt},
+  {nf, pf, hf} = sol;
+  grid = Subdivide[0., N[tEnd], Round[tEnd/0.005]];
+  nv = nf /@ grid; pv = pf /@ grid;
+  tail = Pick[nv, Thread[grid >= tailStart]];
+  cr = levelCrossings[nf, p["Ntarget"], {0., tEnd}];
+  down = Select[cr, nf'[#] < 0 &];
+  <|"Npeak" -> Max[nv], "tPeak" -> grid[[First[Ordering[nv, -1]]]], "Nmin" -> Min[nv],
+    "Texc" -> timeAbove[nf, p["Ntarget"], {0., tEnd}, cr], "H" -> hf[tEnd],
+    "NT" -> nf[tEnd], "PT" -> pf[tEnd], "Pmin" -> Min[pv], "Pmax" -> Max[pv],
+    "tailMin" -> Min[tail], "tailMax" -> Max[tail],
+    "tailMean" -> NIntegrate[nf[tt], {tt, tailStart, tEnd}]/(tEnd - tailStart),
+    "tFirstBelow" -> If[down === {}, Missing["NotReached"], First[down]], "crossings" -> cr|>];

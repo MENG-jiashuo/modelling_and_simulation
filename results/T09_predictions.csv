@@ -1,0 +1,5 @@
+"quantity","prediction (written before coding)","result","verdict"
+"ordering of cumulative removal","H(no predator) = 31 500 > H(M3) > H(M2)","H = 31500 / 7930 / 24070 head (no predator / M2 / M3)","matches"
+"time above target, M2","about 4-6 yr","4.41 yr","matches"
+"time above target, M3","about 15-20 yr","24.9 yr","does not match"
+"P0 shifts the first time below N_target by about -ln(P0/2)/s","within 30% (s = 0.85 /yr for M2, 0.139 /yr for M3)","largest relative deviation 0.0737; measured shifts are all slightly larger than predicted","matches"
