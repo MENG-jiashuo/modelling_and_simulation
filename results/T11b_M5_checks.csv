@@ -19,4 +19,4 @@
 "period-3 window (starts at 1 + sqrt 8 = 3.8284): lambda_L < 0","PASS","mu = 3.835: period 3, lambda_L = -0.31"
 "mu = 4.05: orbit becomes negative (model breakdown)","PASS","first negative at year 2, x = -0.05164; 3 years later x = -7.346"
 "Euler(M1, dtau = 2.5, c = 0.3) == M5(rho = 2.5, cd = 0.75) step by step","PASS","max difference over 200 steps = 1.11e-16 (mu = 2.75, stable)"
-"whole parameter-table range has a stable fixed point (mu < 3)","PASS","mu in [1.221, 2.718]"
+"whole parameter-table range has a stable fixed point (mu < 3)","PASS","mu in [1.221, 1.649]; mu < 2, so convergence is monotone (no overshoot)"

@@ -10,14 +10,15 @@
 refs = <|
   "Xinhua2024" -> "新华社, 2024-12-10, 野猪“撒野”怎么办？（河南栾川野猪致害与种群调控报道）. https://www.xinhuanet.com/politics/20241210/a2a08c2ebcd742b09e0bff684fbae104/c.html",
   "Servanty2011" -> "Servanty, S., Gaillard, J.-M., Ronchi, F., Focardi, S., Baubet, E. & Gimenez, O. (2011). Influence of harvesting pressure on demographic tactics: implications for wildlife management. Journal of Applied Ecology 48, 835-843. doi:10.1111/j.1365-2664.2011.02017.x",
-  "Frontiers2024" -> "Human activities reshape the spatial overlap between North Chinese leopard and its wild ungulate prey. Frontiers in Zoology (2024). doi:10.1186/s12983-024-00545-z"
+  "Frontiers2024" -> "Human activities reshape the spatial overlap between North Chinese leopard and its wild ungulate prey. Frontiers in Zoology (2024). doi:10.1186/s12983-024-00545-z",
+  "BieberRuf2005" -> "Bieber, C. & Ruf, T. (2005). Population dynamics in wild boar Sus scrofa: ecology, elasticity of growth rate and implications for the management of pulsed resource consumers. Journal of Applied Ecology 42(6), 1203-1213. doi:10.1111/j.1365-2664.2005.01094.x"
 |>;
 
 params = <|
   (* ---------------- 野猪 ---------------- *)
-  "r" -> <|"value" -> 0.5, "unit" -> "1/yr", "source" -> "scenario",
-    "range" -> {0.2, 1.0},
-    "note" -> "野猪有效净增长率（低密度、无人为控制）。下限锚点：Servanty2011 两个种群渐近 lambda=1.242（轻度狩猎）与 1.115（重度狩猎），ln lambda=0.217 与 0.109/yr，且已含狩猎死亡，故内禀 r 应 >0.217。0.5 为情景中值；上限 1.0 待 Bieber & Ruf (2005) 等文献核实。"|>,
+  "r" -> <|"value" -> 0.5, "unit" -> "1/yr", "source" -> "BieberRuf2005",
+    "range" -> {0.2, 0.5},
+    "note" -> "野猪有效净增长率（低密度、无人为控制）。基线与上限：BieberRuf2005 Table 3 好年景（橡子/山毛榉大丰收 + 暖冬）渐近 lambda=1.63，r=ln 1.63=0.49/yr，取 0.5；它是增长最快的情形（同文：中等 1.09、差 0.85、好坏随机交替的长期平均 lambda_s=1.05）。该文模型无密度依赖、存活率主要来自有狩猎的种群，所以无狩猎时 r 可能略高，文中未给数值。下限：Servanty2011 渐近 lambda=1.242/1.115（已含狩猎死亡，ln=0.217/0.109），取 0.2；且 r 必须大于 u0=0.15，否则 K=N0/(1-u0/r) 的校准不成立。2026-12-07 由 {0.2,1.0} 改为 {0.2,0.5}（经组内确认）。"|>,
   "N0" -> <|"value" -> 7000., "unit" -> "boar", "source" -> "Xinhua2024",
     "range" -> {5000., 10000.},
     "note" -> "栾川县全县野猪种群估算“7000头以上”（下限估计；估算方法与年份报道未说明）。作为初始条件，不作为 2026 年现状。"|>,
@@ -60,7 +61,16 @@ params = <|
     "note" -> "轻度狩猎野猪种群的渐近 lambda（已含狩猎死亡）。M5 图中作为现实参照线。"|>,
   "lambdaHeavy" -> <|"value" -> 1.115, "unit" -> "1 (annual multiplier)", "source" -> "Servanty2011",
     "range" -> {1.115, 1.115},
-    "note" -> "重度狩猎野猪种群的渐近 lambda（已含狩猎死亡）。M5 图中作为现实参照线。"|>
+    "note" -> "重度狩猎野猪种群的渐近 lambda（已含狩猎死亡）。M5 图中作为现实参照线。"|>,
+  "lambdaGood" -> <|"value" -> 1.63, "unit" -> "1 (annual multiplier)", "source" -> "BieberRuf2005",
+    "range" -> {1.63, 1.63},
+    "note" -> "好年景（大丰收 + 暖冬）渐近 lambda，Table 3。M5 图中作为现实参照线。"|>,
+  "lambdaLongRun" -> <|"value" -> 1.05, "unit" -> "1 (annual multiplier)", "source" -> "BieberRuf2005",
+    "range" -> {1.046, 1.058},
+    "note" -> "丰歉年随机交替（平均每 7 年一次大丰收、34% 年份歉收）下的随机增长率 lambda_s，Table 4（95% CI 1.046-1.058）。"|>,
+  "lambdaYearMax" -> <|"value" -> 3.0, "unit" -> "1 (annual multiplier)", "source" -> "BieberRuf2005",
+    "range" -> {0.3, 3.0},
+    "note" -> "BieberRuf2005 讨论部分引用 Feichtner (1998) 30 年狩猎记录算出的逐年 lambda 范围 0.3-3.0，作者认为含抽样误差。是单年波动，不是持续增长率；M5 中只作对照。"|>
 |>;
 
 (* ---------------- 纯数学扫描参数（不对应具体生态情景，design.md §3.6） ---------------- *)

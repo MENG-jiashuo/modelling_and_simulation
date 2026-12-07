@@ -194,11 +194,13 @@ Print["  chaotic case mu = 3.8: identical algebra, rounding-order differences re
 muOfR[r_] := 1 + rhoFromR[r];               (* cd = 0 *)
 muUpper = muOfR[rHiTab];
 distRows = {
-  {"lightly hunted boar (Servanty 2011)", p["lambdaLight"]},
+  {"long-run stochastic lambda_s (Bieber & Ruf 2005)", p["lambdaLongRun"]},
   {"heavily hunted boar (Servanty 2011)", p["lambdaHeavy"]},
-  {"parameter table lower r = 0.2", muOfR[rLoTab]},
-  {"baseline r = 0.5", muOfR[p["r"]]},
-  {"parameter table upper r = 1.0", muUpper},
+  {"lightly hunted boar (Servanty 2011)", p["lambdaLight"]},
+  {"good year: full mast + mild winter (Bieber & Ruf 2005)", p["lambdaGood"]},
+  {"parameter table lower r = " <> nf[rLoTab, {2, 1}], muOfR[rLoTab]},
+  {"baseline r = " <> nf[p["r"], {2, 1}] <> " (= table upper r = " <> nf[rHiTab, {2, 1}] <> ")", muUpper},
+  {"highest single-year lambda, incl. sampling error (Bieber & Ruf 2005)", p["lambdaYearMax"]},
   {"period doubling (mu = 3)", 3.},
   {"chaos onset (mu_inf)", muInfLit},
   {"fully developed chaos (mu = 4)", 4.}};
@@ -208,10 +210,10 @@ distTable = Table[Module[{mu = d[[2]]},
 Print["distance to chaos {case, mu, rho, r_equiv = ln mu, f'(x_star), lambda_L, mu_inf/mu}:"];
 Print /@ distTable;
 recordM5["whole parameter-table range has a stable fixed point (mu < 3)", muUpper < 3,
-  "mu in [" <> nf[muOfR[rLoTab], 4] <> ", " <> nf[muUpper, 4] <> "]"];
+  "mu in [" <> nf[muOfR[rLoTab], 4] <> ", " <> nf[muUpper, 4] <> "]" <> If[muUpper < 2, "; mu < 2, so convergence is monotone (no overshoot)", ""]];
 Print["chaos needs r >= ln(mu_inf) = ", nf[Log[muInfLit], 4], " /yr = ", nf[Log[muInfLit]/rHiTab, 3],
-  " x the table upper bound; annual multiplier ", nf[muInfLit, 4], " = ", nf[muInfLit/p["lambdaLight"], 3], " x Servanty light, ",
-  nf[muInfLit/p["lambdaHeavy"], 3], " x heavy"];
+  " x the table upper bound; annual multiplier ", nf[muInfLit, 4], " = ", nf[muInfLit/p["lambdaGood"], 3], " x Bieber & Ruf good year, ",
+  nf[muInfLit/p["lambdaLight"], 3], " x Servanty light, ", nf[muInfLit/p["lambdaHeavy"], 3], " x heavy"];
 
 (* ================= 9. 图 ================= *)
 muInfLabel = "\!\(\*SubscriptBox[\(\[Mu]\), \(\[Infinity]\)]\)";
@@ -220,11 +222,13 @@ orbitPts = Flatten[Table[Module[{tail = m5TailC[x0M5, rhoOfMu[mu], 0., nTrans, n
 Print["orbit diagram points: ", Length[orbitPts]];
 padL = 70; padR = 20;
 bandEpilog[yr_] := {Opacity[0.18], RGBColor[0.2, 0.6, 0.3], Rectangle[{muOfR[rLoTab], yr[[1]]}, {muUpper, yr[[2]]}]};
+colServ = RGBColor[0.55, 0.35, 0.15]; colBR = RGBColor[0.45, 0.25, 0.65];
+vline[x_, yr_] := Line[{{x, yr[[1]]}, {x, yr[[2]]}}];
+(* 参数表范围的上沿就是基线 r = 0.5，所以不再单独画基线线 *)
 refLines[yr_] := {
-  {RGBColor[0.55, 0.35, 0.15], Thickness[0.004], Line[{{p["lambdaHeavy"], yr[[1]]}, {p["lambdaHeavy"], yr[[2]]}}],
-   Line[{{p["lambdaLight"], yr[[1]]}, {p["lambdaLight"], yr[[2]]}}]},
-  {Darker[Green], Dashed, Line[{{muOfR[p["r"]], yr[[1]]}, {muOfR[p["r"]], yr[[2]]}}]},
-  {GrayLevel[0.4], Dashed, Line[{{3, yr[[1]]}, {3, yr[[2]]}}]},
+  {colServ, Thickness[0.004], vline[p["lambdaHeavy"], yr], vline[p["lambdaLight"], yr]},
+  {colBR, Thickness[0.004], vline[p["lambdaLongRun"], yr], vline[p["lambdaGood"], yr]},
+  {GrayLevel[0.4], Dashed, vline[3, yr]},
   {Red, Dashed, Line[{{muInfLit, yr[[1]]}, {muInfLit, yr[[2]]}}]}};
 rTicks = Table[{Exp[r], ToString[NumberForm[r, {2, 1}]]}, {r, {0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.3}}];
 yrOrb = {0, 1.38};
@@ -234,9 +238,10 @@ figOrbit = ListPlot[orbitPts, PlotStyle -> Directive[Black, PointSize[0.0012]],
     "equivalent continuous r = ln \[Mu]  (1/yr)"},
   FrameTicks -> {{Automatic, None}, {None, rTicks}},
   Prolog -> bandEpilog[yrOrb], Epilog -> {refLines[yrOrb],
-    Text[Style["parameter-table range\nr = 0.2\[Dash]1.0 /yr", 10, Darker[Green, 0.3]], {1.97, 0.18}],
-    Text[Style["Servanty 2011\n\[Lambda] = 1.115, 1.242", 10, RGBColor[0.55, 0.35, 0.15]], {1.27, 1.25}, {-1, 0}],
-    Text[Style["\[Mu] = 3", 10, GrayLevel[0.3]], {3.02, 0.06}, {-1, 0}],
+    Text[Style["parameter-table range r = " <> nf[rLoTab, {2, 1}] <> "\[Dash]" <> nf[rHiTab, {2, 1}] <> " /yr\n(upper edge = baseline)", 10, Darker[Green, 0.3]], {muUpper + 0.04, 0.15}, {-1, 0}],
+    Text[Style["Bieber & Ruf 2005: \[Lambda] = 1.05 (long run), 1.63 (good year)", 10, colBR], {muUpper + 0.04, 1.30}, {-1, 0}],
+    Text[Style["Servanty 2011: \[Lambda] = 1.115, 1.242 (hunted)", 10, colServ], {muUpper + 0.04, 1.20}, {-1, 0}],
+    Text[Style["\[Mu] = 3\n= highest single-year \[Lambda]\n(Bieber & Ruf 2005,\nincl. sampling error)", 10, GrayLevel[0.3]], {3.02, 0.14}, {-1, 0}],
     Text[Style[muInfLabel <> " \[TildeEqual] 3.570", 10, Red], {3.58, 0.06}, {-1, 0}]},
   ImagePadding -> {{padL, padR}, {8, 40}}, ImageSize -> 720, AspectRatio -> 0.42,
   BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12},
@@ -260,13 +265,13 @@ figM5 = Legended[Column[{figOrbit, figLyap}, Spacings -> 0],
      LineLegend[{Directive[GrayLevel[0.15]], Directive[RGBColor[0.2, 0.4, 0.85], Dashed]},
        {"numerical \!\(\*SubscriptBox[\(\[Lambda]\), \(L\)]\) (\!\(\*SuperscriptBox[\(10\), \(5\)]\) years after transient)", "analytic: ln|2\[Minus]\[Mu]| and (1/2)ln|4+2\[Mu]\[Minus]\!\(\*SuperscriptBox[\(\[Mu]\), \(2\)]\)|"}],
      PointLegend[{Red}, {"\!\(\*SubscriptBox[\(\[Lambda]\), \(L\)]\) > 0 (chaos)"}, LegendMarkerSize -> 8],
-     SwatchLegend[{Directive[Opacity[0.25], RGBColor[0.2, 0.6, 0.3]]}, {"parameter-table r range (1+\[Rho] = \!\(\*SuperscriptBox[\(e\), \(r\)]\))"}]}], Spacer[30],
-     LineLegend[{RGBColor[0.55, 0.35, 0.15], Directive[Darker[Green], Dashed], Directive[GrayLevel[0.4], Dashed], Directive[Red, Dashed]},
-       {"Servanty 2011 \[Lambda] (with hunting)", "baseline r = 0.5 /yr", "\[Mu] = 3: period doubling", muInfLabel <> ": chaos onset"}]}],
+     SwatchLegend[{Directive[Opacity[0.25], RGBColor[0.2, 0.6, 0.3]]}, {"parameter-table r range (1+\[Rho] = \!\(\*SuperscriptBox[\(e\), \(r\)]\)); upper edge = baseline"}]}], Spacer[30],
+     LineLegend[{colBR, colServ, Directive[GrayLevel[0.4], Dashed], Directive[Red, Dashed]},
+       {"Bieber & Ruf 2005 \[Lambda] (long run, good year)", "Servanty 2011 \[Lambda] (hunted populations)", "\[Mu] = 3: period doubling", muInfLabel <> ": chaos onset"}]}],
    Below]];
 
 (* 图 2：四个 mu 的物理时间序列（头数 vs 年），每格两条轨道：N0 = 7000 与 7001，展示对初值的敏感性 *)
-tsCases = {{muOfR[p["r"]], "baseline r = 0.5 /yr (realistic)"}, {muUpper, "table upper r = 1.0 /yr"},
+tsCases = {{p["lambdaLongRun"], "long-run \[Lambda] = 1.05 (Bieber & Ruf 2005)"}, {muOfR[p["r"]], "baseline r = 0.5 /yr = good year"},
   {3.3, "\[Mu] = 3.3: period 2 (unrealistic)"}, {3.9, "\[Mu] = 3.9: chaos (unrealistic)"}};
 nYears = 60;
 tsPanel[{mu_, lab_}] := Module[{rho = rhoOfMu[mu], o1, o2, lL, sep},
