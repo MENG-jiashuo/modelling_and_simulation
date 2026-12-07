@@ -1,0 +1,5 @@
+"quantity","prediction (written before coding)","result","verdict"
+"M3 T_exc at u = 0.40 and 0.45 close to, and not longer than, the no-predator values (5.11, 3.65 yr)","T_exc(M3) <= T_exc(no predator)","M3: 4.48, 3.35 yr; no predator: 5.11, 3.65 yr","matches"
+"H(M3) < H(no predator) for 0 < u <= 0.3","yes","0.05: 9533 vs 13249; 0.1: 17575 vs 23733; 0.15: 24070 vs 31500; 0.2: 28889 vs 36617; 0.25: 31872 vs 39182; 0.3: 32897 vs 39351","matches"
+"rebound after stopping: M3 no faster than no predator, and within one cycle period (35 yr)","rebound(M3) >= rebound(no predator), rebound(M3) < 35 yr","M3 / no predator (yr): 0.: 14.6 / 0.; 0.05: 14.1 / 0.; 0.1: 14.4 / 0.; 0.15: Missing[NotReached] / 0.; 0.2: 4.13 / 0.; 0.25: 1.67 / 0.; 0.3: 1.3 / 0.; 0.35: 1.55 / 0.438; 0.4: 2.2 / 1.44; 0.45: 3.26 / 2.68","does not match"
+"H(u) of M3 rises then falls (interior maximum), like the no-predator case","interior maximum","max H: M3 32897 head at u = 0.3; no predator 39557 head at u = 0.28","matches"

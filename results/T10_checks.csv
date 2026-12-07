@@ -1,0 +1,6 @@
+"check","result","detail"
+"no-predator strategies equal the analytic T_exc, H, N(30) and rebound time","PASS","largest error 7.21e-11 (years for times, relative for H and N(30)) over 10 strategies"
+"positivity in all M3 runs, including the 60 years after stopping control","PASS","smallest N or P: 0.7791"
+"M3 strategies reproduce the T09 values at the shared control rates","PASS","max difference 1.11e-16"
+"M3 strategy ranking by T_exc and by H unchanged with WorkingPrecision 24","PASS","same ordering: True; max relative change of T_exc, H, N(30), tail mean: 3.38e-11"
+"matched-budget solutions reproduce the target cumulative removal H*","PASS","8 solutions; max relative error 2.67e-11"
