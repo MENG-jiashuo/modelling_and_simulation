@@ -49,7 +49,18 @@ params = <|
     "note" -> "豹死亡率（平均寿命约 5 年的量级）。待文献核实。"|>,
   "P0" -> <|"value" -> 2., "unit" -> "leopard", "source" -> "scenario",
     "range" -> {1., 10.},
-    "note" -> "已到达的少量天敌（M2/M3 核心实验用小但正的 P0；design.md M2 节）。"|>
+    "note" -> "已到达的少量天敌（M2/M3 核心实验用小但正的 P0；design.md M2 节）。"|>,
+
+  (* ---------------- M5 支线（离散年繁殖，思想实验；design.md v1.3 M5 节） ---------------- *)
+  "cd" -> <|"value" -> 0., "unit" -> "1 (fraction removed per year)", "source" -> "scenario",
+    "range" -> {0., 0.5},
+    "note" -> "M5 每年移除比例（按繁殖前数量）。取 0（无控制）是离混沌最近的情形；控制只会降低 mu=1+rho-cd。"|>,
+  "lambdaLight" -> <|"value" -> 1.242, "unit" -> "1 (annual multiplier)", "source" -> "Servanty2011",
+    "range" -> {1.242, 1.242},
+    "note" -> "轻度狩猎野猪种群的渐近 lambda（已含狩猎死亡）。M5 图中作为现实参照线。"|>,
+  "lambdaHeavy" -> <|"value" -> 1.115, "unit" -> "1 (annual multiplier)", "source" -> "Servanty2011",
+    "range" -> {1.115, 1.115},
+    "note" -> "重度狩猎野猪种群的渐近 lambda（已含狩猎死亡）。M5 图中作为现实参照线。"|>
 |>;
 
 (* ---------------- 纯数学扫描参数（不对应具体生态情景，design.md §3.6） ---------------- *)
@@ -58,7 +69,11 @@ scanParams = <|
   "M1b_qHyst" -> 3., "M1b_qNoHyst" -> 0.5,
   "M1b_y0Range" -> {0.5, 1.6}, "M1b_y0Step" -> 0.001,
   "M1b_cMain" -> 0., "M1b_cBaseline" -> 0.3,
-  "M1b_Tsettle" -> 4000., "M1b_kick" -> 1.*^-6
+  "M1b_Tsettle" -> 4000., "M1b_kick" -> 1.*^-6,
+  (* M5：只在 mu∈[1,4] 内扫描（mu>4 时轨道变负，模型失效） *)
+  "M5_muRange" -> {1., 4.}, "M5_muStep" -> 0.001,
+  "M5_fineRange" -> {2.95, 3.58}, "M5_fineStep" -> 1.*^-4,
+  "M5_muBreak" -> 4.05
 |>;
 
 (* ---------------- 数值设置 ---------------- *)
@@ -66,7 +81,10 @@ numerics = <|
   "seed" -> 2026,
   "refPrecisionGoal" -> 12, "refAccuracyGoal" -> 14,
   "M1_tauEnd" -> 2000.,
-  "convergeTol" -> 0.01
+  "convergeTol" -> 0.01,
+  (* M5 迭代设置 *)
+  "M5_nTrans" -> 5000, "M5_nLyap" -> 100000, "M5_nTransFine" -> 100000,
+  "M5_nPlot" -> 150, "M5_periodTol" -> 1.*^-6, "M5_nFixedTest" -> 20000
 |>;
 
 (* ---------------- 访问与派生量 ---------------- *)
@@ -87,6 +105,11 @@ nondimGroups[p_Association] := <|
   "Ps" -> p["r"]/p["a"]
 |>;
 nondimGroups[] := nondimGroups[physValues[]];
+
+(* M5：连续 r 换算为年繁殖增量 rho。匹配一年内的低密度指数增长：1 + rho = e^r（design.md M5 节）。
+   另一种换算 rho = r*dt 对应 Euler 法，只在讨论数值伪影时使用。 *)
+rhoFromR[r_] := Exp[r] - 1;
+muM5[rho_, cd_] := 1 + rho - cd;
 
 (* 参数表打印（给 notebook / 报告用） *)
 paramTable[] := Dataset[KeyValueMap[

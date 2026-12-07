@@ -5,7 +5,7 @@
      （可放数值，也可放符号，T04 的符号推导直接复用这些函数）。
    - 无量纲版本  rhsXXNondim[state, c, ...]：变量 x=N/K, y=aP/r, tau=r t。
    - Mathematica 中 N 是内置函数，所以野猪数量写作 nn，天敌数量写作 pp。
-   - M5（离散年繁殖）尚未写入 docs/design.md（v1.2），待文档升级到 v1.3 后再加入。
+   - M5（离散年繁殖，思想实验）是差分方程，函数名用 mapM5Dim / mapM5Nondim（design.md v1.3 M5 节）。
 *)
 
 (* ---------- M0：logistic 自然增长 ---------- *)
@@ -19,7 +19,7 @@ rhsM1Dim[nn_, u_, p_] := p["r"] nn (1 - nn/p["K"]) - u nn;
 rhsM1Nondim[x_, c_] := x (1 - x) - c x;
 
 (* ---------- M1b：天敌数量固定为 P0（Holling II），支线：突变与迟滞 ----------
-   CLAUDE.md §7 的 M1b；尚未写入 docs/design.md v1.2。
+   design.md v1.3 M1b 节（CLAUDE.md §7 是 c = 0 的特例）。
    生态含义：天敌密度由外部（保护/放归管理、或其他猎物）维持，变化远慢于野猪，可视为常数。 *)
 rhsM1bDim[nn_, u_, p0_, p_] :=
   p["r"] nn (1 - nn/p["K"]) - u nn - p["a"] nn p0/(1 + p["a"] p["h"] nn);
@@ -47,3 +47,12 @@ toNondim[{nn_, pp_}, p_] := {nn/p["K"], p["a"] pp/p["r"]};
 toDim[{x_, y_}, p_] := {p["K"] x, p["r"] y/p["a"]};
 tauOf[t_, p_] := p["r"] t;
 tOf[tau_, p_] := tau/p["r"];
+
+(* ---------- M5（支线，思想实验）：离散年繁殖，design.md v1.3 M5 节 ----------
+   N_{n+1} = N_n + rho N_n (1 - N_n/K) - cd N_n，n 为年；rho、cd 无量纲。
+   无量纲 x = N/K：x_{n+1} = mu x - rho x^2，mu = 1 + rho - cd。
+   z = (rho/mu) x 时化为 logistic map z_{n+1} = mu z (1 - z)。
+   mu > 4 时轨道离开 [0, mu/rho] 并变负：这是模型失效，不裁剪。 *)
+mapM5Dim[nn_, rho_, cd_, kk_] := nn + rho nn (1 - nn/kk) - cd nn;
+mapM5Nondim[x_, rho_, cd_] := x + rho x (1 - x) - cd x;
+logisticMap[z_, mu_] := mu z (1 - z);
