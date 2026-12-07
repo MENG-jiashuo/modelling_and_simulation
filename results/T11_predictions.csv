@@ -1,0 +1,8 @@
+"quantity","prediction (written before coding)","result","verdict"
+"share of draws rejected because e <= m h","0.1144 (integral over m, h)","11.6% of 1131 draws (1 SE = 0.9%)","matches"
+"M3 long-run class shares by u (stable / cycle / no predator / boar extinct)","pre-computed on 150 000 analytic samples; within 4 points","u = 0.: 14.4% / 79.1% / 6.5% / 0.0%; u = 0.1: 23.6% / 66.1% / 10.3% / 0.0%; u = 0.15: 33.1% / 52.6% / 14.3% / 0.0%; u = 0.2: 39.9% / 35.5% / 24.6% / 0.0%; u = 0.3: 26.2% / 11.5% / 26.4% / 35.9%; largest deviation 3.5 points","matches"
+"comparison theorem: T_exc, H and tail max never larger with predators (every pair)","100% of 5000 pairs (up to tolerance)","min paired differences: dT_exc = 0 yr, dH = 0 head, d tail max = 9.04e0 head","matches"
+"no-predator share meeting the target (tail max <= 2000 / 3500 / 5000)","analytic shares, within 4 points","u = 0.: 0.0% / 0.0% / 0.0%; u = 0.1: 0.0% / 0.0% / 3.7%; u = 0.15: 0.0% / 3.8% / 21.8%; u = 0.2: 2.0% / 24.6% / 49.3%; u = 0.3: 45.5% / 71.3% / 87.9%; largest deviation 3.5 points","matches"
+"paired T_exc gain at u = 0.15 in samples where the predator cannot persist","median < 1 yr","median 0. yr over 143 samples","matches"
+"sample-size stability: first 500 vs all 1000 samples","shares within 3 points; medians of paired T_exc gain within 10% of IQR","largest share change 2.2 points; largest median change 2.8% of IQR","matches"
+"initial-condition grid (u = 0.15): M3 T_exc falls as P0 rises and rises with N0","monotone in both","decreasing in P0 for every N0: True; increasing in N0 for every P0 > 0: False (decreasing in N0 for every P0 > 0: True; e.g. P0 = 3.25: T_exc = 22.31, 21.63, 21.14, 20.78, 20.49 yr for N0 = 5000, 6250, 7500, 8750, 10000)","does not match"

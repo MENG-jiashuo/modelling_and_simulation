@@ -1,0 +1,21 @@
+"u_per_yr","M3_class","n","runs_with_Nmin_below_1_head","runs_with_Pmin_below_0.1"
+0,"stable coexistence",144,0,0
+0,"limit cycle",791,330,0
+0,"predator cannot persist",65,0,2
+0,"boar extinct",0,0,0
+0.1,"stable coexistence",236,0,0
+0.1,"limit cycle",661,221,0
+0.1,"predator cannot persist",103,0,4
+0.1,"boar extinct",0,0,0
+0.15,"stable coexistence",331,4,0
+0.15,"limit cycle",526,166,0
+0.15,"predator cannot persist",143,0,5
+0.15,"boar extinct",0,0,0
+0.2,"stable coexistence",399,22,0
+0.2,"limit cycle",355,106,0
+0.2,"predator cannot persist",246,2,15
+0.2,"boar extinct",0,0,0
+0.3,"stable coexistence",262,9,0
+0.3,"limit cycle",115,34,0
+0.3,"predator cannot persist",264,4,27
+0.3,"boar extinct",359,24,66

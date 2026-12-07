@@ -1,0 +1,7 @@
+"check","result","detail"
+"long-run class from the T08 conditions = class from eigenvalues","PASS","0 disagreements over 5000 (sample, u) pairs"
+"long integrations (3000 yr, 40 samples at u = 0.15) agree with the class","PASS","40/40 agree; classes checked: {predator cannot persist -> 3, limit cycle -> 23, stable coexistence -> 14}"
+"no-predator arm equals the analytic logistic T_exc (3 targets), H and tail maximum","PASS","largest error 5.22e-9 (years for T_exc, relative for H and tail max) over 5000 runs"
+"positivity of N and P (no clipping; negatives only at the solver's absolute tolerance, checked in log variables)","PASS","10 grid values below 0, smallest -2.17e-15 (M3 N, sample 831, u = 0.), i.e. at the solver's absolute tolerance (AccuracyGoal 14). Re-solved in ln N, ln P: true minima N = 4.77e-21, P = 2.e0; T_exc differs by 6.75e-10 yr, tail max by 1.9e-10 (relative); largest |N_log - N_std| = 3.39e-6"
+"ensemble code reproduces the T09/T10 baseline (T_exc = 24.934 yr, H = 24 070 head)","PASS","T_exc = 24.9337 yr, H = 24070.08"
+"initial-condition grid: P0 = 0 gives T_exc = 30 yr for every N0 (N tends to 7000)","PASS","T_exc(P0 = 0) = {30., 30., 30., 30., 30.}"
