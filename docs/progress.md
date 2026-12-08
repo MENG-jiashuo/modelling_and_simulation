@@ -1096,3 +1096,17 @@ docs/ 中 E5 只规定了"可行参数抽样、固定种子、说明分布来源
 - **核对**：README 中所有文件名均存在；表 2 = `T09_baseline_metrics.csv`（M1/M2/M3 的 T_exc、H、N(30) 与报告一致）；图 13 = `T11_E5_prcc.png`；M5 数字取自 `T11b_M5_distance_to_chaos.csv`（1.0986、1.2726，约为上限 0.5 的 2.5 倍）；运行时间取自本日志（T05 约 153 s，T11 ensemble 64 s）；交互图最慢更新 199 ms。
 - **未写入**：作者学号（公开仓库，不放个人信息）；管理结论（报告由组员负责）。
 - **T14 剩余**：用户在 Mathematica 前端重启 kernel，按顺序运行 notebook 01–05；最终溯源检查；Blackboard 提交。
+
+## 2026-12-08 · T14（进行中）：干净 kernel 全量重跑 notebook 01–05
+
+- **预测**：每本 notebook 从新 kernel 顺序运行无 Mathematica 消息；`results/` 除计时列外逐字节不变；图的像素不变；各脚本的 checks 全部 PASS，predictions 与之前一致（之前记录的 miss 保持 miss）。
+- **做法**：
+  - notebook 01 在 Mathematica 前端里 Quit Kernel → Evaluate Notebook（In[1] 起，新 kernel）。前端在后台无法保存，所以另外做下面的逐本检查。
+  - 01–05 每本单独起一个 wolframscript 进程（即新 kernel），用 `UsingFrontEnd[NotebookEvaluate[…]]` 整本运行，不保存 notebook；检查脚本在 scratchpad（不入库）。
+- **结果**：
+  - 用时：01 13 s，02 49 s，03 14 s，04 91 s，05 20 s。
+  - 日志里没有任何 `::` 消息；没有 FAIL。T09 11/11、T10 5/5、T11 6/6、PRCC 2/2 checks 通过；predictions 的 miss 与之前记录相同（T09 1 项、T10 1 项、T11 1 项、T12 1 项）。跨实验核对 45 处比较、0 处不一致。
+  - `results/` 只有计时值变化（T11_info 墙钟时间 66.2 → 64.8 s；T12 滑块更新最大 199 → 209 ms）；26 个图的 PNG 像素与提交版本完全相同，只有 eXIf/tEXt 时间戳元数据不同。已用 git checkout 恢复，不提交这些计时变化。
+- **一次失败（检查方法造成，不是 notebook 的问题）**：第一次批量检查时把 notebook 路径作为命令行第 2 个参数传给 wolframscript，而 `T11_E5_ensemble.wl` 第 21 行会把 `$ScriptCommandLine[[2]]` 读成样本数，导致 04 的 ensemble 出错并覆盖了 T11 的 CSV。已用 git 恢复，改用环境变量传路径后重跑 04，结果如上。在前端里运行没有这个参数，不受影响。
+- **另**：README 的运行时间改为本次实测（全部约 3 分钟，04 最长约 1.5 分钟）。Mathematica 前端里 notebook 01 仍开着且未保存（只多了新输出，不保存也没关系）。
+- **T14 剩余**：最终溯源检查（报告数字 ↔ results/）；Blackboard 提交。

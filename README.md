@@ -53,8 +53,8 @@ The random seed is fixed (`SeedRandom[2026]`).
 | 4 | `04_interventions_ensemble.nb` | Predator effect at equal culling, constant-culling strategies, rebound, parameter and initial-condition ensemble, PRCC, interactive explorer, cross-check | `T09_E2_predator_effect`, `T10_E4_strategies`, `T11_E5_ensemble`, `T11_E5_prcc`, `T12_interactive`, `T12_cross_check` | Sec. 7–8 |
 | 5 | `05_M5_chaos.nb` | Annual map: period doubling, Lyapunov exponent, distance from the parameter range | `T11b_M5` | Sec. 6.4 |
 
-Notebook 02 takes the longest (about 2.5 minutes, mostly repeated timing runs). Notebook 04 runs
-the 1,000-sample ensemble (10,000 ODE solves, about a minute).
+A full run of all five takes about three minutes on our machine (Apple silicon). Notebook 04 takes
+the longest, about 1.5 minutes, mostly for the 1,000-sample ensemble (10,000 ODE solves).
 
 **From the command line (optional).** Each script can also be run on its own. Run it from the
 repository root, using the path to your own `wolframscript`:
