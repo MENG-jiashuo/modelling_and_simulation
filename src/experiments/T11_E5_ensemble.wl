@@ -255,7 +255,7 @@ quantPanel[key_, ylab_, yr_, last_, top_, title_: None] := Graphics[
   PlotLabel -> If[title === None, None, Style[title, 13]]];
 figInd = Legended[Column[{
     quantPanel["Texc3500", Row[{Subscript["T", "exc"], " (yr), target 3500"}], {-1, 31}, False, True,
-      "T11 \[CenterDot] E5: 1000 parameter samples (uniform over the table ranges), N0 = 7000, 30-yr window"],
+      "1000 parameter samples (uniform over the table ranges), N0 = 7000, 30-yr window"],
     quantPanel["H", "H in 30 yr (head)", {0, yMaxOf["H"]}, False, False],
     quantPanel["tailMean", "mean N, years 20\[Dash]30 (head)", {0, yMaxOf["tailMean"]}, True, False]}, Spacings -> 0],
   Placed[Row[{SwatchLegend[{colM1, colM3}, {armLab["M1"], armLab["M3"]}, LegendLayout -> "Row"], Spacer[20],
@@ -274,7 +274,7 @@ sharePanel[tg_, pos_] := Module[{rows = Select[shareRows, #[[3]] == tg &]},
    FrameTicks -> {{Automatic, None}, {uTicks, None}},
    PlotLabel -> Style[Row[{Subscript["N", "target"], " = ", Round[tg], If[tg == mainTarget, " (main)", ""]}], 12]]];
 figShare = Legended[Labeled[GraphicsRow[MapIndexed[sharePanel[#1, #2[[1]]] &, targets], Spacings -> 10, ImageSize -> 920],
-    Style["T11 \[CenterDot] E5: share of parameter samples with N \[LessEqual] target throughout years 20\[Dash]30 (bars: 95% Wilson interval)", 13, FontFamily -> "Helvetica"], Top],
+    Style["Share of parameter samples with N \[LessEqual] target throughout years 20\[Dash]30 (bars: 95% Wilson interval)", 13, FontFamily -> "Helvetica"], Top],
   Placed[Row[{SwatchLegend[{colM1, colM3}, {armLab["M1"], armLab["M3"]}, LegendLayout -> "Row"], Spacer[20],
      Style["shares over the scenario ranges, not real-world probabilities", 11, Italic, FontFamily -> "Helvetica"]}], Below]];
 
@@ -293,7 +293,7 @@ gainPanel = Graphics[Table[Module[{row = byClass[[k]]},
   FrameLabel -> {None, Row[{"paired gain in ", Subscript["T", "exc"], " (yr)"}]},
   PlotLabel -> Style["(b) years less above 3500 thanks to predators, u = 0.15", 12]];
 figClass = Legended[Labeled[GraphicsRow[{classBars, gainPanel}, Spacings -> 20, ImageSize -> 860],
-    Style["T11 \[CenterDot] E5: long-run state of M3 (from eigenvalues) and the paired predator effect by state", 13, FontFamily -> "Helvetica"], Top],
+    Style["Long-run state of M3 (from eigenvalues) and the paired predator effect by state", 13, FontFamily -> "Helvetica"], Top],
   Placed[SwatchLegend[classCol, classNames, LegendLayout -> "Row"], Below]];
 
 tFmt[x_] := ToString[NumberForm[x, {3, 1}]];
@@ -308,7 +308,7 @@ icPanel[j_] := Module[{vals = icRuns[[j, All, All, "Texc3500"]], cf = ColorData[
    PlotLabel -> Style["u = " <> ToString[NumberForm[uList[[j]], {3, 2}]] <> " /yr", 12],
    BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 11}]];
 figIC = Labeled[GraphicsRow[icPanel /@ {1, 3, 5}, Spacings -> 10, ImageSize -> 980],
-  Style[Row[{"T11 \[CenterDot] E5: initial-condition grid at baseline parameters, M3: years above 3500 in the 30-yr window, ", Subscript["T", "exc"], " (column P0 = 0: no predator)"}], 13, FontFamily -> "Helvetica"], Top];
+  Style[Row[{"Initial-condition grid at baseline parameters, M3: years above 3500 in the 30-yr window, ", Subscript["T", "exc"], " (column P0 = 0: no predator)"}], 13, FontFamily -> "Helvetica"], Top];
 
 runShare = Table[N[Accumulate[success["M3", j, mainTarget]]/Range[nSamples]], {j, Length[uList]}];
 figConv = ListLinePlot[Table[Transpose[{Range[10, nSamples], runShare[[j, 10 ;;]]}], {j, Length[uList]}], PlotRange -> {{10, nSamples}, {0, 1}},
@@ -317,7 +317,7 @@ figConv = ListLinePlot[Table[Transpose[{Range[10, nSamples], runShare[[j, 10 ;;]
   GridLines -> {{nHalf}, Automatic}, GridLinesStyle -> Directive[GrayLevel[0.85]],
   FrameLabel -> {"number of samples used (log scale; grid line: half of the samples)", "running share meeting 3500 (M3)"},
   PlotLabels -> Placed[("u = " <> ToString[NumberForm[#, {3, 2}]]) & /@ uList, After],
-  PlotLabel -> Style["T11 \[CenterDot] E5: sample-size stability of the main share (M3, target 3500)", 13]];
+  PlotLabel -> Style["Sample-size stability of the main share (M3, target 3500)", 13]];
 
 exportFig["T11_E5_indicators_by_strategy", figInd];
 exportFig["T11_E5_target_share", figShare];

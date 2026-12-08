@@ -10,16 +10,16 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[   1599270,      28792]
-NotebookOptionsPosition[   1589270,      28677]
-NotebookOutlinePosition[   1589612,      28692]
-CellTagsIndexPosition[   1589569,      28689]
+NotebookDataLength[   1599262,      28793]
+NotebookOptionsPosition[   1589262,      28678]
+NotebookOutlinePosition[   1589604,      28693]
+CellTagsIndexPosition[   1589561,      28690]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
 Notebook[{
 Cell["02 \[LongDash] Numerical methods: self-written Euler and RK4 (T05)", \
-"Title",ExpressionUUID->"ae0ecbec-7234-49f9-be43-22f7fac3e896"],
+"Title",ExpressionUUID->"a03b03b1-5e2b-4213-9c70-c3736f06eb7e"],
 
 Cell["\<\
 Project: Modelling Wild Boar Population Management under Predator Recovery \
@@ -31,23 +31,23 @@ the self-written methods are used here to quantify accuracy and to show which \
 oscillations are numerical artefacts. All computation is in \
 src/experiments/T05_numerics.wl (about 2.5 minutes, mostly repeated timing). \
 Run top to bottom from a fresh kernel.\
-\>", "Text",ExpressionUUID->"c2cc44b8-807b-46ab-8675-3fc9779abf4a"],
+\>", "Text",ExpressionUUID->"c6eb5cbb-5ad2-402b-8cb2-d8367ef493d8"],
 
-Cell["0. Setup", "Section",ExpressionUUID->"10954815-3971-4d6a-a7da-9544564c4680"],
+Cell["0. Setup", "Section",ExpressionUUID->"efc83619-5bb3-4e9f-b9f4-45d6d7f70976"],
 
 Cell["\<\
 $projectRoot = ParentDirectory[NotebookDirectory[]];
 Get[FileNameJoin[{$projectRoot, \"src\", \"init.wl\"}]];
 {$Version, numerics[\"seed\"]}\
-\>", "Input",ExpressionUUID->"443ed538-9dba-4858-a4a0-0377505cea47"],
+\>", "Input",ExpressionUUID->"c250670b-a054-4694-a082-addfa8f04be8"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"\<\"15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)\"\>", ",", 
-   "2026"}], "}"}]], "Output",ExpressionUUID->"bd5a9c1c-289d-4465-8086-\
-c1c7a27d7cce"],
+   "2026"}], "}"}]], "Output",ExpressionUUID->"6e4315ec-4e58-4a8e-99e5-\
+8326045b005e"],
 
-Cell["1. The two integrators", "Section",ExpressionUUID->"fc7c3f77-d610-4bdb-9546-bce8a05d561a"],
+Cell["1. The two integrators", "Section",ExpressionUUID->"ff54cd42-4c3f-49fe-abc6-aed73d94def3"],
 
 Cell["\<\
 What: one step of each method for an autonomous system x' = f(x), where x may \
@@ -57,11 +57,11 @@ weights 1/6, 1/3, 1/3, 1/6, four RHS evaluations per step. On the linear test \
 equation z' = \[Lambda]z one step multiplies z by \
 R(\[Lambda]\[CapitalDelta]t), with R(w) = 1 + w (Euler) and R(w) = 1 + w + \
 w^2/2 + w^3/6 + w^4/24 (RK4); a mode is damped iff |R| < 1.\
-\>", "Text",ExpressionUUID->"18ae9523-7f9f-4c76-a3f8-7359c342a501"],
+\>", "Text",ExpressionUUID->"2d827f0a-adfe-4e73-91e7-5d075acc8412"],
 
 Cell["\<\
 Column[{Definition[eulerStep], Definition[rk4Step], Definition[ampFactor]}]\
-\>", "Input",ExpressionUUID->"f8b64ee2-04b0-4d37-b4ac-7a334ce43503"],
+\>", "Input",ExpressionUUID->"cb4a1f9e-8f8b-4db5-a937-668720c9105a"],
 
 Cell[BoxData[
  TagBox[GridBox[{
@@ -165,9 +165,9 @@ Cell[BoxData[
    DefaultBaseStyle->"Column",
    GridBoxAlignment->{"Columns" -> {{Left}}},
    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
-  "Column"]], "Output",ExpressionUUID->"592bc552-7fb0-4051-ab54-4af31af7a808"],
+  "Column"]], "Output",ExpressionUUID->"0bcffaf6-579a-4859-adb9-09d172dc6bf1"],
 
-Cell["2. Convergence order (step halving)", "Section",ExpressionUUID->"0482dae6-c135-4e82-bf8d-861c532e8a6e"],
+Cell["2. Convergence order (step halving)", "Section",ExpressionUUID->"7db1e3ef-b1aa-46c1-a45c-ddfda2b6ac2e"],
 
 Cell["\<\
 What: three representative cases, integrated with \[CapitalDelta]\[Tau] = \
@@ -185,39 +185,39 @@ Result: Euler slopes 0.999, 1.005, 1.000; RK4 slopes 3.983, 3.994, 4.002 (M0, \
 M1 at c = 1, M3). The RK4 plateau is 2.0\[Times]10^-15, 7.2\[Times]10^-16 and \
 4.2\[Times]10^-15; below \[CapitalDelta]\[Tau] \[TildeTilde] 10^-3 the error \
 no longer decreases, as expected from accumulated round-off.\
-\>", "Text",ExpressionUUID->"919fe38f-8c0a-4ec6-8b01-95f76ff9ed0c"],
+\>", "Text",ExpressionUUID->"6f173edf-ba18-4dfe-b22d-5d5b1e9831c4"],
 
 Cell["\<\
 Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \
 \"T05_numerics.wl\"}]];\
-\>", "Input",ExpressionUUID->"beac1851-d6a8-426f-b61e-ee7b937019c1"],
+\>", "Input",ExpressionUUID->"d323cfa5-a4a4-4d62-b1e3-554ec7beb1d5"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Baseline nondim: c=\"", "0.3`", "\" q=\"", "2.9999999999999996`", 
    "\" alpha=\"", "2.9999999999999996`", "\" delta=\"", "0.4`", "\" x0=\"", 
    "0.7000000000000001`", "\" y0=\"", "0.06`", "\" tauT=\"", "15.`"},
-  "RowDefault"]], "Print",ExpressionUUID->"d77c0857-ea29-4519-a1b1-\
-0e650ac068a3"],
+  "RowDefault"]], "Print",ExpressionUUID->"1c5f6873-ec8a-4875-bbf4-\
+cca5cf023482"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"M3 reference self-consistency (WP32 vs WP40) on common grid: \"", 
    "\"2.22e-16\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e436cc05-bcdd-4320-a1d0-\
-dd5a32ab6bfd"],
+  "RowDefault"]], "Print",ExpressionUUID->"89c6ba08-c560-4161-b3f4-\
+20f71a3cf0e9"],
 
 Cell[BoxData[
- TemplateBox[{"\"Part A runs done in \"", "100.5`", "\" s\""},
-  "RowDefault"]], "Print",ExpressionUUID->"aef043a8-1e94-4dfe-9fb2-\
-5b5d7ab78804"],
+ TemplateBox[{"\"Part A runs done in \"", "101.5`", "\" s\""},
+  "RowDefault"]], "Print",ExpressionUUID->"084430ea-ff10-4028-aba8-\
+11cb4aff39fd"],
 
 Cell[BoxData[
  TemplateBox[{"\"Measured RHS evaluations per step: \"", 
    RowBox[{"{", "1", "}"}], "\" (Euler), \"", 
    RowBox[{"{", "4", "}"}], "\" (RK4)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d6c5e55a-e1cd-4e62-af7c-\
-debf56e2bdef"],
+  "RowDefault"]], "Print",ExpressionUUID->"b95d6e33-8f40-4719-9797-\
+a65c31af26a8"],
 
 Cell[BoxData[
  TemplateBox[{"\"Slope \"", 
@@ -226,8 +226,8 @@ Cell[BoxData[
    "\"  (\"", "12", "\" points, dt in \"", 
    RowBox[{"{", 
      RowBox[{"0.00006103515625`", ",", "0.125`"}], "}"}], "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"993b7fcd-a3e6-4714-ba1f-\
-54585fa3a1ee"],
+  "RowDefault"]], "Print",ExpressionUUID->"6060cbc3-2788-4036-b2a3-\
+e07a62e9b46d"],
 
 Cell[BoxData[
  TemplateBox[{"\"Slope \"", 
@@ -236,8 +236,8 @@ Cell[BoxData[
    "\"  (\"", "5", "\" points, dt in \"", 
    RowBox[{"{", 
      RowBox[{"0.0078125`", ",", "0.125`"}], "}"}], "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4fcfb2c3-5a6f-4234-9285-\
-033710e96303"],
+  "RowDefault"]], "Print",ExpressionUUID->"10fe3106-54cd-49db-8e06-\
+65830ac0c557"],
 
 Cell[BoxData[
  TemplateBox[{"\"Slope \"", 
@@ -246,8 +246,8 @@ Cell[BoxData[
    "\"  (\"", "12", "\" points, dt in \"", 
    RowBox[{"{", 
      RowBox[{"0.00006103515625`", ",", "0.125`"}], "}"}], "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"03fec588-d4e7-4b4a-96fb-\
-043040e36a71"],
+  "RowDefault"]], "Print",ExpressionUUID->"b3adcea8-700a-4672-8ab1-\
+eaa8a3673baf"],
 
 Cell[BoxData[
  TemplateBox[{"\"Slope \"", 
@@ -256,8 +256,8 @@ Cell[BoxData[
    "\"  (\"", "5", "\" points, dt in \"", 
    RowBox[{"{", 
      RowBox[{"0.0078125`", ",", "0.125`"}], "}"}], "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7eb089a0-7af6-4219-b339-\
-88f03aec9be8"],
+  "RowDefault"]], "Print",ExpressionUUID->"3d16167f-f1d4-4f1a-a164-\
+52caa9e1e729"],
 
 Cell[BoxData[
  TemplateBox[{"\"Slope \"", 
@@ -266,8 +266,8 @@ Cell[BoxData[
    "\"  (\"", "12", "\" points, dt in \"", 
    RowBox[{"{", 
      RowBox[{"0.00006103515625`", ",", "0.125`"}], "}"}], "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e7334d13-8143-4ff0-8266-\
-9bf7bbffa674"],
+  "RowDefault"]], "Print",ExpressionUUID->"c9698047-b46d-4ecd-bef3-\
+265c72a2b887"],
 
 Cell[BoxData[
  TemplateBox[{"\"Slope \"", 
@@ -276,8 +276,8 @@ Cell[BoxData[
    "\"  (\"", "4", "\" points, dt in \"", 
    RowBox[{"{", 
      RowBox[{"0.015625`", ",", "0.125`"}], "}"}], "\")\""},
-  "RowDefault"]], "Print",ExpressionUUID->"acc755d9-8f8a-4302-8804-\
-8c76b4b51648"],
+  "RowDefault"]], "Print",ExpressionUUID->"e13fa4f1-d974-436f-99d8-\
+20f17dd6f59a"],
 
 Cell[BoxData[
  TemplateBox[{"\"Local orders \"", "\"M0\"", "\" \"", "\"Euler\"", "\": \"", 
@@ -287,8 +287,8 @@ Cell[BoxData[
        "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", 
        "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", 
        "\"1.00\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"c22a9ce5-bc0d-46cd-b796-\
-068911a64b38"],
+  "RowDefault"]], "Print",ExpressionUUID->"2d8b1ba2-fc5c-44b8-a067-\
+4bddead9fb76"],
 
 Cell[BoxData[
  TemplateBox[{"\"Local orders \"", "\"M0\"", "\" \"", "\"RK4\"", "\": \"", 
@@ -298,8 +298,8 @@ Cell[BoxData[
        "\"3.99\"", ",", "\"4.00\"", ",", "\"4.00\"", ",", "\"3.95\"", ",", 
        "\"3.22\"", ",", "\"-0.42\"", ",", "\"-0.37\"", ",", "\"-0.40\"", ",", 
        "\"-0.34\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"724b44c8-70aa-440a-b33f-\
-52e53ba6a621"],
+  "RowDefault"]], "Print",ExpressionUUID->"2acb0622-2808-4a98-ab78-\
+ad7a8ba2b4f5"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -310,8 +310,8 @@ Cell[BoxData[
        "\"1.01\"", ",", "\"1.01\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", 
        "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", 
        "\"1.00\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"3d375e91-43b0-4509-99f5-\
-8f96fa6af596"],
+  "RowDefault"]], "Print",ExpressionUUID->"7802d044-19b2-4de4-a5e5-\
+1baa8feecc85"],
 
 Cell[BoxData[
  TemplateBox[{"\"Local orders \"", "\"M1crit\"", "\" \"", "\"RK4\"", "\": \"", 
@@ -321,8 +321,8 @@ Cell[BoxData[
        "\"4.00\"", ",", "\"4.00\"", ",", "\"4.00\"", ",", "\"4.01\"", ",", 
        "\"3.93\"", ",", "\"0.00\"", ",", "\"-0.62\"", ",", "\"-0.79\"", ",", 
        "\"-1.27\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"a8182d86-b51a-47ad-a28c-\
-1aaa0c3e9630"],
+  "RowDefault"]], "Print",ExpressionUUID->"a17822a3-9669-41e0-953c-\
+329b0c217b00"],
 
 Cell[BoxData[
  TemplateBox[{"\"Local orders \"", "\"M3\"", "\" \"", "\"Euler\"", "\": \"", 
@@ -332,8 +332,8 @@ Cell[BoxData[
        "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", 
        "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", "\"1.00\"", ",", 
        "\"1.00\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"a778fec0-a7dc-426a-8f45-\
-b60f1c9c80a1"],
+  "RowDefault"]], "Print",ExpressionUUID->"c6b389c9-2195-41b2-b07d-\
+ead1ef98e1d8"],
 
 Cell[BoxData[
  TemplateBox[{"\"Local orders \"", "\"M3\"", "\" \"", "\"RK4\"", "\": \"", 
@@ -343,37 +343,37 @@ Cell[BoxData[
        "\"4.00\"", ",", "\"4.00\"", ",", "\"3.98\"", ",", "\"2.65\"", ",", 
        "\"0.51\"", ",", "\"-1.14\"", ",", "\"-0.49\"", ",", "\"0.42\"", ",", 
        "\"-0.16\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"62a5b890-be42-4c38-82b5-\
-5273ab8cea1d"],
+  "RowDefault"]], "Print",ExpressionUUID->"99b72f79-45b7-473f-9eff-\
+c4da17b78d43"],
 
 Cell[BoxData[
  TemplateBox[{"\"RK4 smallest error \"", "\"M0\"", "\": \"", "\"2.e-15\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d598355f-1a4c-4b8d-a337-\
-d469e185f7f4"],
+  "RowDefault"]], "Print",ExpressionUUID->"8444ca7a-865a-496f-aac4-\
+dfd92b765dc3"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"RK4 smallest error \"", "\"M1crit\"", "\": \"", "\"7.22e-16\""},
-  "RowDefault"]], "Print",ExpressionUUID->"43e1506a-9890-4a39-a0e6-\
-896ad8f7a7c8"],
+  "RowDefault"]], "Print",ExpressionUUID->"4ba87122-2608-4213-b922-\
+7f3f18165a73"],
 
 Cell[BoxData[
  TemplateBox[{"\"RK4 smallest error \"", "\"M3\"", "\": \"", "\"4.22e-15\""},
-  "RowDefault"]], "Print",ExpressionUUID->"385eb925-3720-4e01-a151-\
-0779731f65ef"],
+  "RowDefault"]], "Print",ExpressionUUID->"985eefa2-7ed6-4ab4-944a-\
+5ea3b0d75665"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"RHS evaluations needed for a target error {case, tol, Euler, RK4}:\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7e0653f1-8fcb-4f10-839a-\
-3f3acd9c03b6"],
+  "RowDefault"]], "Print",ExpressionUUID->"65d438d3-5c88-4857-a39e-\
+6594b4e92247"],
 
 Cell[BoxData[
  TemplateBox[{
    RowBox[{"{", 
      RowBox[{"\"M0\"", ",", "0.001`", ",", "1252", ",", "80"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"2181fe9d-f352-44b1-8ee3-\
-93e30e535ecd"],
+  "RowDefault"]], "Print",ExpressionUUID->"477ad333-061a-4eea-a37d-\
+1a9634346d03"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -381,8 +381,8 @@ Cell[BoxData[
      RowBox[{
       "\"M0\"", ",", "1.`*^-6", ",", "\"~1256000 (extrapolated)\"", ",", 
        "233"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"1e15f77f-eeba-4bbd-b1cf-\
-d1e43bd333e4"],
+  "RowDefault"]], "Print",ExpressionUUID->"2576b2b6-d7e5-4831-95f5-\
+401664a01b28"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -390,15 +390,15 @@ Cell[BoxData[
      RowBox[{
       "\"M0\"", ",", "1.`*^-9", ",", "\"~1261829000 (extrapolated)\"", ",", 
        "1332"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"028131a5-8629-47ec-a5ab-\
-204ec320064d"],
+  "RowDefault"]], "Print",ExpressionUUID->"98c5da5f-bc65-480d-aa83-\
+34286069ebf3"],
 
 Cell[BoxData[
  TemplateBox[{
    RowBox[{"{", 
      RowBox[{"\"M1crit\"", ",", "0.001`", ",", "905", ",", "80"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"16a6207a-87e5-4435-8fe8-\
-1a25799cf92e"],
+  "RowDefault"]], "Print",ExpressionUUID->"93297971-3826-423d-9f88-\
+4641f401720b"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -406,8 +406,8 @@ Cell[BoxData[
      RowBox[{
       "\"M1crit\"", ",", "1.`*^-6", ",", "\"~882000 (extrapolated)\"", ",", 
        "207"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"38e08031-e3ef-4eae-9250-\
-da9c9363c100"],
+  "RowDefault"]], "Print",ExpressionUUID->"c89a02d5-22a0-453e-a586-\
+3a1c537e1ede"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -415,15 +415,15 @@ Cell[BoxData[
      RowBox[{
       "\"M1crit\"", ",", "1.`*^-9", ",", "\"~849291000 (extrapolated)\"", ",",
         "1181"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"413bbfca-8d46-4f0b-815b-\
-ec12d36dfb1a"],
+  "RowDefault"]], "Print",ExpressionUUID->"23df76e0-8458-470c-83d7-\
+43889f5ece72"],
 
 Cell[BoxData[
  TemplateBox[{
    RowBox[{"{", 
      RowBox[{"\"M3\"", ",", "0.001`", ",", "2566", ",", "120"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"bb2b713f-264d-4e68-8c34-\
-d79c817f2f98"],
+  "RowDefault"]], "Print",ExpressionUUID->"a460aaea-5650-4c7e-98ad-\
+8241308d1f8a"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -431,8 +431,8 @@ Cell[BoxData[
      RowBox[{
       "\"M3\"", ",", "1.`*^-6", ",", "\"~2563000 (extrapolated)\"", ",", 
        "213"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"5ed958ce-90a9-49ae-9ea8-\
-d312163e2628"],
+  "RowDefault"]], "Print",ExpressionUUID->"e1e1bb96-1502-4b47-91a1-\
+ae3c3b31fa76"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -440,29 +440,29 @@ Cell[BoxData[
      RowBox[{
       "\"M3\"", ",", "1.`*^-9", ",", "\"~2559027000 (extrapolated)\"", ",", 
        "1197"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"a62a8c5e-b7b3-46a0-a84f-\
-8f70a69dc2e6"],
+  "RowDefault"]], "Print",ExpressionUUID->"b97b6d72-9275-4376-9b99-\
+012719686d71"],
 
 Cell[BoxData[
  TemplateBox[{"\"M0 large-step behaviour:\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b9cb2a9f-fce0-4957-b78b-\
-d0ac6254081f"],
+  "RowDefault"]], "Print",ExpressionUUID->"99ebc381-6131-48b1-b70f-\
+5497f0225b2c"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Euler\"", "\" dt=\"", "0.5`", "\"  R(-dt)=\"", "\"0.5\"", "\"  -> \"", 
    "\"converged to x* = 1\"", "\"  values \"", 
    RowBox[{"{", "1.`", "}"}], "\"  Lyapunov=-0.6931\""},
-  "RowDefault"]], "Print",ExpressionUUID->"3011174c-5931-44f2-95f1-\
-bfaa2dd81175"],
+  "RowDefault"]], "Print",ExpressionUUID->"e96320d1-35c9-4dbf-ace0-\
+4e4a3c571458"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Euler\"", "\" dt=\"", "1.5`", "\"  R(-dt)=\"", "\"-0.5\"", "\"  -> \"", 
    "\"converged to x* = 1\"", "\"  values \"", 
    RowBox[{"{", "1.`", "}"}], "\"  Lyapunov=-0.6931\""},
-  "RowDefault"]], "Print",ExpressionUUID->"396f4555-972f-4162-b8c5-\
-66d135b23a5c"],
+  "RowDefault"]], "Print",ExpressionUUID->"aa9950b0-6b41-4edb-bb72-\
+1ef173063588"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -470,8 +470,8 @@ Cell[BoxData[
    "\"period-2 cycle\"", "\"  values \"", 
    RowBox[{"{", 
      RowBox[{"0.746247`", ",", "1.162844`"}], "}"}], "\"  Lyapunov=-0.9163\""},
-  "RowDefault"]], "Print",ExpressionUUID->"63d62e13-2953-40d2-a600-\
-19051b8d39fc"],
+  "RowDefault"]], "Print",ExpressionUUID->"4d1be45e-bb93-4770-931a-\
+c41242662cdd"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -481,8 +481,8 @@ Cell[BoxData[
      RowBox[{
       "0.535948`", ",", "0.7012379999999999`", ",", "1.1577169999999999`", 
        ",", "1.224996`"}], "}"}], "\"  Lyapunov=-0.8725\""},
-  "RowDefault"]], "Print",ExpressionUUID->"95c75559-a230-4ea7-923a-\
-111c3403c813"],
+  "RowDefault"]], "Print",ExpressionUUID->"7b44d485-f9c8-480b-ae37-\
+c8110b6f76ce"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -492,74 +492,75 @@ Cell[BoxData[
      RowBox[{
       "0.244978`", ",", "0.245193`", ",", "0.245491`", ",", 
        "0.24994999999999998`"}], "}"}], "\"  Lyapunov=0.4338\""},
-  "RowDefault"]], "Print",ExpressionUUID->"488d138b-3a3f-4c3c-9747-\
-b4a4a8e643da"],
+  "RowDefault"]], "Print",ExpressionUUID->"25b86239-20bc-4bcd-8f4a-\
+93e4cb6a7108"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"RK4\"", "\" dt=\"", "0.5`", "\"  R(-dt)=\"", "\"0.6068\"", "\"  -> \"", 
    "\"converged to x* = 1\"", "\"  values \"", 
    RowBox[{"{", "1.`", "}"}], "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"3c3314a3-1c06-4883-bd56-\
-42875ea92410"],
+  "RowDefault"]], "Print",ExpressionUUID->"8e9dcd1d-1853-4b94-9bc6-\
+64f4c91d9982"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"RK4\"", "\" dt=\"", "1.5`", "\"  R(-dt)=\"", "\"0.2734\"", "\"  -> \"", 
    "\"converged to x* = 1\"", "\"  values \"", 
    RowBox[{"{", "1.`", "}"}], "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"0691f584-3583-4e6a-943d-\
-7932671fd0f4"],
+  "RowDefault"]], "Print",ExpressionUUID->"0b40ee3d-aed9-4d0f-848a-\
+cd88c44ab664"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"RK4\"", "\" dt=\"", "2.2`", "\"  R(-dt)=\"", "\"0.4214\"", "\"  -> \"", 
    "\"converged to x* = 1\"", "\"  values \"", 
    RowBox[{"{", "1.`", "}"}], "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4174574b-07e8-4a74-b6f3-\
-28b1ba44886b"],
+  "RowDefault"]], "Print",ExpressionUUID->"06b76cc9-7c09-4cfa-a096-\
+614f3aca290e"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"RK4\"", "\" dt=\"", "2.5`", "\"  R(-dt)=\"", "\"0.6484\"", "\"  -> \"", 
    "\"converged to x* = 1\"", "\"  values \"", 
    RowBox[{"{", "1.`", "}"}], "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"288f6866-a643-4843-9bdb-\
-b418f6aa1a56"],
+  "RowDefault"]], "Print",ExpressionUUID->"890b985a-79b1-4168-831e-\
+cd7bf63f9ba4"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"RK4\"", "\" dt=\"", "2.8`", "\"  R(-dt)=\"", "\"1.022\"", "\"  -> \"", 
    "\"spurious fixed point x = 0.870762\"", "\"  values \"", 
    RowBox[{"{", "0.8707619999999999`", "}"}], "\"\""},
-  "RowDefault"]], "Print",ExpressionUUID->"71a18c5e-beaf-4005-9b8e-\
-c44e9a58ff10"],
+  "RowDefault"]], "Print",ExpressionUUID->"5653085a-bb01-48fb-8741-\
+cf29ac4f3e18"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Linear stability limit on M0 (lambda = -1): Euler dt < \"", "2.`", 
    "\", RK4 dt < \"", "2.785293563405282`"},
-  "RowDefault"]], "Print",ExpressionUUID->"4b219134-aafc-40c8-9a4e-\
-1162ef37f0f8"],
+  "RowDefault"]], "Print",ExpressionUUID->"7af27c7c-bc5e-4205-b2ca-\
+601130c923ab"],
 
 Cell[BoxData[
- TemplateBox[{"\"Orbit diagrams done in \"", "27.6`", "\" s\""},
-  "RowDefault"]], "Print",ExpressionUUID->"c0a617bc-5b51-4d91-8502-\
-3510de61a19a"],
+ TemplateBox[{"\"Orbit diagrams done in \"", "27.900000000000002`", "\" s\""},
+  
+  "RowDefault"]], "Print",ExpressionUUID->"e6abfaaf-4a98-4934-b3d4-\
+d13d67873c21"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"First dt (grid 0.005) where long-run state != 1: Euler \"", "2.`", 
    "\", RK4 \"", "2.75`"},
-  "RowDefault"]], "Print",ExpressionUUID->"0551fd2a-d690-45de-ad79-\
-9e6b110c38e2"],
+  "RowDefault"]], "Print",ExpressionUUID->"bc0b5786-2a94-438d-87a7-\
+de2345e44734"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"First dt where iteration diverges: Euler \"", "3.005`", "\", RK4 \"", 
    "\"none <= 3.2\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f7917e92-8774-4c74-b8ca-\
-c82d42c85f4e"],
+  "RowDefault"]], "Print",ExpressionUUID->"f24b3473-7dd9-488a-9eee-\
+77549d2bd8cb"],
 
 Cell[BoxData[
  TemplateBox[{"\"M3 baseline coexistence (x*, y*) = \"", 
@@ -574,23 +575,23 @@ Cell[BoxData[
        RowBox[{
          RowBox[{"-", "0.015555555555555626`"}], "-", 
          RowBox[{"0.33826718930162986`", " ", "\[ImaginaryI]"}]}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"9449f594-6250-4871-ac5b-\
-435e8dee68a0"],
+  "RowDefault"]], "Print",ExpressionUUID->"ccd88c8b-ac46-4912-9b00-\
+4b4bda754ff9"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"M3 linear stability limit: Euler dt < \"", "0.27131782945736554`", 
    "\" (tau) = \"", "0.5426356589147311`", "\" yr; RK4 dt < \"", 
    "8.57836097070301`", "\" (tau) = \"", "17.15672194140602`", "\" yr\""},
-  "RowDefault"]], "Print",ExpressionUUID->"508ef827-9cf3-4a4e-977d-\
-61b6e2257361"],
+  "RowDefault"]], "Print",ExpressionUUID->"fddadd45-5d2f-4005-aa96-\
+e62f4061c781"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"M3 perturbation growth rate per unit tau {method, dt, dt/limit, \
 predicted, measured, true ODE, max dev}:\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7dce8f59-bb40-4556-b70a-\
-4811dcf8dd0a"],
+  "RowDefault"]], "Print",ExpressionUUID->"d4ae3ebf-970d-43b3-8fbb-\
+525a9ce6ac32"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -599,8 +600,8 @@ Cell[BoxData[
       "\"Euler\"", ",", "0.05`", ",", "\"0.184\"", ",", "\"-0.012697\"", ",", 
        "\"-0.012697\"", ",", "\"-0.015556\"", ",", "\"1.44e-5\"", ",", 
        "\"rel.diff 1.7e-7\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"92e9cf3e-18a4-4329-a840-\
-4906b6b8d4c2"],
+  "RowDefault"]], "Print",ExpressionUUID->"b10b00f0-719f-4b4e-8d8c-\
+1a4b47d6f177"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -609,8 +610,8 @@ Cell[BoxData[
       "\"Euler\"", ",", "0.25`", ",", "\"0.921\"", ",", "\"-0.0012226\"", ",",
         "\"-0.0012226\"", ",", "\"-0.015556\"", ",", "\"4.54e-5\"", ",", 
        "\"rel.diff 6.21e-6\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"c4b2a155-2bc3-4769-9611-\
-41097d7b9b08"],
+  "RowDefault"]], "Print",ExpressionUUID->"c7c07ac1-4f7e-40c0-ac40-\
+022e918474bb"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -619,8 +620,8 @@ Cell[BoxData[
       "\"Euler\"", ",", "0.3125`", ",", "\"1.15\"", ",", "\"0.0023594\"", ",",
         "\"0.0023594\"", ",", "\"-0.015556\"", ",", "\"1.32e-4\"", ",", 
        "\"rel.diff 5.93e-6\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"45d5e664-6c78-4bec-bd99-\
-ca0a418e99d7"],
+  "RowDefault"]], "Print",ExpressionUUID->"6bfb2d04-8eb7-4b01-9143-\
+f525d27288be"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -629,8 +630,8 @@ Cell[BoxData[
       "\"Euler\"", ",", "0.5`", ",", "\"1.84\"", ",", "\"0.013026\"", ",", 
        "\"0.013025\"", ",", "\"-0.015556\"", ",", "\"9.36e-3\"", ",", 
        "\"rel.diff 7.04e-5\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"dced8df6-193f-4ebf-8e0e-\
-2f490f43ab5a"],
+  "RowDefault"]], "Print",ExpressionUUID->"d83f563b-6936-493e-ae04-\
+938a72e42fe1"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -639,8 +640,8 @@ Cell[BoxData[
       "\"RK4\"", ",", "0.5`", ",", "\"0.0583\"", ",", "\"-0.015555\"", ",", 
        "\"-0.015555\"", ",", "\"-0.015556\"", ",", "\"1.08e-5\"", ",", 
        "\"rel.diff 1.02e-7\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"406e6cc1-b8d9-4576-8bd7-\
-d6f0c731e67a"],
+  "RowDefault"]], "Print",ExpressionUUID->"ec632807-5ae5-4e3f-af9a-\
+ebbcf1571090"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -649,8 +650,8 @@ Cell[BoxData[
       "\"RK4\"", ",", "2.`", ",", "\"0.233\"", ",", "\"-0.015754\"", ",", 
        "\"-0.015754\"", ",", "\"-0.015556\"", ",", "\"1.06e-5\"", ",", 
        "\"rel.diff 9.33e-8\""}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"186f9ff5-c9ee-43d1-bc9c-\
-be3fbc78f151"],
+  "RowDefault"]], "Print",ExpressionUUID->"e204fc16-1674-4489-8978-\
+c9bb2a2f701e"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -665,8 +666,8 @@ range Euler \"",
    RowBox[{"{", 
      RowBox[{"0.22075607338363776`", ",", "0.22355150686666453`"}], "}"}], 
    "\"; Euler min over run \"", "0.06`"},
-  "RowDefault"]], "Print",ExpressionUUID->"56401362-0c97-4ff2-b14b-\
-8c9f867b1d9e"],
+  "RowDefault"]], "Print",ExpressionUUID->"174dcd27-5923-4210-b11b-\
+d179fd044ac5"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -676,15 +677,15 @@ x} = \"",
      RowBox[{"{", 
        RowBox[{"2.7456567717874236`", ",", "0.9497906194239568`"}], "}"}], 
      "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"c8a78c1a-1277-4e43-b3b6-\
-0cd9234877d4"],
+  "RowDefault"]], "Print",ExpressionUUID->"e7039276-a72f-4185-a605-\
+f6342b641336"],
 
 Cell[BoxData[
  TemplateBox[{"\"RK4 dt=\"", "2.7`", "\": spurious fixed points \"", 
    RowBox[{"{", "}"}], "\", map slopes \"", 
    RowBox[{"{", "}"}], "\", slope at x*=1 \"", "\"0.8788\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1c021eee-c75a-4bbb-8c3e-\
-5dc5fd5179af"],
+  "RowDefault"]], "Print",ExpressionUUID->"a29ac370-397c-4351-9de5-\
+e8e3a03b2a50"],
 
 Cell[BoxData[
  TemplateBox[{"\"RK4 dt=\"", "2.75`", "\": spurious fixed points \"", 
@@ -693,8 +694,8 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"\"0.9503\"", ",", "\"1.026\""}], "}"}], "\", slope at x*=1 \"", 
    "\"0.9481\""},
-  "RowDefault"]], "Print",ExpressionUUID->"9afb1420-2039-47b1-8fe6-\
-fa74eb333a36"],
+  "RowDefault"]], "Print",ExpressionUUID->"7c0b178d-f322-41a6-81dd-\
+be193ccbff54"],
 
 Cell[BoxData[
  TemplateBox[{"\"RK4 dt=\"", "2.785`", "\": spurious fixed points \"", 
@@ -704,8 +705,8 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"\"0.7807\"", ",", "\"1.\""}], "}"}], "\", slope at x*=1 \"", 
    "\"0.9996\""},
-  "RowDefault"]], "Print",ExpressionUUID->"88abfed6-fa54-48fc-b462-\
-b3b5976c255f"],
+  "RowDefault"]], "Print",ExpressionUUID->"f4edaba4-7ab1-4256-b954-\
+26a4ecf7fe98"],
 
 Cell[BoxData[
  TemplateBox[{"\"RK4 dt=\"", "2.8`", "\": spurious fixed points \"", 
@@ -714,8 +715,8 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"\"0.7215\"", ",", "\"0.9759\""}], "}"}], "\", slope at x*=1 \"",
     "\"1.022\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f1888f9c-11d2-48c6-a327-\
-e2e33442de5b"],
+  "RowDefault"]], "Print",ExpressionUUID->"ee94e22b-4f2c-4643-ba85-\
+f46b9a272dd8"],
 
 Cell[BoxData[
  TemplateBox[{"\"RK4 dt=\"", "3.`", "\": spurious fixed points \"", 
@@ -724,15 +725,15 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"\"0.07235\"", ",", "\"0.4843\""}], "}"}], 
    "\", slope at x*=1 \"", "\"1.375\""},
-  "RowDefault"]], "Print",ExpressionUUID->"517b88b8-4c65-4a6b-9d22-\
-a79476155ae2"],
+  "RowDefault"]], "Print",ExpressionUUID->"e4d27b03-4290-4103-bf36-\
+d7546fe196f5"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"From x0 = 0.1, RK4 first settles on a spurious fixed point at dt = \"", 
    "2.746`", "\" (grid 0.0005)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f92bc84f-c20e-45fd-85e8-\
-ec60f5cca801"],
+  "RowDefault"]], "Print",ExpressionUUID->"e7a46a08-c25f-4726-a937-\
+747f02f6214e"],
 
 Cell[BoxData[
  TemplateBox[{"\"Euler annual step, x range tau in [1000,1200]: \"", 
@@ -742,15 +743,15 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"0.10043464341251529`", ",", "0.414510309168727`"}], "}"}], 
    "\"; min of x,y over run: \"", "0.06`"},
-  "RowDefault"]], "Print",ExpressionUUID->"ccb8ed0d-bd24-4b8a-8729-\
-1c02913e8236"],
+  "RowDefault"]], "Print",ExpressionUUID->"e454a3af-eab2-463c-ba3e-\
+23c4d1bf861b"],
 
 Cell[BoxData[
  TemplateBox[{"\"T05 figures exported.\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7eb2fa7f-bea4-4dfb-9640-\
-1a6335d870b8"],
+  "RowDefault"]], "Print",ExpressionUUID->"9cecc531-685c-4b83-9b79-\
+4c256aeed4b2"],
 
-Cell["figConv", "Input",ExpressionUUID->"904e7eab-07f7-4cc6-8d9c-f3391801d180"],
+Cell["figConv", "Input",ExpressionUUID->"11b69c69-466f-469e-b7e1-03af80c3f6ce"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -1801,7 +1802,7 @@ yr)\"", HoldForm], TraditionalForm], None}}, FrameTicks -> {{
             Part[#, 1]], 
            (Exp[#]& )[
             Part[#, 2]]}& )}}, PlotInteractivity :> True, PlotLabel -> 
-     FormBox["\"T05: global error vs step size\"", TraditionalForm], 
+     FormBox["\"Global error vs step size\"", TraditionalForm], 
      PlotRange -> {{-10.083426237338383`, -0.6931471805599453}, \
 {-39.14394658089878, 0.}}, PlotRangeClipping -> True, PlotRangePadding -> {{
         Scaled[0.02], 
@@ -2237,12 +2238,12 @@ yr)\"", HoldForm], TraditionalForm], None}}, FrameTicks -> {{
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "Below"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"c60a0cda-cc14-4a74-92d2-ef7cdd1580d4"],
+UID->"d7e0f4cf-7ce7-4afa-9fc7-591fb3059a05"],
 
 Cell["\<\
 Dataset[KeyValueMap[<|\"case\" -> #1[[1]], \"method\" -> #1[[2]], \"slope\" \
 -> #2[\"slope\"], \"points\" -> #2[\"nFit\"]|> &, slopes]]\
-\>", "Input",ExpressionUUID->"5037bf1c-86ec-419c-b2e8-4438298fe0ec"],
+\>", "Input",ExpressionUUID->"68cf4416-c751-44b7-b4e5-38723182c4c1"],
 
 Cell[BoxData[
  TagBox[
@@ -3010,10 +3011,10 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"a360c9ed-e9fe-43be-a053-\
-8fda481fb5b9"],
+  Selectable->False]], "Output",ExpressionUUID->"4e5756b8-766f-4860-b533-\
+c9c4a478c1de"],
 
-Cell["3. Cost: error versus work and run time", "Section",ExpressionUUID->"028ca453-43ba-486e-92e7-3359fc7b047e"],
+Cell["3. Cost: error versus work and run time", "Section",ExpressionUUID->"068146a8-1bd7-48ce-9f5e-68618c237f3c"],
 
 Cell["\<\
 What: right-hand-side evaluations counted with a counter wrapped around f \
@@ -3028,9 +3029,9 @@ M0, Euler needs about 1252 evaluations and RK4 about 80; for 10^-6 RK4 needs \
 about 1.3\[Times]10^6). One RK4 step costs about 7 times an Euler step in run \
 time (more than 4 because of the stage combination overhead), yet RK4 is far \
 cheaper at equal accuracy.\
-\>", "Text",ExpressionUUID->"66fa419a-ac7d-4cec-8b31-10d1cfb9fec4"],
+\>", "Text",ExpressionUUID->"8c9e4be4-06e9-4a27-8113-cdb1535ec502"],
 
-Cell["figCost", "Input",ExpressionUUID->"040d9763-9f0d-4553-ba52-bc30e970ddcf"],
+Cell["figCost", "Input",ExpressionUUID->"d6975712-0e27-4458-ae64-1842e7cd2467"],
 
 Cell[BoxData[
  LabeledGraphicsBox[
@@ -4706,16 +4707,16 @@ Cell[BoxData[
                   AbsoluteThickness[1.3], 
                   Dashing[{}]], 
                  
-                 LineBox[{{-10.666363785095628`, -2.746345907069007}, \
-{-10.144539530184677`, -3.4556171544754832`}, {-9.50935595799995, \
--4.163628776687278}, {-8.796837988017113, -4.853960031270469}, \
-{-8.142946008529123, -5.544924535895944}, {-7.476285191653705, \
--6.237082127959702}, {-6.780307294224188, -6.92976030783503}, \
-{-6.099021918531783, -7.622679479947918}, {-5.411920089399898, \
--8.31571428463063}, {-4.712790196828113, -9.008805685002788}, \
-{-4.02751803556657, -9.701925077484518}, {-3.3330598758961796`, \
--10.395058389547499`}, {-2.638334091215213, -11.088198642131825`}, \
-{-1.9639224000320967`, -11.781342360830157`}}]}, 
+                 LineBox[{{-10.689355738410562`, -2.746345907069007}, \
+{-10.119857829700925`, -3.4556171544754832`}, {-9.491161270581141, \
+-4.163628776687278}, {-8.779969894440443, -4.853960031270469}, \
+{-8.132947729726801, -5.544924535895944}, {-7.464999857021638, \
+-6.237082127959702}, {-6.77587759673318, -6.92976030783503}, \
+{-6.086912548909322, -7.622679479947918}, {-5.418284034595225, \
+-8.31571428463063}, {-4.713409842396762, -9.008805685002788}, \
+{-4.009070944261456, -9.701925077484518}, {-3.3124930635064396`, \
+-10.395058389547499`}, {-2.6350414042489563`, -11.088198642131825`}, \
+{-1.9385237458216278`, -11.781342360830157`}}]}, 
                 Annotation[#, "Charting`Private`Tag#1"]& ], 
                TagBox[{
                  Hue[0.9060679774997897, 0.6, 0.6], 
@@ -4726,16 +4727,16 @@ Cell[BoxData[
                   AbsoluteThickness[1.3], 
                   Dashing[{0.02, 0.01}]], 
                  
-                 LineBox[{{-10.52288431648718, -2.7564237853864255`}, \
-{-9.916276503187587, -3.6662890680831643`}, {-9.274662770636565, \
--4.426869269174822}, {-8.573055914694974, -5.151170842304248}, \
-{-7.907199427422877, -5.859346010835431}, {-7.230837870828167, \
--6.559879192438958}, {-6.55244376409051, -7.256688432805873}, \
-{-5.875366263182468, -7.951659034314779}, {-5.175778988807793, \
--8.645716038532955}, {-4.484906895375226, -9.339317661126428}, \
-{-3.7963727981896858`, -10.032691945481803`}, {-3.0981637497059373`, \
--10.725952648725256`}, {-2.4028419876428293`, -11.41915658329009}, \
-{-1.710214505890428, -12.11233213897217}}]}, 
+                 LineBox[{{-10.524845644462362`, -2.7564237853864255`}, \
+{-9.930602346729598, -3.6662890680831643`}, {-9.28590297731711, \
+-4.426869269174822}, {-8.573316697483754, -5.151170842304248}, \
+{-7.912250393228025, -5.859346010835431}, {-7.241961335330653, \
+-6.559879192438958}, {-6.559238128920119, -7.256688432805873}, \
+{-5.855331463692906, -7.951659034314779}, {-5.190971947115723, \
+-8.645716038532955}, {-4.485131363200368, -9.339317661126428}, \
+{-3.7893768141057746`, -10.032691945481803`}, {-3.0991862744333014`, \
+-10.725952648725256`}, {-2.409491246980054, -11.41915658329009}, \
+{-1.7220272711104025`, -12.11233213897217}}]}, 
                 Annotation[#, "Charting`Private`Tag#2"]& ], 
                TagBox[{
                  Hue[0.1421359549995791, 0.6, 0.6], 
@@ -4746,16 +4747,16 @@ Cell[BoxData[
                   AbsoluteThickness[1.3], 
                   Dashing[{0.005, 0.01}]], 
                  
-                 LineBox[{{-9.175332905357218, -2.465155136259111}, \
-{-8.545681082912445, -3.1507250911489995`}, {-7.8483877328675264`, \
--3.843377994417962}, {-7.168891781832471, -4.537222129350629}, \
-{-6.474292558337988, -5.230969397990485}, {-5.795026946289401, \
--5.924481488318419}, {-5.104064665604899, -6.61782758578075}, \
-{-4.406052969276736, -7.311078370979906}, {-3.705011376697454, \
--8.004278394242954}, {-3.0340703763224357`, -8.697452256741776}, \
-{-2.3157285915852177`, -9.39061284353771}, {-1.6449044812138875`, \
--10.083766743512856`}, {-0.9382347503126446, -10.776917288255992`}, \
-{-0.24771035931831006`, -11.470066151809228`}}]}, 
+                 LineBox[{{-9.2009461595277, -2.465155136259111}, \
+{-8.542879156104199, -3.1507250911489995`}, {-7.833797997123236, \
+-3.843377994417962}, {-7.141768235712931, -4.537222129350629}, \
+{-6.326978805237152, -5.230969397990485}, {-5.780201287824488, \
+-5.924481488318419}, {-5.092620120837733, -6.61782758578075}, \
+{-4.401400603857079, -7.311078370979906}, {-3.714869282725309, \
+-8.004278394242954}, {-3.0034444359758146`, -8.697452256741776}, \
+{-2.3403233055945147`, -9.39061284353771}, {-1.6247952347551424`, \
+-10.083766743512856`}, {-0.937130121422635, -10.776917288255992`}, \
+{-0.25767159229678993`, -11.470066151809228`}}]}, 
                 Annotation[#, "Charting`Private`Tag#3"]& ], 
                TagBox[{
                  Hue[0.37820393249936934`, 0.6, 0.6], 
@@ -4766,16 +4767,16 @@ Cell[BoxData[
                   AbsoluteThickness[1.3], 
                   Dashing[{}]], 
                  
-                 LineBox[{{-8.86887920569635, -9.667206309735878}, \
-{-8.190404266334506, -12.33804506519371}, {-7.504956828270722, \
--15.059002502747084`}, {-6.799556217684547, -17.80568620278103}, \
-{-6.145264246869283, -20.565311082015747`}, {-5.465556979784201, \
--23.331419983398156`}, {-4.749567542815799, -26.100776868352657`}, \
-{-4.045422263925624, -28.876229784138438`}, {-3.353125332418394, \
--31.612836590273844`}, {-2.649502440351808, -33.84642881178094}, \
-{-1.9673868818845053`, -33.55874673932916}, {-1.2608624307630436`, \
--33.30281336519195}, {-0.5708923803848215, -33.02322850297279}, {
-                  0.12235921562127183`, -32.78555685109568}}]}, 
+                 LineBox[{{-8.866272889453024, -9.667206309735878}, \
+{-8.194154815406723, -12.33804506519371}, {-7.488536849450315, \
+-15.059002502747084`}, {-6.819515490132729, -17.80568620278103}, \
+{-6.109998255073335, -20.565311082015747`}, {-5.419144092032397, \
+-23.331419983398156`}, {-4.736810510666398, -26.100776868352657`}, \
+{-4.029361218157918, -28.876229784138438`}, {-3.3702184717461527`, \
+-31.612836590273844`}, {-2.656024206455065, -33.84642881178094}, \
+{-1.9692248364208371`, -33.55874673932916}, {-1.2659723292219154`, \
+-33.30281336519195}, {-0.5641965134573087, -33.02322850297279}, {
+                  0.11790125089090944`, -32.78555685109568}}]}, 
                 Annotation[#, "Charting`Private`Tag#4"]& ], 
                TagBox[{
                  Hue[0.6142719099991583, 0.6, 0.6], 
@@ -4786,16 +4787,16 @@ Cell[BoxData[
                   AbsoluteThickness[1.3], 
                   Dashing[{0.02, 0.01}]], 
                  
-                 LineBox[{{-8.728260902224145, -10.498859995655044`}, \
-{-8.057588907389754, -12.813781512293037`}, {-7.367870460477543, \
--15.518214949970783`}, {-6.6856654075936985`, -18.276564014876804`}, \
-{-5.992396230990653, -21.045864254070768`}, {-5.288264936946727, \
--23.81765802546278}, {-4.603643227382985, -26.589974758541246`}, \
-{-3.9080652227925525`, -29.36154479166735}, {-3.205533974496919, \
--32.141680719542514`}, {-2.5135623299670713`, -34.86499839277551}, \
-{-1.8251327122074927`, -34.86499839277551}, {-1.1305411322401306`, \
--34.43421547668306}, {-0.42441095254762234`, -33.88898842619973}, {
-                  0.25718549313473354`, -33.01110714244045}}]}, 
+                 LineBox[{{-8.756509917103264, -10.498859995655044`}, \
+{-8.057810955538105, -12.813781512293037`}, {-7.350146781082788, \
+-15.518214949970783`}, {-6.661643161367264, -18.276564014876804`}, \
+{-5.9794989215932715`, -21.045864254070768`}, {-5.272789736827867, \
+-23.81765802546278}, {-4.577983734381301, -26.589974758541246`}, \
+{-3.8694635212176918`, -29.36154479166735}, {-3.217598515974642, \
+-32.141680719542514`}, {-2.487331587574505, -34.86499839277551}, \
+{-1.8082791712253452`, -34.86499839277551}, {-1.122744645730923, \
+-34.43421547668306}, {-0.3973719462708365, -33.88898842619973}, {
+                  0.28511127077106824`, -33.01110714244045}}]}, 
                 Annotation[#, "Charting`Private`Tag#5"]& ], 
                TagBox[{
                  Hue[0.8503398874989481, 0.6, 0.6], 
@@ -4806,17 +4807,17 @@ Cell[BoxData[
                   AbsoluteThickness[1.3], 
                   Dashing[{0.005, 0.01}]], 
                  
-                 LineBox[{{-7.547098842091188, -11.509370656357508`}, \
-{-6.847535150726899, -14.286777307872725`}, {-6.168977682909632, \
--17.06358648930708}, {-5.475841698447473, -19.838735387366867`}, \
-{-4.771734049919987, -22.61270885447061}, {-4.08207760987912, \
--25.386041155297264`}, {-3.38317575116436, -28.156069357456875`}, \
-{-2.6812628328257864`, -30.91375467419408}, {-1.9925503385774652`, \
--32.747816523112824`}, {-1.2995535207219848`, -33.09921440995072}, \
-{-0.5861330329054633, -32.30598377083379}, {
-                  0.09473183077458004, -31.96611594521144}, {
-                  0.8058957869394089, -32.259463755198894`}, {
-                  1.4927688061279865`, -32.15183309100653}}]}, 
+                 LineBox[{{-7.528015098102043, -11.509370656357508`}, \
+{-6.849685388302329, -14.286777307872725`}, {-6.172293468436715, \
+-17.06358648930708}, {-5.483499260207951, -19.838735387366867`}, \
+{-4.766091128241965, -22.61270885447061}, {-4.0652397465119945`, \
+-25.386041155297264`}, {-3.368166458873839, -28.156069357456875`}, \
+{-2.6693374294293633`, -30.91375467419408}, {-1.970325287645156, \
+-32.747816523112824`}, {-1.2869595636921087`, -33.09921440995072}, \
+{-0.5679410973514147, -32.30598377083379}, {
+                  0.11679499214655908`, -31.96611594521144}, {
+                  0.8048303162639695, -32.259463755198894`}, {
+                  1.5249204412564081`, -32.15183309100653}}]}, 
                 Annotation[#, "Charting`Private`Tag#6"]& ]}, {
                TagBox[{
                  Directive[
@@ -4832,16 +4833,16 @@ Cell[BoxData[
                     StyleBox[
                     "\"\[FilledCircle]\"", FontSize -> 9, StripOnInput -> 
                     False], TraditionalForm]], {0., 
-                   0.}], {{{-10.666363785095628`, -2.746345907069007}}, \
-{{-10.144539530184677`, -3.4556171544754832`}}, {{-9.50935595799995, \
--4.163628776687278}}, {{-8.796837988017113, -4.853960031270469}}, \
-{{-8.142946008529123, -5.544924535895944}}, {{-7.476285191653705, \
--6.237082127959702}}, {{-6.780307294224188, -6.92976030783503}}, \
-{{-6.099021918531783, -7.622679479947918}}, {{-5.411920089399898, \
--8.31571428463063}}, {{-4.712790196828113, -9.008805685002788}}, \
-{{-4.02751803556657, -9.701925077484518}}, {{-3.3330598758961796`, \
--10.395058389547499`}}, {{-2.638334091215213, -11.088198642131825`}}, \
-{{-1.9639224000320967`, -11.781342360830157`}}}]}, 
+                   0.}], {{{-10.689355738410562`, -2.746345907069007}}, \
+{{-10.119857829700925`, -3.4556171544754832`}}, {{-9.491161270581141, \
+-4.163628776687278}}, {{-8.779969894440443, -4.853960031270469}}, \
+{{-8.132947729726801, -5.544924535895944}}, {{-7.464999857021638, \
+-6.237082127959702}}, {{-6.77587759673318, -6.92976030783503}}, \
+{{-6.086912548909322, -7.622679479947918}}, {{-5.418284034595225, \
+-8.31571428463063}}, {{-4.713409842396762, -9.008805685002788}}, \
+{{-4.009070944261456, -9.701925077484518}}, {{-3.3124930635064396`, \
+-10.395058389547499`}}, {{-2.6350414042489563`, -11.088198642131825`}}, \
+{{-1.9385237458216278`, -11.781342360830157`}}}]}, 
                 Annotation[#, "Charting`Private`Tag#1"]& ], 
                TagBox[{
                  Directive[
@@ -4857,16 +4858,16 @@ Cell[BoxData[
                     StyleBox[
                     "\"\[FilledSquare]\"", FontSize -> 9, StripOnInput -> 
                     False], TraditionalForm]], {0., 
-                   0.}], {{{-10.52288431648718, -2.7564237853864255`}}, \
-{{-9.916276503187587, -3.6662890680831643`}}, {{-9.274662770636565, \
--4.426869269174822}}, {{-8.573055914694974, -5.151170842304248}}, \
-{{-7.907199427422877, -5.859346010835431}}, {{-7.230837870828167, \
--6.559879192438958}}, {{-6.55244376409051, -7.256688432805873}}, \
-{{-5.875366263182468, -7.951659034314779}}, {{-5.175778988807793, \
--8.645716038532955}}, {{-4.484906895375226, -9.339317661126428}}, \
-{{-3.7963727981896858`, -10.032691945481803`}}, {{-3.0981637497059373`, \
--10.725952648725256`}}, {{-2.4028419876428293`, -11.41915658329009}}, \
-{{-1.710214505890428, -12.11233213897217}}}]}, 
+                   0.}], {{{-10.524845644462362`, -2.7564237853864255`}}, \
+{{-9.930602346729598, -3.6662890680831643`}}, {{-9.28590297731711, \
+-4.426869269174822}}, {{-8.573316697483754, -5.151170842304248}}, \
+{{-7.912250393228025, -5.859346010835431}}, {{-7.241961335330653, \
+-6.559879192438958}}, {{-6.559238128920119, -7.256688432805873}}, \
+{{-5.855331463692906, -7.951659034314779}}, {{-5.190971947115723, \
+-8.645716038532955}}, {{-4.485131363200368, -9.339317661126428}}, \
+{{-3.7893768141057746`, -10.032691945481803`}}, {{-3.0991862744333014`, \
+-10.725952648725256`}}, {{-2.409491246980054, -11.41915658329009}}, \
+{{-1.7220272711104025`, -12.11233213897217}}}]}, 
                 Annotation[#, "Charting`Private`Tag#2"]& ], 
                TagBox[{
                  Directive[
@@ -4882,16 +4883,16 @@ Cell[BoxData[
                     StyleBox[
                     "\"\[FilledUpTriangle]\"", FontSize -> 9, StripOnInput -> 
                     False], TraditionalForm]], {0., 
-                   0.}], {{{-9.175332905357218, -2.465155136259111}}, \
-{{-8.545681082912445, -3.1507250911489995`}}, {{-7.8483877328675264`, \
--3.843377994417962}}, {{-7.168891781832471, -4.537222129350629}}, \
-{{-6.474292558337988, -5.230969397990485}}, {{-5.795026946289401, \
--5.924481488318419}}, {{-5.104064665604899, -6.61782758578075}}, \
-{{-4.406052969276736, -7.311078370979906}}, {{-3.705011376697454, \
--8.004278394242954}}, {{-3.0340703763224357`, -8.697452256741776}}, \
-{{-2.3157285915852177`, -9.39061284353771}}, {{-1.6449044812138875`, \
--10.083766743512856`}}, {{-0.9382347503126446, -10.776917288255992`}}, \
-{{-0.24771035931831006`, -11.470066151809228`}}}]}, 
+                   0.}], {{{-9.2009461595277, -2.465155136259111}}, \
+{{-8.542879156104199, -3.1507250911489995`}}, {{-7.833797997123236, \
+-3.843377994417962}}, {{-7.141768235712931, -4.537222129350629}}, \
+{{-6.326978805237152, -5.230969397990485}}, {{-5.780201287824488, \
+-5.924481488318419}}, {{-5.092620120837733, -6.61782758578075}}, \
+{{-4.401400603857079, -7.311078370979906}}, {{-3.714869282725309, \
+-8.004278394242954}}, {{-3.0034444359758146`, -8.697452256741776}}, \
+{{-2.3403233055945147`, -9.39061284353771}}, {{-1.6247952347551424`, \
+-10.083766743512856`}}, {{-0.937130121422635, -10.776917288255992`}}, \
+{{-0.25767159229678993`, -11.470066151809228`}}}]}, 
                 Annotation[#, "Charting`Private`Tag#3"]& ], 
                TagBox[{
                  Directive[
@@ -4907,16 +4908,16 @@ Cell[BoxData[
                     StyleBox[
                     "\"\[FilledCircle]\"", FontSize -> 9, StripOnInput -> 
                     False], TraditionalForm]], {0., 
-                   0.}], {{{-8.86887920569635, -9.667206309735878}}, \
-{{-8.190404266334506, -12.33804506519371}}, {{-7.504956828270722, \
--15.059002502747084`}}, {{-6.799556217684547, -17.80568620278103}}, \
-{{-6.145264246869283, -20.565311082015747`}}, {{-5.465556979784201, \
--23.331419983398156`}}, {{-4.749567542815799, -26.100776868352657`}}, \
-{{-4.045422263925624, -28.876229784138438`}}, {{-3.353125332418394, \
--31.612836590273844`}}, {{-2.649502440351808, -33.84642881178094}}, \
-{{-1.9673868818845053`, -33.55874673932916}}, {{-1.2608624307630436`, \
--33.30281336519195}}, {{-0.5708923803848215, -33.02322850297279}}, {{
-                  0.12235921562127183`, -32.78555685109568}}}]}, 
+                   0.}], {{{-8.866272889453024, -9.667206309735878}}, \
+{{-8.194154815406723, -12.33804506519371}}, {{-7.488536849450315, \
+-15.059002502747084`}}, {{-6.819515490132729, -17.80568620278103}}, \
+{{-6.109998255073335, -20.565311082015747`}}, {{-5.419144092032397, \
+-23.331419983398156`}}, {{-4.736810510666398, -26.100776868352657`}}, \
+{{-4.029361218157918, -28.876229784138438`}}, {{-3.3702184717461527`, \
+-31.612836590273844`}}, {{-2.656024206455065, -33.84642881178094}}, \
+{{-1.9692248364208371`, -33.55874673932916}}, {{-1.2659723292219154`, \
+-33.30281336519195}}, {{-0.5641965134573087, -33.02322850297279}}, {{
+                  0.11790125089090944`, -32.78555685109568}}}]}, 
                 Annotation[#, "Charting`Private`Tag#4"]& ], 
                TagBox[{
                  Directive[
@@ -4932,16 +4933,16 @@ Cell[BoxData[
                     StyleBox[
                     "\"\[FilledSquare]\"", FontSize -> 9, StripOnInput -> 
                     False], TraditionalForm]], {0., 
-                   0.}], {{{-8.728260902224145, -10.498859995655044`}}, \
-{{-8.057588907389754, -12.813781512293037`}}, {{-7.367870460477543, \
--15.518214949970783`}}, {{-6.6856654075936985`, -18.276564014876804`}}, \
-{{-5.992396230990653, -21.045864254070768`}}, {{-5.288264936946727, \
--23.81765802546278}}, {{-4.603643227382985, -26.589974758541246`}}, \
-{{-3.9080652227925525`, -29.36154479166735}}, {{-3.205533974496919, \
--32.141680719542514`}}, {{-2.5135623299670713`, -34.86499839277551}}, \
-{{-1.8251327122074927`, -34.86499839277551}}, {{-1.1305411322401306`, \
--34.43421547668306}}, {{-0.42441095254762234`, -33.88898842619973}}, {{
-                  0.25718549313473354`, -33.01110714244045}}}]}, 
+                   0.}], {{{-8.756509917103264, -10.498859995655044`}}, \
+{{-8.057810955538105, -12.813781512293037`}}, {{-7.350146781082788, \
+-15.518214949970783`}}, {{-6.661643161367264, -18.276564014876804`}}, \
+{{-5.9794989215932715`, -21.045864254070768`}}, {{-5.272789736827867, \
+-23.81765802546278}}, {{-4.577983734381301, -26.589974758541246`}}, \
+{{-3.8694635212176918`, -29.36154479166735}}, {{-3.217598515974642, \
+-32.141680719542514`}}, {{-2.487331587574505, -34.86499839277551}}, \
+{{-1.8082791712253452`, -34.86499839277551}}, {{-1.122744645730923, \
+-34.43421547668306}}, {{-0.3973719462708365, -33.88898842619973}}, {{
+                  0.28511127077106824`, -33.01110714244045}}}]}, 
                 Annotation[#, "Charting`Private`Tag#5"]& ], 
                TagBox[{
                  Directive[
@@ -4957,17 +4958,17 @@ Cell[BoxData[
                     StyleBox[
                     "\"\[FilledUpTriangle]\"", FontSize -> 9, StripOnInput -> 
                     False], TraditionalForm]], {0., 
-                   0.}], {{{-7.547098842091188, -11.509370656357508`}}, \
-{{-6.847535150726899, -14.286777307872725`}}, {{-6.168977682909632, \
--17.06358648930708}}, {{-5.475841698447473, -19.838735387366867`}}, \
-{{-4.771734049919987, -22.61270885447061}}, {{-4.08207760987912, \
--25.386041155297264`}}, {{-3.38317575116436, -28.156069357456875`}}, \
-{{-2.6812628328257864`, -30.91375467419408}}, {{-1.9925503385774652`, \
--32.747816523112824`}}, {{-1.2995535207219848`, -33.09921440995072}}, \
-{{-0.5861330329054633, -32.30598377083379}}, {{
-                  0.09473183077458004, -31.96611594521144}}, {{
-                  0.8058957869394089, -32.259463755198894`}}, {{
-                  1.4927688061279865`, -32.15183309100653}}}]}, 
+                   0.}], {{{-7.528015098102043, -11.509370656357508`}}, \
+{{-6.849685388302329, -14.286777307872725`}}, {{-6.172293468436715, \
+-17.06358648930708}}, {{-5.483499260207951, -19.838735387366867`}}, \
+{{-4.766091128241965, -22.61270885447061}}, {{-4.0652397465119945`, \
+-25.386041155297264`}}, {{-3.368166458873839, -28.156069357456875`}}, \
+{{-2.6693374294293633`, -30.91375467419408}}, {{-1.970325287645156, \
+-32.747816523112824`}}, {{-1.2869595636921087`, -33.09921440995072}}, \
+{{-0.5679410973514147, -32.30598377083379}}, {{
+                  0.11679499214655908`, -31.96611594521144}}, {{
+                  0.8048303162639695, -32.259463755198894`}}, {{
+                  1.5249204412564081`, -32.15183309100653}}}]}, 
                 Annotation[#, "Charting`Private`Tag#6"]& ]}}, {
              "WolframDynamicHighlight", <|
               "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>}], 
@@ -4988,16 +4989,16 @@ Cell[BoxData[
                     AbsoluteThickness[1.3], 
                     Dashing[{}]], 
                     
-                    Line[{{-10.666363785095628`, -2.746345907069007}, \
-{-10.144539530184677`, -3.4556171544754832`}, {-9.50935595799995, \
--4.163628776687278}, {-8.796837988017113, -4.853960031270469}, \
-{-8.142946008529123, -5.544924535895944}, {-7.476285191653705, \
--6.237082127959702}, {-6.780307294224188, -6.92976030783503}, \
-{-6.099021918531783, -7.622679479947918}, {-5.411920089399898, \
--8.31571428463063}, {-4.712790196828113, -9.008805685002788}, \
-{-4.02751803556657, -9.701925077484518}, {-3.3330598758961796`, \
--10.395058389547499`}, {-2.638334091215213, -11.088198642131825`}, \
-{-1.9639224000320967`, -11.781342360830157`}}]}, "Charting`Private`Tag#1"], 
+                    Line[{{-10.689355738410562`, -2.746345907069007}, \
+{-10.119857829700925`, -3.4556171544754832`}, {-9.491161270581141, \
+-4.163628776687278}, {-8.779969894440443, -4.853960031270469}, \
+{-8.132947729726801, -5.544924535895944}, {-7.464999857021638, \
+-6.237082127959702}, {-6.77587759673318, -6.92976030783503}, \
+{-6.086912548909322, -7.622679479947918}, {-5.418284034595225, \
+-8.31571428463063}, {-4.713409842396762, -9.008805685002788}, \
+{-4.009070944261456, -9.701925077484518}, {-3.3124930635064396`, \
+-10.395058389547499`}, {-2.6350414042489563`, -11.088198642131825`}, \
+{-1.9385237458216278`, -11.781342360830157`}}]}, "Charting`Private`Tag#1"], 
                   Annotation[{
                     Hue[0.9060679774997897, 0.6, 0.6], 
                     Directive[
@@ -5007,16 +5008,16 @@ Cell[BoxData[
                     AbsoluteThickness[1.3], 
                     Dashing[{0.02, 0.01}]], 
                     
-                    Line[{{-10.52288431648718, -2.7564237853864255`}, \
-{-9.916276503187587, -3.6662890680831643`}, {-9.274662770636565, \
--4.426869269174822}, {-8.573055914694974, -5.151170842304248}, \
-{-7.907199427422877, -5.859346010835431}, {-7.230837870828167, \
--6.559879192438958}, {-6.55244376409051, -7.256688432805873}, \
-{-5.875366263182468, -7.951659034314779}, {-5.175778988807793, \
--8.645716038532955}, {-4.484906895375226, -9.339317661126428}, \
-{-3.7963727981896858`, -10.032691945481803`}, {-3.0981637497059373`, \
--10.725952648725256`}, {-2.4028419876428293`, -11.41915658329009}, \
-{-1.710214505890428, -12.11233213897217}}]}, "Charting`Private`Tag#2"], 
+                    Line[{{-10.524845644462362`, -2.7564237853864255`}, \
+{-9.930602346729598, -3.6662890680831643`}, {-9.28590297731711, \
+-4.426869269174822}, {-8.573316697483754, -5.151170842304248}, \
+{-7.912250393228025, -5.859346010835431}, {-7.241961335330653, \
+-6.559879192438958}, {-6.559238128920119, -7.256688432805873}, \
+{-5.855331463692906, -7.951659034314779}, {-5.190971947115723, \
+-8.645716038532955}, {-4.485131363200368, -9.339317661126428}, \
+{-3.7893768141057746`, -10.032691945481803`}, {-3.0991862744333014`, \
+-10.725952648725256`}, {-2.409491246980054, -11.41915658329009}, \
+{-1.7220272711104025`, -12.11233213897217}}]}, "Charting`Private`Tag#2"], 
                   Annotation[{
                     Hue[0.1421359549995791, 0.6, 0.6], 
                     Directive[
@@ -5026,16 +5027,16 @@ Cell[BoxData[
                     AbsoluteThickness[1.3], 
                     Dashing[{0.005, 0.01}]], 
                     
-                    Line[{{-9.175332905357218, -2.465155136259111}, \
-{-8.545681082912445, -3.1507250911489995`}, {-7.8483877328675264`, \
--3.843377994417962}, {-7.168891781832471, -4.537222129350629}, \
-{-6.474292558337988, -5.230969397990485}, {-5.795026946289401, \
--5.924481488318419}, {-5.104064665604899, -6.61782758578075}, \
-{-4.406052969276736, -7.311078370979906}, {-3.705011376697454, \
--8.004278394242954}, {-3.0340703763224357`, -8.697452256741776}, \
-{-2.3157285915852177`, -9.39061284353771}, {-1.6449044812138875`, \
--10.083766743512856`}, {-0.9382347503126446, -10.776917288255992`}, \
-{-0.24771035931831006`, -11.470066151809228`}}]}, "Charting`Private`Tag#3"], 
+                    Line[{{-9.2009461595277, -2.465155136259111}, \
+{-8.542879156104199, -3.1507250911489995`}, {-7.833797997123236, \
+-3.843377994417962}, {-7.141768235712931, -4.537222129350629}, \
+{-6.326978805237152, -5.230969397990485}, {-5.780201287824488, \
+-5.924481488318419}, {-5.092620120837733, -6.61782758578075}, \
+{-4.401400603857079, -7.311078370979906}, {-3.714869282725309, \
+-8.004278394242954}, {-3.0034444359758146`, -8.697452256741776}, \
+{-2.3403233055945147`, -9.39061284353771}, {-1.6247952347551424`, \
+-10.083766743512856`}, {-0.937130121422635, -10.776917288255992`}, \
+{-0.25767159229678993`, -11.470066151809228`}}]}, "Charting`Private`Tag#3"], 
                   Annotation[{
                     Hue[0.37820393249936934`, 0.6, 0.6], 
                     Directive[
@@ -5045,16 +5046,16 @@ Cell[BoxData[
                     AbsoluteThickness[1.3], 
                     Dashing[{}]], 
                     
-                    Line[{{-8.86887920569635, -9.667206309735878}, \
-{-8.190404266334506, -12.33804506519371}, {-7.504956828270722, \
--15.059002502747084`}, {-6.799556217684547, -17.80568620278103}, \
-{-6.145264246869283, -20.565311082015747`}, {-5.465556979784201, \
--23.331419983398156`}, {-4.749567542815799, -26.100776868352657`}, \
-{-4.045422263925624, -28.876229784138438`}, {-3.353125332418394, \
--31.612836590273844`}, {-2.649502440351808, -33.84642881178094}, \
-{-1.9673868818845053`, -33.55874673932916}, {-1.2608624307630436`, \
--33.30281336519195}, {-0.5708923803848215, -33.02322850297279}, {
-                    0.12235921562127183`, -32.78555685109568}}]}, 
+                    Line[{{-8.866272889453024, -9.667206309735878}, \
+{-8.194154815406723, -12.33804506519371}, {-7.488536849450315, \
+-15.059002502747084`}, {-6.819515490132729, -17.80568620278103}, \
+{-6.109998255073335, -20.565311082015747`}, {-5.419144092032397, \
+-23.331419983398156`}, {-4.736810510666398, -26.100776868352657`}, \
+{-4.029361218157918, -28.876229784138438`}, {-3.3702184717461527`, \
+-31.612836590273844`}, {-2.656024206455065, -33.84642881178094}, \
+{-1.9692248364208371`, -33.55874673932916}, {-1.2659723292219154`, \
+-33.30281336519195}, {-0.5641965134573087, -33.02322850297279}, {
+                    0.11790125089090944`, -32.78555685109568}}]}, 
                    "Charting`Private`Tag#4"], 
                   Annotation[{
                     Hue[0.6142719099991583, 0.6, 0.6], 
@@ -5065,16 +5066,16 @@ Cell[BoxData[
                     AbsoluteThickness[1.3], 
                     Dashing[{0.02, 0.01}]], 
                     
-                    Line[{{-8.728260902224145, -10.498859995655044`}, \
-{-8.057588907389754, -12.813781512293037`}, {-7.367870460477543, \
--15.518214949970783`}, {-6.6856654075936985`, -18.276564014876804`}, \
-{-5.992396230990653, -21.045864254070768`}, {-5.288264936946727, \
--23.81765802546278}, {-4.603643227382985, -26.589974758541246`}, \
-{-3.9080652227925525`, -29.36154479166735}, {-3.205533974496919, \
--32.141680719542514`}, {-2.5135623299670713`, -34.86499839277551}, \
-{-1.8251327122074927`, -34.86499839277551}, {-1.1305411322401306`, \
--34.43421547668306}, {-0.42441095254762234`, -33.88898842619973}, {
-                    0.25718549313473354`, -33.01110714244045}}]}, 
+                    Line[{{-8.756509917103264, -10.498859995655044`}, \
+{-8.057810955538105, -12.813781512293037`}, {-7.350146781082788, \
+-15.518214949970783`}, {-6.661643161367264, -18.276564014876804`}, \
+{-5.9794989215932715`, -21.045864254070768`}, {-5.272789736827867, \
+-23.81765802546278}, {-4.577983734381301, -26.589974758541246`}, \
+{-3.8694635212176918`, -29.36154479166735}, {-3.217598515974642, \
+-32.141680719542514`}, {-2.487331587574505, -34.86499839277551}, \
+{-1.8082791712253452`, -34.86499839277551}, {-1.122744645730923, \
+-34.43421547668306}, {-0.3973719462708365, -33.88898842619973}, {
+                    0.28511127077106824`, -33.01110714244045}}]}, 
                    "Charting`Private`Tag#5"], 
                   Annotation[{
                     Hue[0.8503398874989481, 0.6, 0.6], 
@@ -5085,17 +5086,17 @@ Cell[BoxData[
                     AbsoluteThickness[1.3], 
                     Dashing[{0.005, 0.01}]], 
                     
-                    Line[{{-7.547098842091188, -11.509370656357508`}, \
-{-6.847535150726899, -14.286777307872725`}, {-6.168977682909632, \
--17.06358648930708}, {-5.475841698447473, -19.838735387366867`}, \
-{-4.771734049919987, -22.61270885447061}, {-4.08207760987912, \
--25.386041155297264`}, {-3.38317575116436, -28.156069357456875`}, \
-{-2.6812628328257864`, -30.91375467419408}, {-1.9925503385774652`, \
--32.747816523112824`}, {-1.2995535207219848`, -33.09921440995072}, \
-{-0.5861330329054633, -32.30598377083379}, {
-                    0.09473183077458004, -31.96611594521144}, {
-                    0.8058957869394089, -32.259463755198894`}, {
-                    1.4927688061279865`, -32.15183309100653}}]}, 
+                    Line[{{-7.528015098102043, -11.509370656357508`}, \
+{-6.849685388302329, -14.286777307872725`}, {-6.172293468436715, \
+-17.06358648930708}, {-5.483499260207951, -19.838735387366867`}, \
+{-4.766091128241965, -22.61270885447061}, {-4.0652397465119945`, \
+-25.386041155297264`}, {-3.368166458873839, -28.156069357456875`}, \
+{-2.6693374294293633`, -30.91375467419408}, {-1.970325287645156, \
+-32.747816523112824`}, {-1.2869595636921087`, -33.09921440995072}, \
+{-0.5679410973514147, -32.30598377083379}, {
+                    0.11679499214655908`, -31.96611594521144}, {
+                    0.8048303162639695, -32.259463755198894`}, {
+                    1.5249204412564081`, -32.15183309100653}}]}, 
                    "Charting`Private`Tag#6"]}, {
                   Annotation[{
                     Directive[
@@ -5107,16 +5108,16 @@ Cell[BoxData[
                     GeometricTransformation[
                     Inset[
                     Style["\[FilledCircle]", FontSize -> 9], {0., 
-                    0.}], {{{-10.666363785095628`, -2.746345907069007}}, \
-{{-10.144539530184677`, -3.4556171544754832`}}, {{-9.50935595799995, \
--4.163628776687278}}, {{-8.796837988017113, -4.853960031270469}}, \
-{{-8.142946008529123, -5.544924535895944}}, {{-7.476285191653705, \
--6.237082127959702}}, {{-6.780307294224188, -6.92976030783503}}, \
-{{-6.099021918531783, -7.622679479947918}}, {{-5.411920089399898, \
--8.31571428463063}}, {{-4.712790196828113, -9.008805685002788}}, \
-{{-4.02751803556657, -9.701925077484518}}, {{-3.3330598758961796`, \
--10.395058389547499`}}, {{-2.638334091215213, -11.088198642131825`}}, \
-{{-1.9639224000320967`, -11.781342360830157`}}}]}, "Charting`Private`Tag#1"], 
+                    0.}], {{{-10.689355738410562`, -2.746345907069007}}, \
+{{-10.119857829700925`, -3.4556171544754832`}}, {{-9.491161270581141, \
+-4.163628776687278}}, {{-8.779969894440443, -4.853960031270469}}, \
+{{-8.132947729726801, -5.544924535895944}}, {{-7.464999857021638, \
+-6.237082127959702}}, {{-6.77587759673318, -6.92976030783503}}, \
+{{-6.086912548909322, -7.622679479947918}}, {{-5.418284034595225, \
+-8.31571428463063}}, {{-4.713409842396762, -9.008805685002788}}, \
+{{-4.009070944261456, -9.701925077484518}}, {{-3.3124930635064396`, \
+-10.395058389547499`}}, {{-2.6350414042489563`, -11.088198642131825`}}, \
+{{-1.9385237458216278`, -11.781342360830157`}}}]}, "Charting`Private`Tag#1"], 
                   
                   Annotation[{
                     Directive[
@@ -5128,16 +5129,16 @@ Cell[BoxData[
                     GeometricTransformation[
                     Inset[
                     Style["\[FilledSquare]", FontSize -> 9], {0., 
-                    0.}], {{{-10.52288431648718, -2.7564237853864255`}}, \
-{{-9.916276503187587, -3.6662890680831643`}}, {{-9.274662770636565, \
--4.426869269174822}}, {{-8.573055914694974, -5.151170842304248}}, \
-{{-7.907199427422877, -5.859346010835431}}, {{-7.230837870828167, \
--6.559879192438958}}, {{-6.55244376409051, -7.256688432805873}}, \
-{{-5.875366263182468, -7.951659034314779}}, {{-5.175778988807793, \
--8.645716038532955}}, {{-4.484906895375226, -9.339317661126428}}, \
-{{-3.7963727981896858`, -10.032691945481803`}}, {{-3.0981637497059373`, \
--10.725952648725256`}}, {{-2.4028419876428293`, -11.41915658329009}}, \
-{{-1.710214505890428, -12.11233213897217}}}]}, "Charting`Private`Tag#2"], 
+                    0.}], {{{-10.524845644462362`, -2.7564237853864255`}}, \
+{{-9.930602346729598, -3.6662890680831643`}}, {{-9.28590297731711, \
+-4.426869269174822}}, {{-8.573316697483754, -5.151170842304248}}, \
+{{-7.912250393228025, -5.859346010835431}}, {{-7.241961335330653, \
+-6.559879192438958}}, {{-6.559238128920119, -7.256688432805873}}, \
+{{-5.855331463692906, -7.951659034314779}}, {{-5.190971947115723, \
+-8.645716038532955}}, {{-4.485131363200368, -9.339317661126428}}, \
+{{-3.7893768141057746`, -10.032691945481803`}}, {{-3.0991862744333014`, \
+-10.725952648725256`}}, {{-2.409491246980054, -11.41915658329009}}, \
+{{-1.7220272711104025`, -12.11233213897217}}}]}, "Charting`Private`Tag#2"], 
                   Annotation[{
                     Directive[
                     PointSize[0.011000000000000001`], FontFamily -> 
@@ -5148,16 +5149,16 @@ Cell[BoxData[
                     GeometricTransformation[
                     Inset[
                     Style["\[FilledUpTriangle]", FontSize -> 9], {0., 
-                    0.}], {{{-9.175332905357218, -2.465155136259111}}, \
-{{-8.545681082912445, -3.1507250911489995`}}, {{-7.8483877328675264`, \
--3.843377994417962}}, {{-7.168891781832471, -4.537222129350629}}, \
-{{-6.474292558337988, -5.230969397990485}}, {{-5.795026946289401, \
--5.924481488318419}}, {{-5.104064665604899, -6.61782758578075}}, \
-{{-4.406052969276736, -7.311078370979906}}, {{-3.705011376697454, \
--8.004278394242954}}, {{-3.0340703763224357`, -8.697452256741776}}, \
-{{-2.3157285915852177`, -9.39061284353771}}, {{-1.6449044812138875`, \
--10.083766743512856`}}, {{-0.9382347503126446, -10.776917288255992`}}, \
-{{-0.24771035931831006`, -11.470066151809228`}}}]}, "Charting`Private`Tag#3"], 
+                    0.}], {{{-9.2009461595277, -2.465155136259111}}, \
+{{-8.542879156104199, -3.1507250911489995`}}, {{-7.833797997123236, \
+-3.843377994417962}}, {{-7.141768235712931, -4.537222129350629}}, \
+{{-6.326978805237152, -5.230969397990485}}, {{-5.780201287824488, \
+-5.924481488318419}}, {{-5.092620120837733, -6.61782758578075}}, \
+{{-4.401400603857079, -7.311078370979906}}, {{-3.714869282725309, \
+-8.004278394242954}}, {{-3.0034444359758146`, -8.697452256741776}}, \
+{{-2.3403233055945147`, -9.39061284353771}}, {{-1.6247952347551424`, \
+-10.083766743512856`}}, {{-0.937130121422635, -10.776917288255992`}}, \
+{{-0.25767159229678993`, -11.470066151809228`}}}]}, "Charting`Private`Tag#3"], 
                   Annotation[{
                     Directive[
                     PointSize[0.011000000000000001`], FontFamily -> 
@@ -5168,16 +5169,16 @@ Cell[BoxData[
                     GeometricTransformation[
                     Inset[
                     Style["\[FilledCircle]", FontSize -> 9], {0., 
-                    0.}], {{{-8.86887920569635, -9.667206309735878}}, \
-{{-8.190404266334506, -12.33804506519371}}, {{-7.504956828270722, \
--15.059002502747084`}}, {{-6.799556217684547, -17.80568620278103}}, \
-{{-6.145264246869283, -20.565311082015747`}}, {{-5.465556979784201, \
--23.331419983398156`}}, {{-4.749567542815799, -26.100776868352657`}}, \
-{{-4.045422263925624, -28.876229784138438`}}, {{-3.353125332418394, \
--31.612836590273844`}}, {{-2.649502440351808, -33.84642881178094}}, \
-{{-1.9673868818845053`, -33.55874673932916}}, {{-1.2608624307630436`, \
--33.30281336519195}}, {{-0.5708923803848215, -33.02322850297279}}, {{
-                    0.12235921562127183`, -32.78555685109568}}}]}, 
+                    0.}], {{{-8.866272889453024, -9.667206309735878}}, \
+{{-8.194154815406723, -12.33804506519371}}, {{-7.488536849450315, \
+-15.059002502747084`}}, {{-6.819515490132729, -17.80568620278103}}, \
+{{-6.109998255073335, -20.565311082015747`}}, {{-5.419144092032397, \
+-23.331419983398156`}}, {{-4.736810510666398, -26.100776868352657`}}, \
+{{-4.029361218157918, -28.876229784138438`}}, {{-3.3702184717461527`, \
+-31.612836590273844`}}, {{-2.656024206455065, -33.84642881178094}}, \
+{{-1.9692248364208371`, -33.55874673932916}}, {{-1.2659723292219154`, \
+-33.30281336519195}}, {{-0.5641965134573087, -33.02322850297279}}, {{
+                    0.11790125089090944`, -32.78555685109568}}}]}, 
                    "Charting`Private`Tag#4"], 
                   Annotation[{
                     Directive[
@@ -5189,16 +5190,16 @@ Cell[BoxData[
                     GeometricTransformation[
                     Inset[
                     Style["\[FilledSquare]", FontSize -> 9], {0., 
-                    0.}], {{{-8.728260902224145, -10.498859995655044`}}, \
-{{-8.057588907389754, -12.813781512293037`}}, {{-7.367870460477543, \
--15.518214949970783`}}, {{-6.6856654075936985`, -18.276564014876804`}}, \
-{{-5.992396230990653, -21.045864254070768`}}, {{-5.288264936946727, \
--23.81765802546278}}, {{-4.603643227382985, -26.589974758541246`}}, \
-{{-3.9080652227925525`, -29.36154479166735}}, {{-3.205533974496919, \
--32.141680719542514`}}, {{-2.5135623299670713`, -34.86499839277551}}, \
-{{-1.8251327122074927`, -34.86499839277551}}, {{-1.1305411322401306`, \
--34.43421547668306}}, {{-0.42441095254762234`, -33.88898842619973}}, {{
-                    0.25718549313473354`, -33.01110714244045}}}]}, 
+                    0.}], {{{-8.756509917103264, -10.498859995655044`}}, \
+{{-8.057810955538105, -12.813781512293037`}}, {{-7.350146781082788, \
+-15.518214949970783`}}, {{-6.661643161367264, -18.276564014876804`}}, \
+{{-5.9794989215932715`, -21.045864254070768`}}, {{-5.272789736827867, \
+-23.81765802546278}}, {{-4.577983734381301, -26.589974758541246`}}, \
+{{-3.8694635212176918`, -29.36154479166735}}, {{-3.217598515974642, \
+-32.141680719542514`}}, {{-2.487331587574505, -34.86499839277551}}, \
+{{-1.8082791712253452`, -34.86499839277551}}, {{-1.122744645730923, \
+-34.43421547668306}}, {{-0.3973719462708365, -33.88898842619973}}, {{
+                    0.28511127077106824`, -33.01110714244045}}}]}, 
                    "Charting`Private`Tag#5"], 
                   Annotation[{
                     Directive[
@@ -5210,26 +5211,26 @@ Cell[BoxData[
                     GeometricTransformation[
                     Inset[
                     Style["\[FilledUpTriangle]", FontSize -> 9], {0., 
-                    0.}], {{{-7.547098842091188, -11.509370656357508`}}, \
-{{-6.847535150726899, -14.286777307872725`}}, {{-6.168977682909632, \
--17.06358648930708}}, {{-5.475841698447473, -19.838735387366867`}}, \
-{{-4.771734049919987, -22.61270885447061}}, {{-4.08207760987912, \
--25.386041155297264`}}, {{-3.38317575116436, -28.156069357456875`}}, \
-{{-2.6812628328257864`, -30.91375467419408}}, {{-1.9925503385774652`, \
--32.747816523112824`}}, {{-1.2995535207219848`, -33.09921440995072}}, \
-{{-0.5861330329054633, -32.30598377083379}}, {{
-                    0.09473183077458004, -31.96611594521144}}, {{
-                    0.8058957869394089, -32.259463755198894`}}, {{
-                    1.4927688061279865`, -32.15183309100653}}}]}, 
+                    0.}], {{{-7.528015098102043, -11.509370656357508`}}, \
+{{-6.849685388302329, -14.286777307872725`}}, {{-6.172293468436715, \
+-17.06358648930708}}, {{-5.483499260207951, -19.838735387366867`}}, \
+{{-4.766091128241965, -22.61270885447061}}, {{-4.0652397465119945`, \
+-25.386041155297264`}}, {{-3.368166458873839, -28.156069357456875`}}, \
+{{-2.6693374294293633`, -30.91375467419408}}, {{-1.970325287645156, \
+-32.747816523112824`}}, {{-1.2869595636921087`, -33.09921440995072}}, \
+{{-0.5679410973514147, -32.30598377083379}}, {{
+                    0.11679499214655908`, -31.96611594521144}}, {{
+                    0.8048303162639695, -32.259463755198894`}}, {{
+                    1.5249204412564081`, -32.15183309100653}}}]}, 
                    "Charting`Private`Tag#6"]}}, <|
                 "HighlightElements" -> <|
                   "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
                  "LayoutOptions" -> <|
                   "PanelPlotLayout" -> <||>, 
-                   "PlotRange" -> {{-11.178271711028199`, 
-                    1.4927688061279865`}, {-39.14394658089878, 0.}}, 
+                   "PlotRange" -> {{-11.203585247710755`, 
+                    1.5249204412564081`}, {-39.14394658089878, 0.}}, 
                    "Frame" -> {{True, True}, {True, True}}, 
-                   "AxesOrigin" -> {-11.178271711028199`, -39.14394658089869},
+                   "AxesOrigin" -> {-11.203585247710755`, -39.14394658089869},
                     "ImageSize" -> {540, 540/GoldenRatio}, 
                    "Axes" -> {False, False}, 
                    "LabelStyle" -> {
@@ -5287,10 +5288,10 @@ Cell[BoxData[
                  "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
                 "LayoutOptions" -> <|
                  "PanelPlotLayout" -> <||>, 
-                  "PlotRange" -> {{-11.178271711028199`, 
-                   1.4927688061279865`}, {-39.14394658089878, 0.}}, 
+                  "PlotRange" -> {{-11.203585247710755`, 
+                   1.5249204412564081`}, {-39.14394658089878, 0.}}, 
                   "Frame" -> {{True, True}, {True, True}}, 
-                  "AxesOrigin" -> {-11.178271711028199`, -39.14394658089869}, 
+                  "AxesOrigin" -> {-11.203585247710755`, -39.14394658089869}, 
                   "ImageSize" -> {540, 540/GoldenRatio}, 
                   "Axes" -> {False, False}, 
                   "LabelStyle" -> {FontFamily -> "Helvetica", FontSize -> 12},
@@ -5353,16 +5354,16 @@ Cell[BoxData[
                  AbsoluteThickness[1.3], 
                  Dashing[{}]], 
                 
-                Line[{{-10.666363785095628`, -2.746345907069007}, \
-{-10.144539530184677`, -3.4556171544754832`}, {-9.50935595799995, \
--4.163628776687278}, {-8.796837988017113, -4.853960031270469}, \
-{-8.142946008529123, -5.544924535895944}, {-7.476285191653705, \
--6.237082127959702}, {-6.780307294224188, -6.92976030783503}, \
-{-6.099021918531783, -7.622679479947918}, {-5.411920089399898, \
--8.31571428463063}, {-4.712790196828113, -9.008805685002788}, \
-{-4.02751803556657, -9.701925077484518}, {-3.3330598758961796`, \
--10.395058389547499`}, {-2.638334091215213, -11.088198642131825`}, \
-{-1.9639224000320967`, -11.781342360830157`}}]}, "Charting`Private`Tag#1"], 
+                Line[{{-10.689355738410562`, -2.746345907069007}, \
+{-10.119857829700925`, -3.4556171544754832`}, {-9.491161270581141, \
+-4.163628776687278}, {-8.779969894440443, -4.853960031270469}, \
+{-8.132947729726801, -5.544924535895944}, {-7.464999857021638, \
+-6.237082127959702}, {-6.77587759673318, -6.92976030783503}, \
+{-6.086912548909322, -7.622679479947918}, {-5.418284034595225, \
+-8.31571428463063}, {-4.713409842396762, -9.008805685002788}, \
+{-4.009070944261456, -9.701925077484518}, {-3.3124930635064396`, \
+-10.395058389547499`}, {-2.6350414042489563`, -11.088198642131825`}, \
+{-1.9385237458216278`, -11.781342360830157`}}]}, "Charting`Private`Tag#1"], 
               Annotation[{
                 Hue[0.9060679774997897, 0.6, 0.6], 
                 Directive[
@@ -5372,16 +5373,16 @@ Cell[BoxData[
                  AbsoluteThickness[1.3], 
                  Dashing[{0.02, 0.01}]], 
                 
-                Line[{{-10.52288431648718, -2.7564237853864255`}, \
-{-9.916276503187587, -3.6662890680831643`}, {-9.274662770636565, \
--4.426869269174822}, {-8.573055914694974, -5.151170842304248}, \
-{-7.907199427422877, -5.859346010835431}, {-7.230837870828167, \
--6.559879192438958}, {-6.55244376409051, -7.256688432805873}, \
-{-5.875366263182468, -7.951659034314779}, {-5.175778988807793, \
--8.645716038532955}, {-4.484906895375226, -9.339317661126428}, \
-{-3.7963727981896858`, -10.032691945481803`}, {-3.0981637497059373`, \
--10.725952648725256`}, {-2.4028419876428293`, -11.41915658329009}, \
-{-1.710214505890428, -12.11233213897217}}]}, "Charting`Private`Tag#2"], 
+                Line[{{-10.524845644462362`, -2.7564237853864255`}, \
+{-9.930602346729598, -3.6662890680831643`}, {-9.28590297731711, \
+-4.426869269174822}, {-8.573316697483754, -5.151170842304248}, \
+{-7.912250393228025, -5.859346010835431}, {-7.241961335330653, \
+-6.559879192438958}, {-6.559238128920119, -7.256688432805873}, \
+{-5.855331463692906, -7.951659034314779}, {-5.190971947115723, \
+-8.645716038532955}, {-4.485131363200368, -9.339317661126428}, \
+{-3.7893768141057746`, -10.032691945481803`}, {-3.0991862744333014`, \
+-10.725952648725256`}, {-2.409491246980054, -11.41915658329009}, \
+{-1.7220272711104025`, -12.11233213897217}}]}, "Charting`Private`Tag#2"], 
               Annotation[{
                 Hue[0.1421359549995791, 0.6, 0.6], 
                 Directive[
@@ -5391,16 +5392,16 @@ Cell[BoxData[
                  AbsoluteThickness[1.3], 
                  Dashing[{0.005, 0.01}]], 
                 
-                Line[{{-9.175332905357218, -2.465155136259111}, \
-{-8.545681082912445, -3.1507250911489995`}, {-7.8483877328675264`, \
--3.843377994417962}, {-7.168891781832471, -4.537222129350629}, \
-{-6.474292558337988, -5.230969397990485}, {-5.795026946289401, \
--5.924481488318419}, {-5.104064665604899, -6.61782758578075}, \
-{-4.406052969276736, -7.311078370979906}, {-3.705011376697454, \
--8.004278394242954}, {-3.0340703763224357`, -8.697452256741776}, \
-{-2.3157285915852177`, -9.39061284353771}, {-1.6449044812138875`, \
--10.083766743512856`}, {-0.9382347503126446, -10.776917288255992`}, \
-{-0.24771035931831006`, -11.470066151809228`}}]}, "Charting`Private`Tag#3"], 
+                Line[{{-9.2009461595277, -2.465155136259111}, \
+{-8.542879156104199, -3.1507250911489995`}, {-7.833797997123236, \
+-3.843377994417962}, {-7.141768235712931, -4.537222129350629}, \
+{-6.326978805237152, -5.230969397990485}, {-5.780201287824488, \
+-5.924481488318419}, {-5.092620120837733, -6.61782758578075}, \
+{-4.401400603857079, -7.311078370979906}, {-3.714869282725309, \
+-8.004278394242954}, {-3.0034444359758146`, -8.697452256741776}, \
+{-2.3403233055945147`, -9.39061284353771}, {-1.6247952347551424`, \
+-10.083766743512856`}, {-0.937130121422635, -10.776917288255992`}, \
+{-0.25767159229678993`, -11.470066151809228`}}]}, "Charting`Private`Tag#3"], 
               Annotation[{
                 Hue[0.37820393249936934`, 0.6, 0.6], 
                 Directive[
@@ -5410,16 +5411,16 @@ Cell[BoxData[
                  AbsoluteThickness[1.3], 
                  Dashing[{}]], 
                 
-                Line[{{-8.86887920569635, -9.667206309735878}, \
-{-8.190404266334506, -12.33804506519371}, {-7.504956828270722, \
--15.059002502747084`}, {-6.799556217684547, -17.80568620278103}, \
-{-6.145264246869283, -20.565311082015747`}, {-5.465556979784201, \
--23.331419983398156`}, {-4.749567542815799, -26.100776868352657`}, \
-{-4.045422263925624, -28.876229784138438`}, {-3.353125332418394, \
--31.612836590273844`}, {-2.649502440351808, -33.84642881178094}, \
-{-1.9673868818845053`, -33.55874673932916}, {-1.2608624307630436`, \
--33.30281336519195}, {-0.5708923803848215, -33.02322850297279}, {
-                 0.12235921562127183`, -32.78555685109568}}]}, 
+                Line[{{-8.866272889453024, -9.667206309735878}, \
+{-8.194154815406723, -12.33804506519371}, {-7.488536849450315, \
+-15.059002502747084`}, {-6.819515490132729, -17.80568620278103}, \
+{-6.109998255073335, -20.565311082015747`}, {-5.419144092032397, \
+-23.331419983398156`}, {-4.736810510666398, -26.100776868352657`}, \
+{-4.029361218157918, -28.876229784138438`}, {-3.3702184717461527`, \
+-31.612836590273844`}, {-2.656024206455065, -33.84642881178094}, \
+{-1.9692248364208371`, -33.55874673932916}, {-1.2659723292219154`, \
+-33.30281336519195}, {-0.5641965134573087, -33.02322850297279}, {
+                 0.11790125089090944`, -32.78555685109568}}]}, 
                "Charting`Private`Tag#4"], 
               Annotation[{
                 Hue[0.6142719099991583, 0.6, 0.6], 
@@ -5430,16 +5431,16 @@ Cell[BoxData[
                  AbsoluteThickness[1.3], 
                  Dashing[{0.02, 0.01}]], 
                 
-                Line[{{-8.728260902224145, -10.498859995655044`}, \
-{-8.057588907389754, -12.813781512293037`}, {-7.367870460477543, \
--15.518214949970783`}, {-6.6856654075936985`, -18.276564014876804`}, \
-{-5.992396230990653, -21.045864254070768`}, {-5.288264936946727, \
--23.81765802546278}, {-4.603643227382985, -26.589974758541246`}, \
-{-3.9080652227925525`, -29.36154479166735}, {-3.205533974496919, \
--32.141680719542514`}, {-2.5135623299670713`, -34.86499839277551}, \
-{-1.8251327122074927`, -34.86499839277551}, {-1.1305411322401306`, \
--34.43421547668306}, {-0.42441095254762234`, -33.88898842619973}, {
-                 0.25718549313473354`, -33.01110714244045}}]}, 
+                Line[{{-8.756509917103264, -10.498859995655044`}, \
+{-8.057810955538105, -12.813781512293037`}, {-7.350146781082788, \
+-15.518214949970783`}, {-6.661643161367264, -18.276564014876804`}, \
+{-5.9794989215932715`, -21.045864254070768`}, {-5.272789736827867, \
+-23.81765802546278}, {-4.577983734381301, -26.589974758541246`}, \
+{-3.8694635212176918`, -29.36154479166735}, {-3.217598515974642, \
+-32.141680719542514`}, {-2.487331587574505, -34.86499839277551}, \
+{-1.8082791712253452`, -34.86499839277551}, {-1.122744645730923, \
+-34.43421547668306}, {-0.3973719462708365, -33.88898842619973}, {
+                 0.28511127077106824`, -33.01110714244045}}]}, 
                "Charting`Private`Tag#5"], 
               Annotation[{
                 Hue[0.8503398874989481, 0.6, 0.6], 
@@ -5450,17 +5451,17 @@ Cell[BoxData[
                  AbsoluteThickness[1.3], 
                  Dashing[{0.005, 0.01}]], 
                 
-                Line[{{-7.547098842091188, -11.509370656357508`}, \
-{-6.847535150726899, -14.286777307872725`}, {-6.168977682909632, \
--17.06358648930708}, {-5.475841698447473, -19.838735387366867`}, \
-{-4.771734049919987, -22.61270885447061}, {-4.08207760987912, \
--25.386041155297264`}, {-3.38317575116436, -28.156069357456875`}, \
-{-2.6812628328257864`, -30.91375467419408}, {-1.9925503385774652`, \
--32.747816523112824`}, {-1.2995535207219848`, -33.09921440995072}, \
-{-0.5861330329054633, -32.30598377083379}, {
-                 0.09473183077458004, -31.96611594521144}, {
-                 0.8058957869394089, -32.259463755198894`}, {
-                 1.4927688061279865`, -32.15183309100653}}]}, 
+                Line[{{-7.528015098102043, -11.509370656357508`}, \
+{-6.849685388302329, -14.286777307872725`}, {-6.172293468436715, \
+-17.06358648930708}, {-5.483499260207951, -19.838735387366867`}, \
+{-4.766091128241965, -22.61270885447061}, {-4.0652397465119945`, \
+-25.386041155297264`}, {-3.368166458873839, -28.156069357456875`}, \
+{-2.6693374294293633`, -30.91375467419408}, {-1.970325287645156, \
+-32.747816523112824`}, {-1.2869595636921087`, -33.09921440995072}, \
+{-0.5679410973514147, -32.30598377083379}, {
+                 0.11679499214655908`, -31.96611594521144}, {
+                 0.8048303162639695, -32.259463755198894`}, {
+                 1.5249204412564081`, -32.15183309100653}}]}, 
                "Charting`Private`Tag#6"]}, {
               Annotation[{
                 Directive[
@@ -5472,16 +5473,16 @@ Cell[BoxData[
                 GeometricTransformation[
                  Inset[
                   Style["\[FilledCircle]", FontSize -> 9], {0., 
-                  0.}], {{{-10.666363785095628`, -2.746345907069007}}, \
-{{-10.144539530184677`, -3.4556171544754832`}}, {{-9.50935595799995, \
--4.163628776687278}}, {{-8.796837988017113, -4.853960031270469}}, \
-{{-8.142946008529123, -5.544924535895944}}, {{-7.476285191653705, \
--6.237082127959702}}, {{-6.780307294224188, -6.92976030783503}}, \
-{{-6.099021918531783, -7.622679479947918}}, {{-5.411920089399898, \
--8.31571428463063}}, {{-4.712790196828113, -9.008805685002788}}, \
-{{-4.02751803556657, -9.701925077484518}}, {{-3.3330598758961796`, \
--10.395058389547499`}}, {{-2.638334091215213, -11.088198642131825`}}, \
-{{-1.9639224000320967`, -11.781342360830157`}}}]}, "Charting`Private`Tag#1"], 
+                  0.}], {{{-10.689355738410562`, -2.746345907069007}}, \
+{{-10.119857829700925`, -3.4556171544754832`}}, {{-9.491161270581141, \
+-4.163628776687278}}, {{-8.779969894440443, -4.853960031270469}}, \
+{{-8.132947729726801, -5.544924535895944}}, {{-7.464999857021638, \
+-6.237082127959702}}, {{-6.77587759673318, -6.92976030783503}}, \
+{{-6.086912548909322, -7.622679479947918}}, {{-5.418284034595225, \
+-8.31571428463063}}, {{-4.713409842396762, -9.008805685002788}}, \
+{{-4.009070944261456, -9.701925077484518}}, {{-3.3124930635064396`, \
+-10.395058389547499`}}, {{-2.6350414042489563`, -11.088198642131825`}}, \
+{{-1.9385237458216278`, -11.781342360830157`}}}]}, "Charting`Private`Tag#1"], 
               
               Annotation[{
                 Directive[
@@ -5493,16 +5494,16 @@ Cell[BoxData[
                 GeometricTransformation[
                  Inset[
                   Style["\[FilledSquare]", FontSize -> 9], {0., 
-                  0.}], {{{-10.52288431648718, -2.7564237853864255`}}, \
-{{-9.916276503187587, -3.6662890680831643`}}, {{-9.274662770636565, \
--4.426869269174822}}, {{-8.573055914694974, -5.151170842304248}}, \
-{{-7.907199427422877, -5.859346010835431}}, {{-7.230837870828167, \
--6.559879192438958}}, {{-6.55244376409051, -7.256688432805873}}, \
-{{-5.875366263182468, -7.951659034314779}}, {{-5.175778988807793, \
--8.645716038532955}}, {{-4.484906895375226, -9.339317661126428}}, \
-{{-3.7963727981896858`, -10.032691945481803`}}, {{-3.0981637497059373`, \
--10.725952648725256`}}, {{-2.4028419876428293`, -11.41915658329009}}, \
-{{-1.710214505890428, -12.11233213897217}}}]}, "Charting`Private`Tag#2"], 
+                  0.}], {{{-10.524845644462362`, -2.7564237853864255`}}, \
+{{-9.930602346729598, -3.6662890680831643`}}, {{-9.28590297731711, \
+-4.426869269174822}}, {{-8.573316697483754, -5.151170842304248}}, \
+{{-7.912250393228025, -5.859346010835431}}, {{-7.241961335330653, \
+-6.559879192438958}}, {{-6.559238128920119, -7.256688432805873}}, \
+{{-5.855331463692906, -7.951659034314779}}, {{-5.190971947115723, \
+-8.645716038532955}}, {{-4.485131363200368, -9.339317661126428}}, \
+{{-3.7893768141057746`, -10.032691945481803`}}, {{-3.0991862744333014`, \
+-10.725952648725256`}}, {{-2.409491246980054, -11.41915658329009}}, \
+{{-1.7220272711104025`, -12.11233213897217}}}]}, "Charting`Private`Tag#2"], 
               Annotation[{
                 Directive[
                  PointSize[0.011000000000000001`], FontFamily -> "Helvetica", 
@@ -5513,16 +5514,16 @@ Cell[BoxData[
                 GeometricTransformation[
                  Inset[
                   Style["\[FilledUpTriangle]", FontSize -> 9], {0., 
-                  0.}], {{{-9.175332905357218, -2.465155136259111}}, \
-{{-8.545681082912445, -3.1507250911489995`}}, {{-7.8483877328675264`, \
--3.843377994417962}}, {{-7.168891781832471, -4.537222129350629}}, \
-{{-6.474292558337988, -5.230969397990485}}, {{-5.795026946289401, \
--5.924481488318419}}, {{-5.104064665604899, -6.61782758578075}}, \
-{{-4.406052969276736, -7.311078370979906}}, {{-3.705011376697454, \
--8.004278394242954}}, {{-3.0340703763224357`, -8.697452256741776}}, \
-{{-2.3157285915852177`, -9.39061284353771}}, {{-1.6449044812138875`, \
--10.083766743512856`}}, {{-0.9382347503126446, -10.776917288255992`}}, \
-{{-0.24771035931831006`, -11.470066151809228`}}}]}, "Charting`Private`Tag#3"], 
+                  0.}], {{{-9.2009461595277, -2.465155136259111}}, \
+{{-8.542879156104199, -3.1507250911489995`}}, {{-7.833797997123236, \
+-3.843377994417962}}, {{-7.141768235712931, -4.537222129350629}}, \
+{{-6.326978805237152, -5.230969397990485}}, {{-5.780201287824488, \
+-5.924481488318419}}, {{-5.092620120837733, -6.61782758578075}}, \
+{{-4.401400603857079, -7.311078370979906}}, {{-3.714869282725309, \
+-8.004278394242954}}, {{-3.0034444359758146`, -8.697452256741776}}, \
+{{-2.3403233055945147`, -9.39061284353771}}, {{-1.6247952347551424`, \
+-10.083766743512856`}}, {{-0.937130121422635, -10.776917288255992`}}, \
+{{-0.25767159229678993`, -11.470066151809228`}}}]}, "Charting`Private`Tag#3"], 
               Annotation[{
                 Directive[
                  PointSize[0.011000000000000001`], FontFamily -> "Helvetica", 
@@ -5533,16 +5534,16 @@ Cell[BoxData[
                 GeometricTransformation[
                  Inset[
                   Style["\[FilledCircle]", FontSize -> 9], {0., 
-                  0.}], {{{-8.86887920569635, -9.667206309735878}}, \
-{{-8.190404266334506, -12.33804506519371}}, {{-7.504956828270722, \
--15.059002502747084`}}, {{-6.799556217684547, -17.80568620278103}}, \
-{{-6.145264246869283, -20.565311082015747`}}, {{-5.465556979784201, \
--23.331419983398156`}}, {{-4.749567542815799, -26.100776868352657`}}, \
-{{-4.045422263925624, -28.876229784138438`}}, {{-3.353125332418394, \
--31.612836590273844`}}, {{-2.649502440351808, -33.84642881178094}}, \
-{{-1.9673868818845053`, -33.55874673932916}}, {{-1.2608624307630436`, \
--33.30281336519195}}, {{-0.5708923803848215, -33.02322850297279}}, {{
-                 0.12235921562127183`, -32.78555685109568}}}]}, 
+                  0.}], {{{-8.866272889453024, -9.667206309735878}}, \
+{{-8.194154815406723, -12.33804506519371}}, {{-7.488536849450315, \
+-15.059002502747084`}}, {{-6.819515490132729, -17.80568620278103}}, \
+{{-6.109998255073335, -20.565311082015747`}}, {{-5.419144092032397, \
+-23.331419983398156`}}, {{-4.736810510666398, -26.100776868352657`}}, \
+{{-4.029361218157918, -28.876229784138438`}}, {{-3.3702184717461527`, \
+-31.612836590273844`}}, {{-2.656024206455065, -33.84642881178094}}, \
+{{-1.9692248364208371`, -33.55874673932916}}, {{-1.2659723292219154`, \
+-33.30281336519195}}, {{-0.5641965134573087, -33.02322850297279}}, {{
+                 0.11790125089090944`, -32.78555685109568}}}]}, 
                "Charting`Private`Tag#4"], 
               Annotation[{
                 Directive[
@@ -5554,16 +5555,16 @@ Cell[BoxData[
                 GeometricTransformation[
                  Inset[
                   Style["\[FilledSquare]", FontSize -> 9], {0., 
-                  0.}], {{{-8.728260902224145, -10.498859995655044`}}, \
-{{-8.057588907389754, -12.813781512293037`}}, {{-7.367870460477543, \
--15.518214949970783`}}, {{-6.6856654075936985`, -18.276564014876804`}}, \
-{{-5.992396230990653, -21.045864254070768`}}, {{-5.288264936946727, \
--23.81765802546278}}, {{-4.603643227382985, -26.589974758541246`}}, \
-{{-3.9080652227925525`, -29.36154479166735}}, {{-3.205533974496919, \
--32.141680719542514`}}, {{-2.5135623299670713`, -34.86499839277551}}, \
-{{-1.8251327122074927`, -34.86499839277551}}, {{-1.1305411322401306`, \
--34.43421547668306}}, {{-0.42441095254762234`, -33.88898842619973}}, {{
-                 0.25718549313473354`, -33.01110714244045}}}]}, 
+                  0.}], {{{-8.756509917103264, -10.498859995655044`}}, \
+{{-8.057810955538105, -12.813781512293037`}}, {{-7.350146781082788, \
+-15.518214949970783`}}, {{-6.661643161367264, -18.276564014876804`}}, \
+{{-5.9794989215932715`, -21.045864254070768`}}, {{-5.272789736827867, \
+-23.81765802546278}}, {{-4.577983734381301, -26.589974758541246`}}, \
+{{-3.8694635212176918`, -29.36154479166735}}, {{-3.217598515974642, \
+-32.141680719542514`}}, {{-2.487331587574505, -34.86499839277551}}, \
+{{-1.8082791712253452`, -34.86499839277551}}, {{-1.122744645730923, \
+-34.43421547668306}}, {{-0.3973719462708365, -33.88898842619973}}, {{
+                 0.28511127077106824`, -33.01110714244045}}}]}, 
                "Charting`Private`Tag#5"], 
               Annotation[{
                 Directive[
@@ -5575,26 +5576,26 @@ Cell[BoxData[
                 GeometricTransformation[
                  Inset[
                   Style["\[FilledUpTriangle]", FontSize -> 9], {0., 
-                  0.}], {{{-7.547098842091188, -11.509370656357508`}}, \
-{{-6.847535150726899, -14.286777307872725`}}, {{-6.168977682909632, \
--17.06358648930708}}, {{-5.475841698447473, -19.838735387366867`}}, \
-{{-4.771734049919987, -22.61270885447061}}, {{-4.08207760987912, \
--25.386041155297264`}}, {{-3.38317575116436, -28.156069357456875`}}, \
-{{-2.6812628328257864`, -30.91375467419408}}, {{-1.9925503385774652`, \
--32.747816523112824`}}, {{-1.2995535207219848`, -33.09921440995072}}, \
-{{-0.5861330329054633, -32.30598377083379}}, {{
-                 0.09473183077458004, -31.96611594521144}}, {{
-                 0.8058957869394089, -32.259463755198894`}}, {{
-                 1.4927688061279865`, -32.15183309100653}}}]}, 
+                  0.}], {{{-7.528015098102043, -11.509370656357508`}}, \
+{{-6.849685388302329, -14.286777307872725`}}, {{-6.172293468436715, \
+-17.06358648930708}}, {{-5.483499260207951, -19.838735387366867`}}, \
+{{-4.766091128241965, -22.61270885447061}}, {{-4.0652397465119945`, \
+-25.386041155297264`}}, {{-3.368166458873839, -28.156069357456875`}}, \
+{{-2.6693374294293633`, -30.91375467419408}}, {{-1.970325287645156, \
+-32.747816523112824`}}, {{-1.2869595636921087`, -33.09921440995072}}, \
+{{-0.5679410973514147, -32.30598377083379}}, {{
+                 0.11679499214655908`, -31.96611594521144}}, {{
+                 0.8048303162639695, -32.259463755198894`}}, {{
+                 1.5249204412564081`, -32.15183309100653}}}]}, 
                "Charting`Private`Tag#6"]}}, <|
             "HighlightElements" -> <|
               "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
              "LayoutOptions" -> <|
               "PanelPlotLayout" -> <||>, 
-               "PlotRange" -> {{-11.178271711028199`, 
-                1.4927688061279865`}, {-39.14394658089878, 0.}}, 
+               "PlotRange" -> {{-11.203585247710755`, 
+                1.5249204412564081`}, {-39.14394658089878, 0.}}, 
                "Frame" -> {{True, True}, {True, True}}, 
-               "AxesOrigin" -> {-11.178271711028199`, -39.14394658089869}, 
+               "AxesOrigin" -> {-11.203585247710755`, -39.14394658089869}, 
                "ImageSize" -> {540, 540/GoldenRatio}, 
                "Axes" -> {False, False}, 
                "LabelStyle" -> {FontFamily -> "Helvetica", FontSize -> 12}, 
@@ -5657,7 +5658,7 @@ Cell[BoxData[
           DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 
           NCache[GoldenRatio^(-1), 0.6180339887498948], 
           Axes -> {False, False}, AxesLabel -> {None, None}, 
-          AxesOrigin -> {-11.178271711028199`, -39.14394658089869}, 
+          AxesOrigin -> {-11.203585247710755`, -39.14394658089869}, 
           BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12}, 
           DisplayFunction :> Identity, Frame -> {{True, True}, {True, True}}, 
           FrameLabel -> {{
@@ -5756,8 +5757,8 @@ Cell[BoxData[
                 (Exp[#]& )[
                  Part[#, 2]]}& )}}, PlotInteractivity :> True, PlotLabel -> 
           FormBox["\"error vs run time\"", TraditionalForm], 
-          PlotRange -> {{-11.178271711028199`, 
-           1.4927688061279865`}, {-39.14394658089878, 0.}}, PlotRangeClipping -> 
+          PlotRange -> {{-11.203585247710755`, 
+           1.5249204412564081`}, {-39.14394658089878, 0.}}, PlotRangeClipping -> 
           True, PlotRangePadding -> {{
              Scaled[0.02], 
              Scaled[0.02]}, {None, None}}, Ticks -> {
@@ -6206,17 +6207,17 @@ Cell[BoxData[
    Method->{"IgnoreImageSizeAutomaticLimit" -> True},
    PlotRange->{{0, 618}, {-449.4, 0}},
    PlotRangePadding->Automatic], 
-  StyleBox["\<\"T05: cost of reaching a given accuracy, Euler vs RK4 (left: \
+  StyleBox["\<\"Cost of reaching a given accuracy, Euler vs RK4 (left: \
 right-hand-side evaluations; right: wall-clock time)\"\>",
    StripOnInput->False,
    FontFamily->"Helvetica",
-   FontSize->13], Top]], "Output",ExpressionUUID->"18305302-bd53-4d1d-b749-\
-7e539c6bbf82"],
+   FontSize->13], Top]], "Output",ExpressionUUID->"07d3ce26-d4b5-4197-89fd-\
+9270bb72b78a"],
 
 Cell["\<\
 TableForm[costTable, TableHeadings -> {None, {\"case\", \"target error\", \
 \"Euler RHS evals\", \"RK4 RHS evals\"}}]\
-\>", "Input",ExpressionUUID->"c9201807-029a-437f-8869-795f1ab77771"],
+\>", "Input",ExpressionUUID->"ecd08978-9462-4b9f-9277-c0597a612f32"],
 
 Cell[BoxData[
  TagBox[
@@ -6257,10 +6258,10 @@ Cell[BoxData[
    BoxForm`e$, 
     TableHeadings -> {
      None, {"case", "target error", "Euler RHS evals", 
-       "RK4 RHS evals"}}]]]], "Output",ExpressionUUID->"e32ebaac-8ebe-4aae-\
-b8b9-ab1f005ff7ad"],
+       "RK4 RHS evals"}}]]]], "Output",ExpressionUUID->"1ec8d7c0-73f8-4d18-\
+aa2f-5af5e02358d8"],
 
-Cell["4. Stability with large steps on x' = x(1 \[Minus] x)", "Section",ExpressionUUID->"5da79777-f3bf-482a-aacc-04cd5699206a"],
+Cell["4. Stability with large steps on x' = x(1 \[Minus] x)", "Section",ExpressionUUID->"205583e1-238d-497c-bef0-23f33a5c56a1"],
 
 Cell["\<\
 What: long-run behaviour of both methods on the M0 equation (true solution \
@@ -6281,9 +6282,9 @@ limit, and from x0 = 0.1 it settles on the spurious stable point for \
 \[Tau] = 2.8). Because R(w) > 0 on the real axis, RK4 does not period-double; \
 x* = 1 exchanges stability with the spurious point instead. All of these are \
 artefacts of the discretisation, not population dynamics.\
-\>", "Text",ExpressionUUID->"27620fe9-1fb8-42f0-a9be-c2d03c729e75"],
+\>", "Text",ExpressionUUID->"738e1db7-de86-4011-bf5e-7eb8e9afd3e3"],
 
-Cell["figStab", "Input",ExpressionUUID->"fdd9808a-ef19-4739-bad8-607c011f53c9"],
+Cell["figStab", "Input",ExpressionUUID->"4fccc2c0-48f9-42f0-b1a4-f1e2967a9963"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -10388,7 +10389,7 @@ egdmnpdDUHyp5uU7MPN8HCxqtK5+vgMzz9dhx6kTKdx3X9sDAGjEn8o=
      GridBoxItemSize -> {
       "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Column"], 
    StyleBox[
-   "\"T05: Euler and RK4 on x' = x(1 - x) with large steps (oscillations are \
+   "\"Euler and RK4 on x' = x(1 - x) with large steps (oscillations are \
 numerical artefacts)\"", 13, FontFamily -> "Helvetica", StripOnInput -> 
     False]},
   "Labeled",
@@ -10406,10 +10407,10 @@ numerical artefacts)\"", 13, FontFamily -> "Helvetica", StripOnInput ->
     BaselinePosition -> {2, 1}]& ),
   InterpretationFunction->(RowBox[{"Labeled", "[", 
      RowBox[{#, ",", #2, ",", "Top", ",", 
-       RowBox[{"{", "}"}]}], "]"}]& )]], "Output",ExpressionUUID->"4e223271-\
-12d8-4933-bd7a-9016d4c8a936"],
+       RowBox[{"{", "}"}]}], "]"}]& )]], "Output",ExpressionUUID->"2077a984-\
+6d03-4ad0-b6b8-fa6e4b7ae107"],
 
-Cell["Dataset[KeyDrop[#, \"values\"] & /@ stabRows]", "Input",ExpressionUUID->"8b68a27b-5d2a-4465-bc1e-be11e2eec42f"],
+Cell["Dataset[KeyDrop[#, \"values\"] & /@ stabRows]", "Input",ExpressionUUID->"a63a133f-abd5-4d28-8a87-7535eed7d42a"],
 
 Cell[BoxData[
  TagBox[
@@ -11836,10 +11837,10 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"882afac5-977d-4073-94eb-\
-28289bdfd9de"],
+  Selectable->False]], "Output",ExpressionUUID->"a036e9c2-6a95-4993-9589-\
+e41bd6fc66c7"],
 
-Cell["figOrbit", "Input",ExpressionUUID->"91812784-71df-4929-914f-f0d63b7c0809"],
+Cell["figOrbit", "Input",ExpressionUUID->"4c42c97f-3d46-4eeb-bf0b-daec7e8fef2a"],
 
 Cell[BoxData[
  GraphicsBox[{{}, {InsetBox[
@@ -14097,13 +14098,13 @@ T8JVM9Cc8j/2Qjp/
   ImageSize->1000,
   Method->{"IgnoreImageSizeAutomaticLimit" -> True},
   PlotRange->{{0, 1020.}, {-349.9854148585868, 0}},
-  PlotRangePadding->Automatic]], "Output",ExpressionUUID->"41142cf5-0fbf-47aa-\
-b3e7-b291e693e169"],
+  PlotRangePadding->Automatic]], "Output",ExpressionUUID->"8bfeb5e7-1f50-447b-\
+9059-b943e539db1f"],
 
 Cell["\<\
 {\"RK4 saddle-node of spurious fixed points {dt, x}\" -> N[snRK4], \"from x0 \
 = 0.1 first spurious at dt\" -> onsetRK4}\
-\>", "Input",ExpressionUUID->"1ca27645-f007-4cfb-9394-8aaab7a7ede1"],
+\>", "Input",ExpressionUUID->"7dee0054-fd81-4d32-9d92-b63c43e33fce"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -14114,10 +14115,10 @@ Cell[BoxData[
       RowBox[{"2.7456567717874236`", ",", "0.9497906194239568`"}], "}"}], 
      "}"}]}], ",", 
    RowBox[{"\<\"from x0 = 0.1 first spurious at dt\"\>", "\[Rule]", 
-    "2.746`"}]}], "}"}]], "Output",ExpressionUUID->"a5815549-b77e-4282-803e-\
-6dadc29d9278"],
+    "2.746`"}]}], "}"}]], "Output",ExpressionUUID->"11607fb2-f5b4-4b07-82aa-\
+7f5593dbd579"],
 
-Cell["5. Stability at the M3 coexistence point and a one-year step", "Section",ExpressionUUID->"053aaf99-80ba-48ce-8efa-2bf8f93e0b02"],
+Cell["5. Stability at the M3 coexistence point and a one-year step", "Section",ExpressionUUID->"2c371818-21f7-4769-8a84-ad0d3fa13087"],
 
 Cell["\<\
 What: the M3 baseline coexistence point is a stable focus with eigenvalues \
@@ -14138,9 +14139,9 @@ step, Euler settles on a bounded spurious oscillation (x between 0.100 and \
 0.2208\[Dash]0.2236 and converge slowly. A yearly-step Euler version of M3 \
 would therefore show oscillations that the continuous model does not have; \
 this is separate from the discrete-generation model M5.\
-\>", "Text",ExpressionUUID->"3f074c5d-e0d9-467f-a528-dfdb87ae0e32"],
+\>", "Text",ExpressionUUID->"1b6e9876-3b18-490d-91b7-464814d5a9ba"],
 
-Cell["m3StabPlot", "Input",ExpressionUUID->"d3d8f278-d382-4b4f-8ee9-80ad33b05e83"],
+Cell["m3StabPlot", "Input",ExpressionUUID->"4ba0b7e6-3d6f-4d01-962e-7a5c3efed1e7"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -15136,7 +15137,7 @@ DXiwdlbAtnHMbQYIJSJU2zNzmdA7Rngen+Rq/BejZr0+
            (Exp[#]& )[
             Part[#, 2]]}& )}}, PlotInteractivity :> True, PlotLabel -> FormBox[
        TemplateBox[{
-        "\"T05: perturbation at the M3 coexistence point (Euler limit \
+        "\"Perturbation at the M3 coexistence point (Euler limit \
 \[CapitalDelta]\[Tau] = \"", 
          TagBox[
           InterpretationBox[
@@ -15435,9 +15436,9 @@ DXiwdlbAtnHMbQYIJSJU2zNzmdA7Rngen+Rq/BejZr0+
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"10fae48a-0fce-4dad-ae22-583f91cf0567"],
+UID->"3d43b4ce-4ea9-44ea-95be-ba63eaee2f42"],
 
-Cell["Dataset[KeyDrop[#, {\"ts\", \"dev\"}] & /@ m3Stab]", "Input",ExpressionUUID->"f3761081-6186-4159-b5dd-a192a2e937fc"],
+Cell["Dataset[KeyDrop[#, {\"ts\", \"dev\"}] & /@ m3Stab]", "Input",ExpressionUUID->"3ff95834-cab9-4d3e-96d2-8308820ac8e9"],
 
 Cell[BoxData[
  TagBox[
@@ -16647,10 +16648,10 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"381c3aeb-4bd8-4ce0-aae1-\
-375b86ab77ee"],
+  Selectable->False]], "Output",ExpressionUUID->"31223ca3-5cb0-4345-b9b9-\
+20984ec183bb"],
 
-Cell["figAnnual", "Input",ExpressionUUID->"5ea6bc0c-d2aa-4176-a2de-e91c85928863"],
+Cell["figAnnual", "Input",ExpressionUUID->"8654c0a1-2e37-48a9-9dd4-462ed08b5e23"],
 
 Cell[BoxData[
  GraphicsBox[{
@@ -28663,8 +28664,8 @@ XzuJYWeC2P391v/x/XbqR74ne79Wj1w1YHyN+85azztMMGp5yjqS4bsoPbpT
     None},
   PlotInteractivity:>True,
   PlotLabel->FormBox[
-   "\"T05: M3 baseline with a 1-year step (\[CapitalDelta]\[Tau] = 0.5), \
-\[Tau] \[Element] [0, 400]\"", TraditionalForm],
+   "\"M3 baseline with a 1-year step (\[CapitalDelta]\[Tau] = 0.5), \[Tau] \
+\[Element] [0, 400]\"", TraditionalForm],
   PlotRange->{{0, 0.75}, {0, 1.6}},
   PlotRangeClipping->True,
   PlotRangePadding->{{
@@ -28672,13 +28673,13 @@ XzuJYWeC2P391v/x/XbqR74ne79Wj1w1YHyN+85azztMMGp5yjqS4bsoPbpT
      Scaled[0.05]}, {
      Scaled[0.05], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"f61da65d-8db8-\
-4e03-af82-d21899224ba4"]
+  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"47270d2f-102a-\
+45c6-92fb-3d1f48c21e79"]
 },
 WindowSize->{1100, 900},
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
-ExpressionUUID->"ffffaddf-6eba-44e0-9170-66acebb661d8"
+ExpressionUUID->"f6676108-6bf7-4f2e-a3f3-be2532045a45"
 ]
 (* End of Notebook Content *)
 
@@ -28691,109 +28692,109 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[554, 20, 140, 1, 70, "Title",ExpressionUUID->"ae0ecbec-7234-49f9-be43-22f7fac3e896"],
-Cell[697, 23, 725, 10, 70, "Text",ExpressionUUID->"c2cc44b8-807b-46ab-8675-3fc9779abf4a"],
-Cell[1425, 35, 82, 0, 70, "Section",ExpressionUUID->"10954815-3971-4d6a-a7da-9544564c4680"],
-Cell[1510, 37, 220, 4, 70, "Input",ExpressionUUID->"443ed538-9dba-4858-a4a0-0377505cea47"],
-Cell[1733, 43, 191, 4, 70, "Output",ExpressionUUID->"bd5a9c1c-289d-4465-8086-c1c7a27d7cce"],
-Cell[1927, 49, 96, 0, 70, "Section",ExpressionUUID->"fc7c3f77-d610-4bdb-9546-bce8a05d561a"],
-Cell[2026, 51, 582, 8, 70, "Text",ExpressionUUID->"18ae9523-7f9f-4c76-a3f8-7359c342a501"],
-Cell[2611, 61, 155, 2, 70, "Input",ExpressionUUID->"f8b64ee2-04b0-4d37-b4ac-7a334ce43503"],
-Cell[2769, 65, 3964, 102, 70, "Output",ExpressionUUID->"592bc552-7fb0-4051-ab54-4af31af7a808"],
-Cell[6736, 169, 109, 0, 70, "Section",ExpressionUUID->"0482dae6-c135-4e82-bf8d-861c532e8a6e"],
-Cell[6848, 171, 1165, 16, 70, "Text",ExpressionUUID->"919fe38f-8c0a-4ec6-8b01-95f76ff9ed0c"],
-Cell[8016, 189, 163, 3, 70, "Input",ExpressionUUID->"beac1851-d6a8-426f-b61e-ee7b937019c1"],
-Cell[8182, 194, 331, 6, 70, "Print",ExpressionUUID->"d77c0857-ea29-4519-a1b1-0e650ac068a3"],
-Cell[8516, 202, 204, 5, 70, "Print",ExpressionUUID->"e436cc05-bcdd-4320-a1d0-dd5a32ab6bfd"],
-Cell[8723, 209, 160, 3, 70, "Print",ExpressionUUID->"aef043a8-1e94-4dfe-9fb2-5b5d7ab78804"],
-Cell[8886, 214, 245, 5, 70, "Print",ExpressionUUID->"d6c5e55a-e1cd-4e62-af7c-debf56e2bdef"],
-Cell[9134, 221, 346, 8, 70, "Print",ExpressionUUID->"993b7fcd-a3e6-4714-ba1f-54585fa3a1ee"],
-Cell[9483, 231, 336, 8, 70, "Print",ExpressionUUID->"4fcfb2c3-5a6f-4234-9285-033710e96303"],
-Cell[9822, 241, 350, 8, 70, "Print",ExpressionUUID->"03fec588-d4e7-4b4a-96fb-043040e36a71"],
-Cell[10175, 251, 340, 8, 70, "Print",ExpressionUUID->"7eb089a0-7af6-4219-b339-88f03aec9be8"],
-Cell[10518, 261, 346, 8, 70, "Print",ExpressionUUID->"e7334d13-8143-4ff0-8266-9bf7bbffa674"],
-Cell[10867, 271, 335, 8, 70, "Print",ExpressionUUID->"acc755d9-8f8a-4302-8804-8c76b4b51648"],
-Cell[11205, 281, 462, 9, 70, "Print",ExpressionUUID->"c22a9ce5-bc0d-46cd-b796-068911a64b38"],
-Cell[11670, 292, 464, 9, 70, "Print",ExpressionUUID->"724b44c8-70aa-440a-b33f-52e53ba6a621"],
-Cell[12137, 303, 469, 10, 70, "Print",ExpressionUUID->"3d375e91-43b0-4509-99f5-8f96fa6af596"],
-Cell[12609, 315, 467, 9, 70, "Print",ExpressionUUID->"a8182d86-b51a-47ad-a28c-1aaa0c3e9630"],
-Cell[13079, 326, 462, 9, 70, "Print",ExpressionUUID->"a778fec0-a7dc-426a-8f45-b60f1c9c80a1"],
-Cell[13544, 337, 463, 9, 70, "Print",ExpressionUUID->"62a5b890-be42-4c38-82b5-5273ab8cea1d"],
-Cell[14010, 348, 173, 3, 70, "Print",ExpressionUUID->"d598355f-1a4c-4b8d-a337-d469e185f7f4"],
-Cell[14186, 353, 182, 4, 70, "Print",ExpressionUUID->"43e1506a-9890-4a39-a0e6-896ad8f7a7c8"],
-Cell[14371, 359, 175, 3, 70, "Print",ExpressionUUID->"385eb925-3720-4e01-a151-0779731f65ef"],
-Cell[14549, 364, 189, 4, 70, "Print",ExpressionUUID->"7e0653f1-8fcb-4f10-839a-3f3acd9c03b6"],
-Cell[14741, 370, 201, 5, 70, "Print",ExpressionUUID->"2181fe9d-f352-44b1-8ee3-93e30e535ecd"],
-Cell[14945, 377, 241, 7, 70, "Print",ExpressionUUID->"1e15f77f-eeba-4bbd-b1cf-d1e43bd333e4"],
-Cell[15189, 386, 245, 7, 70, "Print",ExpressionUUID->"028131a5-8629-47ec-a5ab-204ec320064d"],
-Cell[15437, 395, 204, 5, 70, "Print",ExpressionUUID->"16a6207a-87e5-4435-8fe8-1a25799cf92e"],
-Cell[15644, 402, 244, 7, 70, "Print",ExpressionUUID->"38e08031-e3ef-4eae-9250-da9c9363c100"],
-Cell[15891, 411, 248, 7, 70, "Print",ExpressionUUID->"413bbfca-8d46-4f0b-815b-ec12d36dfb1a"],
-Cell[16142, 420, 202, 5, 70, "Print",ExpressionUUID->"bb2b713f-264d-4e68-8c34-d79c817f2f98"],
-Cell[16347, 427, 241, 7, 70, "Print",ExpressionUUID->"5ed958ce-90a9-49ae-9ea8-d312163e2628"],
-Cell[16591, 436, 245, 7, 70, "Print",ExpressionUUID->"a62a8c5e-b7b3-46a0-a84f-8f70a69dc2e6"],
-Cell[16839, 445, 144, 3, 70, "Print",ExpressionUUID->"b9cb2a9f-fce0-4957-b78b-d0ac6254081f"],
-Cell[16986, 450, 294, 6, 70, "Print",ExpressionUUID->"3011174c-5931-44f2-95f1-bfaa2dd81175"],
-Cell[17283, 458, 295, 6, 70, "Print",ExpressionUUID->"396f4555-972f-4162-b8c5-66d135b23a5c"],
-Cell[17581, 466, 330, 7, 70, "Print",ExpressionUUID->"63d62e13-2953-40d2-a600-19051b8d39fc"],
-Cell[17914, 475, 401, 9, 70, "Print",ExpressionUUID->"95c75559-a230-4ea7-923a-111c3403c813"],
-Cell[18318, 486, 404, 9, 70, "Print",ExpressionUUID->"488d138b-3a3f-4c3c-9747-b4a4a8e643da"],
-Cell[18725, 497, 277, 6, 70, "Print",ExpressionUUID->"3c3314a3-1c06-4883-bd56-42875ea92410"],
-Cell[19005, 505, 277, 6, 70, "Print",ExpressionUUID->"0691f584-3583-4e6a-943d-7932671fd0f4"],
-Cell[19285, 513, 277, 6, 70, "Print",ExpressionUUID->"4174574b-07e8-4a74-b6f3-28b1ba44886b"],
-Cell[19565, 521, 277, 6, 70, "Print",ExpressionUUID->"288f6866-a643-4843-9bdb-b418f6aa1a56"],
-Cell[19845, 529, 306, 6, 70, "Print",ExpressionUUID->"71a18c5e-beaf-4005-9b8e-c44e9a58ff10"],
-Cell[20154, 537, 230, 5, 70, "Print",ExpressionUUID->"4b219134-aafc-40c8-9a4e-1162ef37f0f8"],
-Cell[20387, 544, 162, 3, 70, "Print",ExpressionUUID->"c0a617bc-5b51-4d91-8502-3510de61a19a"],
-Cell[20552, 549, 212, 5, 70, "Print",ExpressionUUID->"0551fd2a-d690-45de-ad79-9e6b110c38e2"],
-Cell[20767, 556, 211, 5, 70, "Print",ExpressionUUID->"f7917e92-8774-4c74-b8ca-c82d42c85f4e"],
-Cell[20981, 563, 595, 14, 70, "Print",ExpressionUUID->"9449f594-6250-4871-ac5b-435e8dee68a0"],
-Cell[21579, 579, 326, 6, 70, "Print",ExpressionUUID->"508ef827-9cf3-4a4e-977d-61b6e2257361"],
-Cell[21908, 587, 229, 5, 70, "Print",ExpressionUUID->"7dce8f59-bb40-4556-b70a-4811dcf8dd0a"],
-Cell[22140, 594, 334, 8, 70, "Print",ExpressionUUID->"92e9cf3e-18a4-4329-a840-4906b6b8d4c2"],
-Cell[22477, 604, 337, 8, 70, "Print",ExpressionUUID->"c4b2a155-2bc3-4769-9611-41097d7b9b08"],
-Cell[22817, 614, 336, 8, 70, "Print",ExpressionUUID->"45d5e664-6c78-4bec-bd99-ca0a418e99d7"],
-Cell[23156, 624, 331, 8, 70, "Print",ExpressionUUID->"dced8df6-193f-4ebf-8e0e-2f490f43ab5a"],
-Cell[23490, 634, 333, 8, 70, "Print",ExpressionUUID->"406e6cc1-b8d9-4576-8bd7-d6f0c731e67a"],
-Cell[23826, 644, 331, 8, 70, "Print",ExpressionUUID->"186f9ff5-c9ee-43d1-bc9c-be3fbc78f151"],
-Cell[24160, 654, 564, 14, 70, "Print",ExpressionUUID->"56401362-0c97-4ff2-b14b-8c9f867b1d9e"],
-Cell[24727, 670, 327, 9, 70, "Print",ExpressionUUID->"c8a78c1a-1277-4e43-b3b6-0cd9234877d4"],
-Cell[25057, 681, 274, 5, 70, "Print",ExpressionUUID->"1c021eee-c75a-4bbb-8c3e-5dc5fd5179af"],
-Cell[25334, 688, 379, 8, 70, "Print",ExpressionUUID->"9afb1420-2039-47b1-8fe6-fa74eb333a36"],
-Cell[25716, 698, 382, 9, 70, "Print",ExpressionUUID->"88abfed6-fa54-48fc-b462-b3b5976c255f"],
-Cell[26101, 709, 378, 8, 70, "Print",ExpressionUUID->"f1888f9c-11d2-48c6-a327-e2e33442de5b"],
-Cell[26482, 719, 378, 8, 70, "Print",ExpressionUUID->"517b88b8-4c65-4a6b-9d22-a79476155ae2"],
-Cell[26863, 729, 226, 5, 70, "Print",ExpressionUUID->"f92bc84f-c20e-45fd-85e8-ec60f5cca801"],
-Cell[27092, 736, 420, 9, 70, "Print",ExpressionUUID->"ccb8ed0d-bd24-4b8a-8729-1c02913e8236"],
-Cell[27515, 747, 141, 3, 70, "Print",ExpressionUUID->"7eb2fa7f-bea4-4dfb-9640-1a6335d870b8"],
-Cell[27659, 752, 79, 0, 70, "Input",ExpressionUUID->"904e7eab-07f7-4cc6-8d9c-f3391801d180"],
-Cell[27741, 754, 73171, 1485, 70, "Output",ExpressionUUID->"c60a0cda-cc14-4a74-92d2-ef7cdd1580d4"],
-Cell[100915, 2241, 216, 3, 70, "Input",ExpressionUUID->"5037bf1c-86ec-419c-b2e8-4438298fe0ec"],
-Cell[101134, 2246, 40499, 767, 70, "Output",ExpressionUUID->"a360c9ed-e9fe-43be-a053-8fda481fb5b9"],
-Cell[141636, 3015, 113, 0, 70, "Section",ExpressionUUID->"028ca453-43ba-486e-92e7-3359fc7b047e"],
-Cell[141752, 3017, 858, 13, 70, "Text",ExpressionUUID->"66fa419a-ac7d-4cec-8b31-10d1cfb9fec4"],
-Cell[142613, 3032, 79, 0, 70, "Input",ExpressionUUID->"040d9763-9f0d-4553-ba52-bc30e970ddcf"],
-Cell[142695, 3034, 162737, 3179, 70, "Output",ExpressionUUID->"18305302-bd53-4d1d-b749-7e539c6bbf82"],
-Cell[305435, 6215, 197, 3, 70, "Input",ExpressionUUID->"c9201807-029a-437f-8869-795f1ab77771"],
-Cell[305635, 6220, 1559, 40, 70, "Output",ExpressionUUID->"e32ebaac-8ebe-4aae-b8b9-ab1f005ff7ad"],
-Cell[307197, 6262, 127, 0, 70, "Section",ExpressionUUID->"5da79777-f3bf-482a-aacc-04cd5699206a"],
-Cell[307327, 6264, 1349, 19, 70, "Text",ExpressionUUID->"27620fe9-1fb8-42f0-a9be-c2d03c729e75"],
-Cell[308679, 6285, 79, 0, 70, "Input",ExpressionUUID->"fdd9808a-ef19-4739-bad8-607c011f53c9"],
-Cell[308761, 6287, 215701, 4122, 70, "Output",ExpressionUUID->"4e223271-12d8-4933-bd7a-9016d4c8a936"],
-Cell[524465, 10411, 117, 0, 70, "Input",ExpressionUUID->"8b68a27b-5d2a-4465-bc1e-be11e2eec42f"],
-Cell[524585, 10413, 72639, 1426, 70, "Output",ExpressionUUID->"882afac5-977d-4073-94eb-28289bdfd9de"],
-Cell[597227, 11841, 80, 0, 70, "Input",ExpressionUUID->"91812784-71df-4929-914f-f0d63b7c0809"],
-Cell[597310, 11843, 129924, 2257, 70, "Output",ExpressionUUID->"41142cf5-0fbf-47aa-b3e7-b291e693e169"],
-Cell[727237, 14102, 200, 3, 70, "Input",ExpressionUUID->"1ca27645-f007-4cfb-9394-8aaab7a7ede1"],
-Cell[727440, 14107, 416, 10, 70, "Output",ExpressionUUID->"a5815549-b77e-4282-803e-6dadc29d9278"],
-Cell[727859, 14119, 134, 0, 70, "Section",ExpressionUUID->"053aaf99-80ba-48ce-8efa-2bf8f93e0b02"],
-Cell[727996, 14121, 1373, 19, 70, "Text",ExpressionUUID->"3f074c5d-e0d9-467f-a528-dfdb87ae0e32"],
-Cell[729372, 14142, 82, 0, 70, "Input",ExpressionUUID->"d3d8f278-d382-4b4f-8ee9-80ad33b05e83"],
-Cell[729457, 14144, 71849, 1293, 70, "Output",ExpressionUUID->"10fae48a-0fce-4dad-ae22-583f91cf0567"],
-Cell[801309, 15439, 122, 0, 70, "Input",ExpressionUUID->"f3761081-6186-4159-b5dd-a192a2e937fc"],
-Cell[801434, 15441, 62711, 1209, 70, "Output",ExpressionUUID->"381c3aeb-4bd8-4ce0-aae1-375b86ab77ee"],
-Cell[864148, 16652, 81, 0, 70, "Input",ExpressionUUID->"5ea6bc0c-d2aa-4176-a2de-e91c85928863"],
-Cell[864232, 16654, 725034, 12021, 70, "Output",ExpressionUUID->"f61da65d-8db8-4e03-af82-d21899224ba4"]
+Cell[554, 20, 140, 1, 70, "Title",ExpressionUUID->"a03b03b1-5e2b-4213-9c70-c3736f06eb7e"],
+Cell[697, 23, 725, 10, 70, "Text",ExpressionUUID->"c6eb5cbb-5ad2-402b-8cb2-d8367ef493d8"],
+Cell[1425, 35, 82, 0, 70, "Section",ExpressionUUID->"efc83619-5bb3-4e9f-b9f4-45d6d7f70976"],
+Cell[1510, 37, 220, 4, 70, "Input",ExpressionUUID->"c250670b-a054-4694-a082-addfa8f04be8"],
+Cell[1733, 43, 191, 4, 70, "Output",ExpressionUUID->"6e4315ec-4e58-4a8e-99e5-8326045b005e"],
+Cell[1927, 49, 96, 0, 70, "Section",ExpressionUUID->"ff54cd42-4c3f-49fe-abc6-aed73d94def3"],
+Cell[2026, 51, 582, 8, 70, "Text",ExpressionUUID->"2d827f0a-adfe-4e73-91e7-5d075acc8412"],
+Cell[2611, 61, 155, 2, 70, "Input",ExpressionUUID->"cb4a1f9e-8f8b-4db5-a937-668720c9105a"],
+Cell[2769, 65, 3964, 102, 70, "Output",ExpressionUUID->"0bcffaf6-579a-4859-adb9-09d172dc6bf1"],
+Cell[6736, 169, 109, 0, 70, "Section",ExpressionUUID->"7db1e3ef-b1aa-46c1-a45c-ddfda2b6ac2e"],
+Cell[6848, 171, 1165, 16, 70, "Text",ExpressionUUID->"6f173edf-ba18-4dfe-b22d-5d5b1e9831c4"],
+Cell[8016, 189, 163, 3, 70, "Input",ExpressionUUID->"d323cfa5-a4a4-4d62-b1e3-554ec7beb1d5"],
+Cell[8182, 194, 331, 6, 70, "Print",ExpressionUUID->"1c5f6873-ec8a-4875-bbf4-cca5cf023482"],
+Cell[8516, 202, 204, 5, 70, "Print",ExpressionUUID->"89c6ba08-c560-4161-b3f4-20f71a3cf0e9"],
+Cell[8723, 209, 160, 3, 70, "Print",ExpressionUUID->"084430ea-ff10-4028-aba8-11cb4aff39fd"],
+Cell[8886, 214, 245, 5, 70, "Print",ExpressionUUID->"b95d6e33-8f40-4719-9797-a65c31af26a8"],
+Cell[9134, 221, 346, 8, 70, "Print",ExpressionUUID->"6060cbc3-2788-4036-b2a3-e07a62e9b46d"],
+Cell[9483, 231, 336, 8, 70, "Print",ExpressionUUID->"10fe3106-54cd-49db-8e06-65830ac0c557"],
+Cell[9822, 241, 350, 8, 70, "Print",ExpressionUUID->"b3adcea8-700a-4672-8ab1-eaa8a3673baf"],
+Cell[10175, 251, 340, 8, 70, "Print",ExpressionUUID->"3d16167f-f1d4-4f1a-a164-52caa9e1e729"],
+Cell[10518, 261, 346, 8, 70, "Print",ExpressionUUID->"c9698047-b46d-4ecd-bef3-265c72a2b887"],
+Cell[10867, 271, 335, 8, 70, "Print",ExpressionUUID->"e13fa4f1-d974-436f-99d8-20f17dd6f59a"],
+Cell[11205, 281, 462, 9, 70, "Print",ExpressionUUID->"2d8b1ba2-fc5c-44b8-a067-4bddead9fb76"],
+Cell[11670, 292, 464, 9, 70, "Print",ExpressionUUID->"2acb0622-2808-4a98-ab78-ad7a8ba2b4f5"],
+Cell[12137, 303, 469, 10, 70, "Print",ExpressionUUID->"7802d044-19b2-4de4-a5e5-1baa8feecc85"],
+Cell[12609, 315, 467, 9, 70, "Print",ExpressionUUID->"a17822a3-9669-41e0-953c-329b0c217b00"],
+Cell[13079, 326, 462, 9, 70, "Print",ExpressionUUID->"c6b389c9-2195-41b2-b07d-ead1ef98e1d8"],
+Cell[13544, 337, 463, 9, 70, "Print",ExpressionUUID->"99b72f79-45b7-473f-9eff-c4da17b78d43"],
+Cell[14010, 348, 173, 3, 70, "Print",ExpressionUUID->"8444ca7a-865a-496f-aac4-dfd92b765dc3"],
+Cell[14186, 353, 182, 4, 70, "Print",ExpressionUUID->"4ba87122-2608-4213-b922-7f3f18165a73"],
+Cell[14371, 359, 175, 3, 70, "Print",ExpressionUUID->"985eefa2-7ed6-4ab4-944a-5ea3b0d75665"],
+Cell[14549, 364, 189, 4, 70, "Print",ExpressionUUID->"65d438d3-5c88-4857-a39e-6594b4e92247"],
+Cell[14741, 370, 201, 5, 70, "Print",ExpressionUUID->"477ad333-061a-4eea-a37d-1a9634346d03"],
+Cell[14945, 377, 241, 7, 70, "Print",ExpressionUUID->"2576b2b6-d7e5-4831-95f5-401664a01b28"],
+Cell[15189, 386, 245, 7, 70, "Print",ExpressionUUID->"98c5da5f-bc65-480d-aa83-34286069ebf3"],
+Cell[15437, 395, 204, 5, 70, "Print",ExpressionUUID->"93297971-3826-423d-9f88-4641f401720b"],
+Cell[15644, 402, 244, 7, 70, "Print",ExpressionUUID->"c89a02d5-22a0-453e-a586-3a1c537e1ede"],
+Cell[15891, 411, 248, 7, 70, "Print",ExpressionUUID->"23df76e0-8458-470c-83d7-43889f5ece72"],
+Cell[16142, 420, 202, 5, 70, "Print",ExpressionUUID->"a460aaea-5650-4c7e-98ad-8241308d1f8a"],
+Cell[16347, 427, 241, 7, 70, "Print",ExpressionUUID->"e1e1bb96-1502-4b47-91a1-ae3c3b31fa76"],
+Cell[16591, 436, 245, 7, 70, "Print",ExpressionUUID->"b97b6d72-9275-4376-9b99-012719686d71"],
+Cell[16839, 445, 144, 3, 70, "Print",ExpressionUUID->"99ebc381-6131-48b1-b70f-5497f0225b2c"],
+Cell[16986, 450, 294, 6, 70, "Print",ExpressionUUID->"e96320d1-35c9-4dbf-ace0-4e4a3c571458"],
+Cell[17283, 458, 295, 6, 70, "Print",ExpressionUUID->"aa9950b0-6b41-4edb-bb72-1ef173063588"],
+Cell[17581, 466, 330, 7, 70, "Print",ExpressionUUID->"4d1be45e-bb93-4770-931a-c41242662cdd"],
+Cell[17914, 475, 401, 9, 70, "Print",ExpressionUUID->"7b44d485-f9c8-480b-ae37-c8110b6f76ce"],
+Cell[18318, 486, 404, 9, 70, "Print",ExpressionUUID->"25b86239-20bc-4bcd-8f4a-93e4cb6a7108"],
+Cell[18725, 497, 277, 6, 70, "Print",ExpressionUUID->"8e9dcd1d-1853-4b94-9bc6-64f4c91d9982"],
+Cell[19005, 505, 277, 6, 70, "Print",ExpressionUUID->"0b40ee3d-aed9-4d0f-848a-cd88c44ab664"],
+Cell[19285, 513, 277, 6, 70, "Print",ExpressionUUID->"06b76cc9-7c09-4cfa-a096-614f3aca290e"],
+Cell[19565, 521, 277, 6, 70, "Print",ExpressionUUID->"890b985a-79b1-4168-831e-cd7bf63f9ba4"],
+Cell[19845, 529, 306, 6, 70, "Print",ExpressionUUID->"5653085a-bb01-48fb-8741-cf29ac4f3e18"],
+Cell[20154, 537, 230, 5, 70, "Print",ExpressionUUID->"7af27c7c-bc5e-4205-b2ca-601130c923ab"],
+Cell[20387, 544, 179, 4, 70, "Print",ExpressionUUID->"e6abfaaf-4a98-4934-b3d4-d13d67873c21"],
+Cell[20569, 550, 212, 5, 70, "Print",ExpressionUUID->"bc0b5786-2a94-438d-87a7-de2345e44734"],
+Cell[20784, 557, 211, 5, 70, "Print",ExpressionUUID->"f24b3473-7dd9-488a-9eee-77549d2bd8cb"],
+Cell[20998, 564, 595, 14, 70, "Print",ExpressionUUID->"ccd88c8b-ac46-4912-9b00-4b4bda754ff9"],
+Cell[21596, 580, 326, 6, 70, "Print",ExpressionUUID->"fddadd45-5d2f-4005-aa96-e62f4061c781"],
+Cell[21925, 588, 229, 5, 70, "Print",ExpressionUUID->"d4ae3ebf-970d-43b3-8fbb-525a9ce6ac32"],
+Cell[22157, 595, 334, 8, 70, "Print",ExpressionUUID->"b10b00f0-719f-4b4e-8d8c-1a4b47d6f177"],
+Cell[22494, 605, 337, 8, 70, "Print",ExpressionUUID->"c7c07ac1-4f7e-40c0-ac40-022e918474bb"],
+Cell[22834, 615, 336, 8, 70, "Print",ExpressionUUID->"6bfb2d04-8eb7-4b01-9143-f525d27288be"],
+Cell[23173, 625, 331, 8, 70, "Print",ExpressionUUID->"d83f563b-6936-493e-ae04-938a72e42fe1"],
+Cell[23507, 635, 333, 8, 70, "Print",ExpressionUUID->"ec632807-5ae5-4e3f-af9a-ebbcf1571090"],
+Cell[23843, 645, 331, 8, 70, "Print",ExpressionUUID->"e204fc16-1674-4489-8978-c9bb2a2f701e"],
+Cell[24177, 655, 564, 14, 70, "Print",ExpressionUUID->"174dcd27-5923-4210-b11b-d179fd044ac5"],
+Cell[24744, 671, 327, 9, 70, "Print",ExpressionUUID->"e7039276-a72f-4185-a605-f6342b641336"],
+Cell[25074, 682, 274, 5, 70, "Print",ExpressionUUID->"a29ac370-397c-4351-9de5-e8e3a03b2a50"],
+Cell[25351, 689, 379, 8, 70, "Print",ExpressionUUID->"7c0b178d-f322-41a6-81dd-be193ccbff54"],
+Cell[25733, 699, 382, 9, 70, "Print",ExpressionUUID->"f4edaba4-7ab1-4256-b954-26a4ecf7fe98"],
+Cell[26118, 710, 378, 8, 70, "Print",ExpressionUUID->"ee94e22b-4f2c-4643-ba85-f46b9a272dd8"],
+Cell[26499, 720, 378, 8, 70, "Print",ExpressionUUID->"e4d27b03-4290-4103-bf36-d7546fe196f5"],
+Cell[26880, 730, 226, 5, 70, "Print",ExpressionUUID->"e7a46a08-c25f-4726-a937-747f02f6214e"],
+Cell[27109, 737, 420, 9, 70, "Print",ExpressionUUID->"e454a3af-eab2-463c-ba3e-23c4d1bf861b"],
+Cell[27532, 748, 141, 3, 70, "Print",ExpressionUUID->"9cecc531-685c-4b83-9b79-4c256aeed4b2"],
+Cell[27676, 753, 79, 0, 70, "Input",ExpressionUUID->"11b69c69-466f-469e-b7e1-03af80c3f6ce"],
+Cell[27758, 755, 73166, 1485, 70, "Output",ExpressionUUID->"d7e0f4cf-7ce7-4afa-9fc7-591fb3059a05"],
+Cell[100927, 2242, 216, 3, 70, "Input",ExpressionUUID->"68cf4416-c751-44b7-b4e5-38723182c4c1"],
+Cell[101146, 2247, 40499, 767, 70, "Output",ExpressionUUID->"4e5756b8-766f-4860-b533-c9c4a478c1de"],
+Cell[141648, 3016, 113, 0, 70, "Section",ExpressionUUID->"068146a8-1bd7-48ce-9f5e-68618c237f3c"],
+Cell[141764, 3018, 858, 13, 70, "Text",ExpressionUUID->"8c9e4be4-06e9-4a27-8113-cdb1535ec502"],
+Cell[142625, 3033, 79, 0, 70, "Input",ExpressionUUID->"d6975712-0e27-4458-ae64-1842e7cd2467"],
+Cell[142707, 3035, 162732, 3179, 70, "Output",ExpressionUUID->"07d3ce26-d4b5-4197-89fd-9270bb72b78a"],
+Cell[305442, 6216, 197, 3, 70, "Input",ExpressionUUID->"ecd08978-9462-4b9f-9277-c0597a612f32"],
+Cell[305642, 6221, 1559, 40, 70, "Output",ExpressionUUID->"1ec8d7c0-73f8-4d18-aa2f-5af5e02358d8"],
+Cell[307204, 6263, 127, 0, 70, "Section",ExpressionUUID->"205583e1-238d-497c-bef0-23f33a5c56a1"],
+Cell[307334, 6265, 1349, 19, 70, "Text",ExpressionUUID->"738e1db7-de86-4011-bf5e-7eb8e9afd3e3"],
+Cell[308686, 6286, 79, 0, 70, "Input",ExpressionUUID->"4fccc2c0-48f9-42f0-b1a4-f1e2967a9963"],
+Cell[308768, 6288, 215696, 4122, 70, "Output",ExpressionUUID->"2077a984-6d03-4ad0-b6b8-fa6e4b7ae107"],
+Cell[524467, 10412, 117, 0, 70, "Input",ExpressionUUID->"a63a133f-abd5-4d28-8a87-7535eed7d42a"],
+Cell[524587, 10414, 72639, 1426, 70, "Output",ExpressionUUID->"a036e9c2-6a95-4993-9589-e41bd6fc66c7"],
+Cell[597229, 11842, 80, 0, 70, "Input",ExpressionUUID->"4c42c97f-3d46-4eeb-bf0b-daec7e8fef2a"],
+Cell[597312, 11844, 129924, 2257, 70, "Output",ExpressionUUID->"8bfeb5e7-1f50-447b-9059-b943e539db1f"],
+Cell[727239, 14103, 200, 3, 70, "Input",ExpressionUUID->"7dee0054-fd81-4d32-9d92-b63c43e33fce"],
+Cell[727442, 14108, 416, 10, 70, "Output",ExpressionUUID->"11607fb2-f5b4-4b07-82aa-7f5593dbd579"],
+Cell[727861, 14120, 134, 0, 70, "Section",ExpressionUUID->"2c371818-21f7-4769-8a84-ad0d3fa13087"],
+Cell[727998, 14122, 1373, 19, 70, "Text",ExpressionUUID->"1b6e9876-3b18-490d-91b7-464814d5a9ba"],
+Cell[729374, 14143, 82, 0, 70, "Input",ExpressionUUID->"4ba0b7e6-3d6f-4d01-962e-7a5c3efed1e7"],
+Cell[729459, 14145, 71844, 1293, 70, "Output",ExpressionUUID->"3d43b4ce-4ea9-44ea-95be-ba63eaee2f42"],
+Cell[801306, 15440, 122, 0, 70, "Input",ExpressionUUID->"3ff95834-cab9-4d3e-96d2-8308820ac8e9"],
+Cell[801431, 15442, 62711, 1209, 70, "Output",ExpressionUUID->"31223ca3-5cb0-4345-b9b9-20984ec183bb"],
+Cell[864145, 16653, 81, 0, 70, "Input",ExpressionUUID->"8654c0a1-2e37-48a9-9dd4-462ed08b5e23"],
+Cell[864229, 16655, 725029, 12021, 70, "Output",ExpressionUUID->"47270d2f-102a-45c6-92fb-3d1f48c21e79"]
 }
 ]
 *)

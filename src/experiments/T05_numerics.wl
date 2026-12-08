@@ -311,7 +311,7 @@ slopeGuide[p_, {x1_, x2_}, y1_, lab_] := {GrayLevel[0.35], Dashed, AbsoluteThick
   Line[{{Log[x1], Log[y1]}, {Log[x2], Log[y1] + p (Log[x2] - Log[x1])}}],
   Text[Style[lab, 10, GrayLevel[0.3]], {(Log[x1] + Log[x2])/2, Log[y1] + p (Log[x2] - Log[x1])/2}, {-1, 1.5}]};
 figConv = convPlot["dt", "step size \[CapitalDelta]\[Tau] (dimensionless; 1 \[Tau] = 2 yr)",
-  "T05: global error vs step size",
+  "Global error vs step size",
   {slopeGuide[1, {2.^-12, 2.^-2}, 1.*^-5, "slope 1"], slopeGuide[4, {2.^-9, 2.^-3}, 1.*^-15, "slope 4"]}];
 
 (* T12 定稿：原图在 GraphicsRow 中被裁掉了 y 轴标签、小标题顶部和右端刻度；改为固定 ImagePadding，并加总标题 *)
@@ -319,7 +319,7 @@ figCost = Labeled[GraphicsRow[{
    convPlot["rhsEvals", "right-hand-side evaluations", "error vs work", {}, ImagePadding -> {{85, 25}, {50, 30}}, ImageSize -> 540],
    convPlot["runtime", "run time (s, RepeatedTiming)", "error vs run time", {}, ImagePadding -> {{85, 25}, {50, 30}}, ImageSize -> 540]},
   Spacings -> 10],
-  Style["T05: cost of reaching a given accuracy, Euler vs RK4 (left: right-hand-side evaluations; right: wall-clock time)", 13, FontFamily -> "Helvetica"], Top];
+  Style["Cost of reaching a given accuracy, Euler vs RK4 (left: right-hand-side evaluations; right: wall-clock time)", 13, FontFamily -> "Helvetica"], Top];
 
 (* 稳定性时间序列 *)
 stabPanel[dt_] := Module[{e = integrateFixed["Euler", fM0, 0.1, 60. - Mod[60., dt], dt],
@@ -334,7 +334,7 @@ figStab = Column[{
    Grid[Partition[stabPanel /@ dtStab, UpTo[3]], Spacings -> {1, 1}],
    SwatchLegend[{Black, colE, colR}, {"exact ODE solution", "Euler", "RK4"}, LegendLayout -> "Row"]},
   Alignment -> Center];
-figStab = Labeled[figStab, Style["T05: Euler and RK4 on x' = x(1 - x) with large steps (oscillations are numerical artefacts)", 13,
+figStab = Labeled[figStab, Style["Euler and RK4 on x' = x(1 - x) with large steps (oscillations are numerical artefacts)", 13,
     FontFamily -> "Helvetica"],
   Top];
 
@@ -362,7 +362,7 @@ m3StabPlot = ListLogPlot[
   PlotLegends -> Placed[LineLegend[(#["method"] <> ", \[CapitalDelta]\[Tau] = " <> ToString[#["dt"]] <>
       " (" <> ToString[NumberForm[#["dt_over_limit"], 2]] <> " \[Times] limit)") & /@ m3Stab, LabelStyle -> 10], After],
   FrameLabel -> {"\[Tau] (dimensionless; 1 \[Tau] = 2 yr)", "perturbation amplitude |w| (eigen-coordinates)"},
-  PlotLabel -> Row[{"T05: perturbation at the M3 coexistence point (Euler limit \[CapitalDelta]\[Tau] = ",
+  PlotLabel -> Row[{"Perturbation at the M3 coexistence point (Euler limit \[CapitalDelta]\[Tau] = ",
     NumberForm[dtEulerM3, 3], ")"}],
   PlotRange -> All, Evaluate[Sequence @@ $plotStyle], ImageSize -> 700];
 
@@ -373,7 +373,7 @@ figAnnual = Show[
   Graphics[{Black, Disk[{xsM3, ysM3}, 0.006]}],
   PlotRange -> {{0, 0.75}, {0, 1.6}}, AspectRatio -> 0.8,
   FrameLabel -> {"x = N/K", "y = aP/r"},
-  PlotLabel -> "T05: M3 baseline with a 1-year step (\[CapitalDelta]\[Tau] = 0.5), \[Tau] \[Element] [0, 400]",
+  PlotLabel -> "M3 baseline with a 1-year step (\[CapitalDelta]\[Tau] = 0.5), \[Tau] \[Element] [0, 400]",
   Epilog -> Inset[SwatchLegend[{Black, colE, colR}, {"NDSolve (reference)", "Euler, 1-yr step", "RK4, 1-yr step (every 4th point)"},
      LabelStyle -> 10], Scaled[{0.97, 0.97}], {Right, Top}],
   Evaluate[Sequence @@ $plotStyle]];

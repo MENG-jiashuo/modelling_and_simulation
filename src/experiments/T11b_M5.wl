@@ -245,7 +245,7 @@ figOrbit = ListPlot[orbitPts, PlotStyle -> Directive[Black, PointSize[0.0012]],
     Text[Style[muInfLabel <> " \[TildeEqual] 3.570", 10, Red], {3.58, 0.06}, {-1, 0}]},
   ImagePadding -> {{padL, padR}, {8, 40}}, ImageSize -> 720, AspectRatio -> 0.42,
   BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12},
-  PlotLabel -> Style["T11b \[CenterDot] M5 thought experiment (\!\(\*SubscriptBox[\(c\), \(d\)]\) = 0): orbit diagram and Lyapunov exponent", 13]];
+  PlotLabel -> Style["M5 thought experiment (\!\(\*SubscriptBox[\(c\), \(d\)]\) = 0): orbit diagram and Lyapunov exponent", 13]];
 yrL = {-2.8, 1.0};
 lyapPos = Select[Transpose[{gridMus, lyap}], #[[2]] > 0 &];
 figLyap = Show[
@@ -286,7 +286,7 @@ tsPanel[{mu_, lab_}] := Module[{rho = rhoOfMu[mu], o1, o2, lL, sep},
     GridLines -> {None, {kM5}}, GridLinesStyle -> Directive[GrayLevel[0.7], Dashed],
     ImageSize -> 360, AspectRatio -> 0.62, BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 11}]];
 figTs = Legended[Labeled[GraphicsGrid[Partition[tsPanel /@ tsCases, 2], Spacings -> {10, 10}, ImageSize -> 760],
-    Style["T11b \[CenterDot] M5 time series (K = 10 000 boar, \!\(\*SubscriptBox[\(c\), \(d\)]\) = 0): one boar of difference in the start count", 13, FontFamily -> "Helvetica"], Top],
+    Style["M5 time series (K = 10 000 boar, \!\(\*SubscriptBox[\(c\), \(d\)]\) = 0): one boar of difference in the start count", 13, FontFamily -> "Helvetica"], Top],
   Placed[LineLegend[{Directive[RGBColor[0.15, 0.35, 0.75]], Directive[RGBColor[0.9, 0.45, 0.1], Dashed]},
     {"\!\(\*SubscriptBox[\(N\), \(0\)]\) = 7000", "\!\(\*SubscriptBox[\(N\), \(0\)]\) = 7001"}, LegendLayout -> "Row"], Below]];
 

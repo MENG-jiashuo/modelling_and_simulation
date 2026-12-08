@@ -240,7 +240,7 @@ panelN = Show[
   FrameTicks -> {{Automatic, Automatic}, {noLabelTicks[0, uMax, 0.1], Automatic}},
   ImagePadding -> {{70, 15}, {8, 30}}, ImageSize -> 700, AspectRatio -> 0.42,
   BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12},
-  PlotLabel -> Style["T08 \[CenterDot] E1 control scan: long-run state of M1, M2, M3 against the control rate u", 13]];
+  PlotLabel -> Style["Control scan: long-run state of M1, M2, M3 against the control rate u", 13]];
 m2P = Table[{c rB, psB (1 - c - deB/alB)}, {c, 0, cT2, cT2/50}];
 m3Pst = Table[{c rB, psB (1 - c - xsB) (1 + qB xsB)}, {c, cH, cT3, (cT3 - cH)/50}];
 m3Pun = Table[{c rB, psB (1 - c - xsB) (1 + qB xsB)}, {c, 0, cH, cH/30}];
@@ -301,7 +301,7 @@ panelKN = Show[
     Text[Style[Row[{sub["K", "T"], " = 3175: predator persists to the right"}], 9, colM3], {kTth, 700}, {-1.05, 0}]},
   ImagePadding -> {{70, 15}, {8, 30}}, ImageSize -> 700, AspectRatio -> 0.4,
   BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12},
-  PlotLabel -> Style["T08 \[CenterDot] E3 enrichment scan (u = 0.15 /yr): Hopf bifurcation in K with saturating predation", 13]];
+  PlotLabel -> Style["Enrichment scan (u = 0.15 /yr): Hopf bifurcation in K with saturating predation", 13]];
 reK3 = Select[{#K, rB Re[#th3[[3]]]} & /@ scanK, #[[1]] >= kTth &];
 reK2 = {#K, rB Re[#th2[[3]]]} & /@ m2feasible;
 yrKR = {-0.08, 0.03};
@@ -344,7 +344,7 @@ hk = mapPlot[mapHK, hGrid, kGrid,
    Text[Style["no predator", 11], {0.043, 3000}]},
   "handling time h (leopard\[CenterDot]yr/boar)", "(b) M3 attractor in (h, K), u = 0.15 /yr"];
 figMaps = Legended[Labeled[GraphicsRow[{uk, hk}, Spacings -> 20, ImageSize -> 860],
-    Style["T08 \[CenterDot] two-parameter stability maps (colour: eigenvalues on a grid; lines: analytic curves)", 13, FontFamily -> "Helvetica"], Top],
+    Style["Two-parameter stability maps (colour: eigenvalues on a grid; lines: analytic curves)", 13, FontFamily -> "Helvetica"], Top],
   Placed[Row[{SwatchLegend[Values[regionColors][[{2, 3, 1, 4}]], {"stable coexistence", "limit cycle", "predator cannot persist", "boar extinct (u \[GreaterEqual] r)"}, LegendLayout -> "Row"],
      Spacer[15], LineLegend[{Directive[colM3, Thickness[0.006]], Directive[Black, Dashed], Directive[GrayLevel[0.2], Dashed]}, {"Hopf curve", "transcritical (predator loss)", "lower end of table K range"}, LegendLayout -> "Row"]}], Below]];
 
@@ -353,7 +353,7 @@ figHopf = Show[
   ListLogLogPlot[Transpose[{dcList, ampIn}], PlotStyle -> Directive[colM3, PointSize[0.025]]],
   LogLogPlot[Exp[fitSmall["BestFitParameters"][[1]]] d^0.5, {d, 0.003, 0.08}, PlotStyle -> Directive[GrayLevel[0.3], Dashed]],
   Frame -> True, Axes -> False, FrameLabel -> {Row[{"distance below the Hopf point  ", sub["c", "H"], " \[Minus] c"}], Row[{"cycle amplitude  ", sub["x", "max"], " \[Minus] ", sub["x", "min"]}]},
-  PlotLabel -> Style[Row[{"T08 \[CenterDot] M3 near the Hopf point: amplitude \[Proportional] ", Superscript[Row[{"(", sub["c", "H"], " \[Minus] c)"}], "1/2"], " (supercritical)"}], 12],
+  PlotLabel -> Style[Row[{"M3 near the Hopf point: amplitude \[Proportional] ", Superscript[Row[{"(", sub["c", "H"], " \[Minus] c)"}], "1/2"], " (supercritical)"}], 12],
   Epilog -> Text[Style["slope fitted on 3 smallest: " <> nf[slopeSmall, 3] <> "\nreference line: slope 1/2", 10], Scaled[{0.05, 0.9}], {-1, 1}],
   ImageSize -> 460, BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 11}];
 

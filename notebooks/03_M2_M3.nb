@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[   6853086,     116500]
-NotebookOptionsPosition[   6839694,     116353]
-NotebookOutlinePosition[   6840036,     116368]
-CellTagsIndexPosition[   6839993,     116365]
+NotebookDataLength[   6852978,     116496]
+NotebookOptionsPosition[   6839586,     116349]
+NotebookOutlinePosition[   6839928,     116364]
+CellTagsIndexPosition[   6839885,     116361]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -21,7 +21,7 @@ Notebook[{
 Cell["\<\
 03 \[LongDash] M2 and M3: predator\[Dash]prey models with control (T06, T07, \
 T08)\
-\>", "Title",ExpressionUUID->"0f3a8902-3e54-4ea6-a412-35085f46bb64"],
+\>", "Title",ExpressionUUID->"3d9cf204-09c9-4de6-af47-21340d5cd5cd"],
 
 Cell["\<\
 Project: Modelling Wild Boar Population Management under Predator Recovery \
@@ -33,23 +33,23 @@ m/r (design.md \[Section]3). Baseline: c = 0.3, q = 3, \[Alpha] = 3, \[Delta] \
 = 0.4, starting from N0 = 7000 boar and P0 = 2 leopards (x0 = 0.7, y0 = \
 0.06). All parameter values are scenario values (src/params.wl). Every claim \
 below is checked against eigenvalues and long integrations.\
-\>", "Text",ExpressionUUID->"4e576d92-c375-40b8-a11e-d997c31e2edb"],
+\>", "Text",ExpressionUUID->"4d5ff173-4ef4-44e1-a952-9204e91a7967"],
 
-Cell["0. Setup", "Section",ExpressionUUID->"2828a58a-2d72-47dd-a26e-3c1cb29f023d"],
+Cell["0. Setup", "Section",ExpressionUUID->"e58c745d-41d2-4387-8d3b-0ba2f98de1ac"],
 
 Cell["\<\
 $projectRoot = ParentDirectory[NotebookDirectory[]];
 Get[FileNameJoin[{$projectRoot, \"src\", \"init.wl\"}]];
 {$Version, numerics[\"seed\"]}\
-\>", "Input",ExpressionUUID->"dd4eea2b-e037-47e2-a6df-3e454f373b93"],
+\>", "Input",ExpressionUUID->"8f93e334-60fd-45b9-8dff-86d763d7c1f9"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"\<\"15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)\"\>", ",", 
-   "2026"}], "}"}]], "Output",ExpressionUUID->"4f5fc1e8-117d-43d8-8f1b-\
-cc84703be70f"],
+   "2026"}], "}"}]], "Output",ExpressionUUID->"50df8f6c-ac16-4ff5-9988-\
+0126ab37a963"],
 
-Cell["1. M2: linear predation (T06)", "Section",ExpressionUUID->"10b350af-34fb-4f98-a96f-bb199c4239e1"],
+Cell["1. M2: linear predation (T06)", "Section",ExpressionUUID->"71d50e69-14fc-44a3-ab7b-0294a6ff358b"],
 
 Cell["\<\
 What: x' = x(1 \[Minus] c \[Minus] x \[Minus] y), y' = y(\[Alpha]x \[Minus] \
@@ -75,11 +75,11 @@ the first run with AccuracyGoal 14 gave 1.8\[Times]10^-6 because y \
 coexistence and c = 0.9 predator loss, on either side of 0.8667. Within the \
 30-year window the baseline boar population falls to a minimum of 279 head at \
 13.2 years while the predator peaks at 50.5 leopards at 6.5 years.\
-\>", "Text",ExpressionUUID->"d9e5b289-76a0-4d53-93f0-5ad5a7b87c10"],
+\>", "Text",ExpressionUUID->"7ace7fa6-e042-4f13-af79-75dd2502fc1c"],
 
 Cell["\<\
 Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \"T06_M2.wl\"}]];\
-\>", "Input",ExpressionUUID->"3988933a-7d75-44b9-8aac-f066d4dc0bb3"],
+\>", "Input",ExpressionUUID->"ca31de3b-e381-4b87-8a8e-c32917e0e798"],
 
 Cell[BoxData[
  TemplateBox[{"\"Equilibria (symbolic): \"", 
@@ -98,71 +98,71 @@ Cell[BoxData[
                 RowBox[{"as", " ", "cs"}], "+", "ds"}], "as"]}]}], "}"}], ",", 
        RowBox[{"{", 
          RowBox[{"0", ",", "0"}], "}"}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"b7df1c04-c24a-4c4a-bd9c-\
-99c4247598f7"],
+  "RowDefault"]], "Print",ExpressionUUID->"de2d2835-8d05-4b9f-a81d-\
+6d5320c08953"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"coexistence point is an equilibrium\"", "\"  \"", 
    "\"{ds/as, 1 - cs - ds/as}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"da7d8484-d125-4e68-a39d-\
-f83c79069225"],
+  "RowDefault"]], "Print",ExpressionUUID->"89dc17df-238e-4f2d-93e3-\
+3657b9362d3e"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"trace at coexistence = -x*\"", "\"  \"", "\"-(ds/as)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"9c1d6ce8-8776-47c2-85b4-\
-706660bb9f6a"],
+  "RowDefault"]], "Print",ExpressionUUID->"068399d7-ea52-495e-9546-\
+a03e029c53eb"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"det at coexistence = alpha x* y*\"", "\"  \"", 
    "\"-((ds*(-as + as*cs + ds))/as)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f7644206-906d-4457-9882-\
-ec8277a3dc39"],
+  "RowDefault"]], "Print",ExpressionUUID->"80199f29-4910-436e-add1-\
+b2a2102e1a0a"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"coexistence stable whenever feasible\"", "\"  \"", 
    "\"for all alpha, delta > 0, c >= 0 with alpha(1-c) > delta\""},
-  "RowDefault"]], "Print",ExpressionUUID->"9b4f77f7-24d4-4f6b-bf1a-\
-b65611e5d4c1"],
+  "RowDefault"]], "Print",ExpressionUUID->"b504bb31-90e5-45c2-aa67-\
+b8cc808bbd50"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"Dulac B = 1/(xy): div(B f) = -1/y\"", "\"  \"", 
    "\"-ys^(-1)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"73d15a67-b967-4659-baf1-\
-a511ed288bd7"],
+  "RowDefault"]], "Print",ExpressionUUID->"bc5407ee-1d24-4dbc-bff4-\
+d456b8626c5c"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"invasion rate at (1-c, 0) = alpha(1-c) - delta\"", 
    "\"  \"", "\"as - as*cs - ds\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f0e499ff-88a5-4280-89b7-\
-0a8794e7a378"],
+  "RowDefault"]], "Print",ExpressionUUID->"6958d420-1306-4e67-b817-\
+7af772361f26"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"dimensional coexistence formula matches nondim (baseline)\"", "\"  \"", 
    "\"N* = 1333.33 boar, P* = 18.8889 leopards\""},
-  "RowDefault"]], "Print",ExpressionUUID->"fb2338da-c567-46d9-81d2-\
-25ddc71484ae"],
+  "RowDefault"]], "Print",ExpressionUUID->"9a6f57a1-fec7-4e5e-ad6f-\
+b5445ac604c2"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"dimensional invasion rate = r x nondim rate\"", "\"  \"", 
    "\"e a N_b - m = 0.85 /yr\""},
-  "RowDefault"]], "Print",ExpressionUUID->"7f325be5-5adb-4ee2-aecf-\
-a076c2db374a"],
+  "RowDefault"]], "Print",ExpressionUUID->"fc38e1b1-105f-4830-8eb4-\
+4524b02cdfce"],
 
 Cell[BoxData[
  TemplateBox[{"\"Baseline equilibria (c, alpha, delta) = \"", 
    RowBox[{"{", 
      RowBox[{"0.3`", ",", "2.9999999999999996`", ",", "0.4`"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"80b3f91c-0bf0-48a8-8686-\
-115b4adfb336"],
+  "RowDefault"]], "Print",ExpressionUUID->"6079ffe0-828f-426e-aba1-\
+21de370b667c"],
 
 Cell[BoxData[
  TemplateBox[{"\"  \"", 
@@ -171,8 +171,8 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"0.7`", ",", 
        RowBox[{"-", "0.4`"}]}], "}"}], "\"  -> \"", "\"saddle\""},
-  "RowDefault"]], "Print",ExpressionUUID->"20b271a5-830f-42d9-9b5a-\
-122b62a8707d"],
+  "RowDefault"]], "Print",ExpressionUUID->"668435ff-5d51-4161-b0a5-\
+d582311890fe"],
 
 Cell[BoxData[
  TemplateBox[{"\"  \"", 
@@ -181,8 +181,8 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"1.6999999999999997`", ",", 
        RowBox[{"-", "0.7`"}]}], "}"}], "\"  -> \"", "\"saddle\""},
-  "RowDefault"]], "Print",ExpressionUUID->"144168da-f6c4-4d9f-85a0-\
-be4f3272a35e"],
+  "RowDefault"]], "Print",ExpressionUUID->"f6f4f163-7e5a-4279-a502-\
+a127092d3997"],
 
 Cell[BoxData[
  TemplateBox[{"\"  \"", 
@@ -198,106 +198,106 @@ Cell[BoxData[
          RowBox[{"-", "0.06666666666666672`"}], "-", 
          RowBox[{"0.4714045207910317`", " ", "\[ImaginaryI]"}]}]}], "}"}], 
    "\"  -> \"", "\"stable focus\""},
-  "RowDefault"]], "Print",ExpressionUUID->"5d40cf83-6918-48e4-8a37-\
-a587cbbed898"],
+  "RowDefault"]], "Print",ExpressionUUID->"112f952f-f330-4486-8699-\
+22cd526e2094"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Coexistence: period 2pi/omega = \"", "13.328648814475097`", 
    "\" tau = \"", "26.657297628950193`", "\" yr; decay time 1/|sigma| = \"", 
    "14.999999999999988`", "\" tau = \"", "29.999999999999975`", "\" yr\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b43c9da9-a13f-4430-921c-\
-e1b4f74f924a"],
+  "RowDefault"]], "Print",ExpressionUUID->"e0306bca-a8b3-4ff0-85bb-\
+8222b049824c"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"positivity along baseline trajectory\"", "\"  \"", 
    "\"min x = 2.79e-2, min y = 6.e-2\""},
-  "RowDefault"]], "Print",ExpressionUUID->"41cad88e-bf73-4f7f-ad3b-\
-8a2b3c80eadd"],
+  "RowDefault"]], "Print",ExpressionUUID->"bfad81a3-0cc7-4798-a33d-\
+d7031b8f6804"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"boundedness x <= max(x0, 1 - c)\"", "\"  \"", 
    "\"max x = 0.7\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2464cb57-e65c-40a0-9068-\
-3ccb9fce7c8e"],
+  "RowDefault"]], "Print",ExpressionUUID->"e85c850c-1c91-463f-92a3-\
+eae748306da2"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"oscillation frequency from trajectory = Im(lambda)\"", 
    "\"  \"", "\"omega measured 0.471409 vs 0.471405 (15 maxima)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"bca6f253-bcb6-49e6-bcca-\
-57ac6472228a"],
+  "RowDefault"]], "Print",ExpressionUUID->"23aab780-bfbc-44d8-9f65-\
+b69ff46eb7d9"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"decay rate from trajectory = Re(lambda)\"", "\"  \"", 
    "\"sigma measured -0.0666745 vs -0.0666667\""},
-  "RowDefault"]], "Print",ExpressionUUID->"97e33723-5494-4765-be2e-\
-de7551057740"],
+  "RowDefault"]], "Print",ExpressionUUID->"65037a00-c983-4cce-b8c3-\
+68cae69b5192"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"long-run state = coexistence point\"", "\"  \"", 
    "\"|state(300) - eq| = 1.8e-9\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2f95390e-1a5a-4989-a528-\
-48c2f3724d2f"],
+  "RowDefault"]], "Print",ExpressionUUID->"ae59ebdb-ce46-4fff-8a71-\
+fabaec825754"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"P(0) = 0: y stays 0\"", "\"  \"", 
    "\"max |y| = 0 exactly\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f5eee754-7e35-4cf4-9fa5-\
-2ca4b2606830"],
+  "RowDefault"]], "Print",ExpressionUUID->"5a50b263-9a3a-4f9f-b8a3-\
+4cd3b69bfabb"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"P(0) = 0: x(tau) equals M1 solution\"", "\"  \"", 
    "\"max |x_M2 - x_M1| = 0\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b97b0987-41d2-4a34-85ea-\
-b7d8a8f522a7"],
+  "RowDefault"]], "Print",ExpressionUUID->"6fffce21-d538-41e3-84aa-\
+36bb455e9c0d"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"invasion rate measured vs alpha x_b - delta (29 values of c)\"", 
    "\"  \"", "\"max abs diff 2.85e-7 at c = 0.\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e5f6c3ec-d247-4034-b36a-\
-930c0e78d2d3"],
+  "RowDefault"]], "Print",ExpressionUUID->"d2abce0f-557f-41f9-bbfa-\
+00260a65376d"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Predator persistence threshold c = 1 - delta/alpha = \"", 
    "0.8666666666666667`", "\" (u = \"", "0.43333333333333335`", "\" /yr)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"6d8e7640-b2dc-4048-8da4-\
-309591f1d229"],
+  "RowDefault"]], "Print",ExpressionUUID->"2870ac4a-a7f7-4ac9-93eb-\
+16ab5e42b463"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"long-run state at c = 0.85\"", "\"  \"", 
    "\"state {0.13333333333333336, 0.016666666666666666} vs theory \
 {0.13333333333333336, 0.016666666666666663}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"07457a18-94d8-486e-b1d0-\
-e191d0d8eec6"],
+  "RowDefault"]], "Print",ExpressionUUID->"0dd749ad-84ad-4d65-9dc9-\
+1a24317dd3dd"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"long-run state at c = 0.9\"", "\"  \"", 
    "\"state {0.09999999999999995, 1.5466635242834625*^-23} vs theory \
 {0.09999999999999998, 0.}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"8f920e49-c838-413d-b02d-\
-262a201f7586"],
+  "RowDefault"]], "Print",ExpressionUUID->"f7ad91e3-7562-4e3a-afe0-\
+59a53a43bb7f"],
 
 Cell[BoxData[
  TemplateBox[{"\"T06: \"", "18", "\"/\"", "18", "\" checks pass.\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d102c93a-423a-4c42-8347-\
-78f903090494"],
+  "RowDefault"]], "Print",ExpressionUUID->"58d57280-08fe-4a2b-bb06-\
+ebec45028106"],
 
 Cell["\<\
 Dataset[AssociationThread[{\"check\", \"result\", \"detail\"}, #] & /@ \
 checksM2]\
-\>", "Input",ExpressionUUID->"b034e1f2-2ccc-47f9-9a96-cb6d08ec8346"],
+\>", "Input",ExpressionUUID->"5df3fa15-1f42-4785-a5dc-f174fffc1489"],
 
 Cell[BoxData[
  TagBox[
@@ -1350,10 +1350,10 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"cabd3e48-ea50-4513-8e83-\
-9e698989ce62"],
+  Selectable->False]], "Output",ExpressionUUID->"ee567634-0b5d-4803-ab89-\
+7ec3d00b3a50"],
 
-Cell["figPhaseM2", "Input",ExpressionUUID->"1d9ad290-f719-4bca-b314-013219a1cbc1"],
+Cell["figPhaseM2", "Input",ExpressionUUID->"e36642ca-41db-4812-a801-194df1ab1984"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -30337,8 +30337,7 @@ hO5nE4OTuG45wOKfEsOwfpO7FPMG/h9F67Fv
        FormBox["\"x = N/K (boar)\"", TraditionalForm], 
        FormBox["\"y = aP/r (predator)\"", TraditionalForm]}, PlotLabel -> 
      FormBox[
-       TemplateBox[{
-        "\"T06: M2 phase plane (c = \"", "0.3`", "\", \[Alpha] = \"", 
+       TemplateBox[{"\"M2 phase plane (c = \"", "0.3`", "\", \[Alpha] = \"", 
          TagBox[
           InterpretationBox[
            StyleBox["\"3.0\"", ShowStringCharacters -> False], 
@@ -30670,9 +30669,9 @@ hO5nE4OTuG45wOKfEsOwfpO7FPMG/h9F67Fv
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"3163aea5-573d-4cd0-9078-0343ef7b8ac3"],
+UID->"4a64ab6e-165c-4c46-b9f6-8efbd03de8d6"],
 
-Cell["figTsM2", "Input",ExpressionUUID->"60cb88d4-5cfd-4237-94a6-f38415f7475f"],
+Cell["figTsM2", "Input",ExpressionUUID->"548f60c2-38b5-4970-9662-8b573616f4e5"],
 
 Cell[BoxData[
  TagBox[GridBox[{
@@ -32223,8 +32222,8 @@ VBLa5FnJvztN+af6pVFzaTI6KdQNApxT0I7HStp2d1G23ZTdHKVIRY8EVA5+
               Part[#, 2]]}& )}},
        PlotInteractivity:>True,
        PlotLabel->FormBox[
-        "\"T06: M2 baseline in physical units (grey: 30-yr evaluation window)\
-\"", TraditionalForm],
+        "\"M2 baseline in physical units (grey: 30-yr evaluation window)\"", 
+         TraditionalForm],
        PlotRange->{{0., 119.99999755102041`}, {0., 7600.}},
        PlotRangeClipping->True,
        PlotRangePadding->{{
@@ -32744,8 +32743,8 @@ VBLa5FnJvztN+af6pVFzaTI6KdQNApxT0I7HStp2d1G23ZTdHKVIRY8EVA5+
                  Part[#, 1]], 
                 (Identity[#]& )[
                  Part[#, 2]]}& )}}, PlotLabel -> 
-          "T06: M2 baseline in physical units (grey: 30-yr evaluation \
-window)", PlotRange -> {{0., 119.99999755102041`}, {0., 7600.}}, 
+          "M2 baseline in physical units (grey: 30-yr evaluation window)", 
+          PlotRange -> {{0., 119.99999755102041`}, {0., 7600.}}, 
           PlotRangeClipping -> True, PlotRangePadding -> {{
              Scaled[0.02], 
              Scaled[0.02]}, {Automatic, Automatic}}, Prolog -> {
@@ -34132,9 +34131,9 @@ fqbg5Tp/y0lA4MJByeSXLxQeHUrPDzhE4H/ax7U6
    GridBoxAlignment->{"Columns" -> {{Left}}},
    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
    GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.5}}}],
-  "Column"]], "Output",ExpressionUUID->"89d668f4-90ae-441e-862b-950835551857"],
+  "Column"]], "Output",ExpressionUUID->"b3bd6342-8e20-4ae1-955f-1e6ba294c9b8"],
 
-Cell["figInvM2", "Input",ExpressionUUID->"420e3a68-7b56-40ae-a068-885507b35177"],
+Cell["figInvM2", "Input",ExpressionUUID->"da0b348f-b207-4814-a474-4cc016f15773"],
 
 Cell[BoxData[
  GraphicsBox[{
@@ -34591,8 +34590,7 @@ fIj+T3A+xL7PcD7EvC9o5n1BM+8rnA82DhhuMD4A71Xp9A==
          Part[#, 2]]}& )}},
   PlotInteractivity:>True,
   PlotLabel->FormBox[
-   "\"T06: predator invasion rate at the predator-free state\"", 
-    TraditionalForm],
+   "\"Predator invasion rate at the predator-free state\"", TraditionalForm],
   PlotRange->{{0, 1.4}, {-0.6, 2.6}},
   PlotRangeClipping->True,
   PlotRangePadding->{{
@@ -34600,10 +34598,10 @@ fIj+T3A+xL7PcD7EvC9o5n1BM+8rnA82DhhuMD4A71Xp9A==
      Scaled[0.02]}, {
      Scaled[0.05], 
      Scaled[0.05]}},
-  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"388f9eb3-b6a7-\
-40a6-90f0-02009762f8c2"],
+  Ticks->{Automatic, Automatic}]], "Output",ExpressionUUID->"aba9c399-c30a-\
+4919-8932-7676ce82afbd"],
 
-Cell["2. M3: saturating (Holling II) predation (T07)", "Section",ExpressionUUID->"6e02026a-98a2-4e8b-a143-39c6ffeebe4b"],
+Cell["2. M3: saturating (Holling II) predation (T07)", "Section",ExpressionUUID->"6b4e1fcf-a0b0-4116-a037-d653b25e0434"],
 
 Cell["\<\
 What: x' = x(1 \[Minus] c \[Minus] x) \[Minus] xy/(1 + qx), y' = \
@@ -34634,81 +34632,81 @@ attracting limit cycle, not a transient or solver artefact. Its period is \
 34.9 years, with N between 334 and 7010 head and P between 13 and 79 \
 leopards. h = 0 trajectories coincide with M2; dimensional versus \
 dimensionless difference 2.1\[Times]10^-12.\
-\>", "Text",ExpressionUUID->"9bda2087-c68f-47ce-8329-9e32552cd344"],
+\>", "Text",ExpressionUUID->"af2f7a53-fa02-4488-8926-24fc8023184d"],
 
 Cell["\<\
 Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \"T07_M3.wl\"}]];\
-\>", "Input",ExpressionUUID->"52cfe2a6-10ad-4325-83e6-12e7d37514e1"],
+\>", "Input",ExpressionUUID->"0ba10d76-b2e9-4118-b879-e278924f9634"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"coexistence point is an equilibrium\"", "\"  \"", 
    "\"x* = ds/(as - ds*qs), y* = (1 - c - x*)(1 + q x*)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"499ab726-740e-4e1f-a32a-\
-f850b12952b1"],
+  "RowDefault"]], "Print",ExpressionUUID->"2d7384ee-bd77-4085-9294-\
+8463658ed4fd"],
 
 Cell[BoxData[
  TemplateBox[{"\"PASS  \"", "\"J22 = 0 at coexistence\"", "\"  \"", "\"0\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d0ee2c81-b775-4a75-b3d5-\
-440c7a516c43"],
+  "RowDefault"]], "Print",ExpressionUUID->"b9e5a8ba-bd37-477d-bc08-\
+dced5010a750"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"trace at coexistence = x*[q(1-c) - 1 - 2q x*]/(1 + q x*)\"", "\"  \"", 
    "\"so trace = 0 <=> x* = x_p = (q(1-c)-1)/(2q)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"5a785204-234a-48a2-b985-\
-cf7df38177fb"],
+  "RowDefault"]], "Print",ExpressionUUID->"aff107e3-6ec0-466f-9e91-\
+972c4b4b5064"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"det > 0 whenever coexistence is feasible\"", "\"  \"", 
    "\"det = -((ds*(-as + as*cs + ds + ds*qs - cs*ds*qs))/as)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e5b5e487-f1af-4c44-b7b3-\
-190e81ca61c9"],
+  "RowDefault"]], "Print",ExpressionUUID->"6984c4a4-831e-40de-a5b7-\
+071bcdaa7105"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"Hopf point c_H = 1 - (1 + 2 q x*)/q makes trace vanish\"", 
    "\"  \"", "\"1 - qs^(-1) - (2*ds)/(as - ds*qs)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"688d9312-bca7-4f95-8c4a-\
-c906438ce623"],
+  "RowDefault"]], "Print",ExpressionUUID->"ad8de0ce-86df-48c6-a341-\
+58fe502a14b9"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"transversality d(trace)/dc = -q x*/(1 + q x*) != 0\"", 
    "\"  \"", "\"-((ds*qs)/as)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"cc3b638e-fd4c-431a-9dab-\
-1376aa9b3136"],
+  "RowDefault"]], "Print",ExpressionUUID->"598ec961-2016-4100-949a-\
+6681c7a7dc60"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"q = 0 reduces M3 to M2 (nondim)\"", "\"  \"", 
    "\"symbolic\""},
-  "RowDefault"]], "Print",ExpressionUUID->"3a39741d-f6ab-4577-a6c6-\
-b7e99d0af941"],
+  "RowDefault"]], "Print",ExpressionUUID->"e200f245-8a74-4414-b45c-\
+7e2eda69bc00"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"h = 0 reduces M3 to M2 (dimensional)\"", "\"  \"", 
    "\"symbolic\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d272e801-8138-4654-bfe1-\
-851f8098d834"],
+  "RowDefault"]], "Print",ExpressionUUID->"d328097b-a55e-4b29-a474-\
+d8c19689d9dc"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"feasibility e > m h  <=>  alpha > delta q\"", "\"  \"", 
    "\"alpha - delta q = a K (e - m h)/r\""},
-  "RowDefault"]], "Print",ExpressionUUID->"295d90e9-77ff-45d6-9dfb-\
-7a8ce04d4e97"],
+  "RowDefault"]], "Print",ExpressionUUID->"76ed4ee9-a3cf-473d-a842-\
+6164417ad916"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"dimensional coexistence formula matches nondim (baseline)\"", "\"  \"", 
    "\"N* = 2222.22 boar, P* = 26.5432 leopards\""},
-  "RowDefault"]], "Print",ExpressionUUID->"45f31944-9f41-4069-aa99-\
-5163899b2dcb"],
+  "RowDefault"]], "Print",ExpressionUUID->"c2966f5f-3fc8-4f3d-b03b-\
+832cdfe63b7d"],
 
 Cell[BoxData[
  TemplateBox[{"\"Baseline q, alpha, delta = \"", 
@@ -34716,8 +34714,8 @@ Cell[BoxData[
      RowBox[{"2.9999999999999996`", ",", "2.9999999999999996`", ",", "0.4`"}],
       "}"}], "\"; x* = \"", "0.2222222222222223`", "\"; Hopf point c_H = \"", 
    "0.2222222222222221`", "\" (u_H = \"", "0.11111111111111105`", "\" /yr)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1dcbeda5-163f-4ced-833d-\
-3d2f3f19dc62"],
+  "RowDefault"]], "Print",ExpressionUUID->"db1d5200-1c74-48a7-af66-\
+3d4afbb96f05"],
 
 Cell[BoxData[
  TemplateBox[{"\"c = \"", "0.3`", "\": (x*, y*) = \"", 
@@ -34732,8 +34730,8 @@ Cell[BoxData[
        RowBox[{
          RowBox[{"-", "0.015555555555555626`"}], "-", 
          RowBox[{"0.33826718930162986`", " ", "\[ImaginaryI]"}]}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"87836ce1-eadd-44de-98a6-\
-552b7dce219f"],
+  "RowDefault"]], "Print",ExpressionUUID->"6aaa496f-2887-4c64-8e79-\
+c9639c08cdec"],
 
 Cell[BoxData[
  TemplateBox[{"\"c = \"", "0.`", "\": (x*, y*) = \"", 
@@ -34746,8 +34744,8 @@ Cell[BoxData[
          RowBox[{"0.4297573245736381`", " ", "\[ImaginaryI]"}]}], ",", 
        RowBox[{"0.0444444444444443`", "\[VeryThinSpace]", "-", 
          RowBox[{"0.4297573245736381`", " ", "\[ImaginaryI]"}]}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"e60da891-3c54-4acc-88dc-\
-771080d220ae"],
+  "RowDefault"]], "Print",ExpressionUUID->"c73ecf1e-41a7-42fe-875d-\
+5a1b497fa76a"],
 
 Cell[BoxData[
  TemplateBox[{"\"c = \"", "0.2122222222222221`", "\": (x*, y*) = \"", 
@@ -34760,8 +34758,8 @@ Cell[BoxData[
          RowBox[{"0.36841462149775406`", " ", "\[ImaginaryI]"}]}], ",", 
        RowBox[{"0.001999999999999975`", "\[VeryThinSpace]", "-", 
          RowBox[{"0.36841462149775406`", " ", "\[ImaginaryI]"}]}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"c8055b53-7930-43da-b24f-\
-b028e890249b"],
+  "RowDefault"]], "Print",ExpressionUUID->"50492ad7-a601-48ac-b9f2-\
+13c14ca431b3"],
 
 Cell[BoxData[
  TemplateBox[{"\"c = \"", "0.2222222222222221`", "\": (x*, y*) = \"", 
@@ -34776,8 +34774,8 @@ Cell[BoxData[
        RowBox[{
          RowBox[{"-", "2.7755575615628914`*^-17"}], "-", 
          RowBox[{"0.36514837167011077`", " ", "\[ImaginaryI]"}]}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"fc09dcc3-a305-4aca-ac04-\
-98f418dc0421"],
+  "RowDefault"]], "Print",ExpressionUUID->"ceb315f1-f374-4968-8f20-\
+af16db4aeced"],
 
 Cell[BoxData[
  TemplateBox[{"\"c = \"", "0.2322222222222221`", "\": (x*, y*) = \"", 
@@ -34792,60 +34790,60 @@ Cell[BoxData[
        RowBox[{
          RowBox[{"-", "0.0020000000000000295`"}], "-", 
          RowBox[{"0.36184158596453975`", " ", "\[ImaginaryI]"}]}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"ef30eec7-d786-4248-a4b8-\
-c791d2b75d31"],
+  "RowDefault"]], "Print",ExpressionUUID->"0f9a406a-c6ea-4c19-9ed3-\
+401f4f765c35"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"Re(lambda) changes sign across c_H (c_H -/+ 0.01)\"", 
    "\"  \"", 
    "\"Re lambda =                    -17\\n{0.002, -2.77556 10   , -0.002}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"5c74bafa-b239-4e82-998a-\
-ebe4c3d17760"],
+  "RowDefault"]], "Print",ExpressionUUID->"8f234890-8adb-43eb-b7ea-\
+2ddf8d80a4a9"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"c = 0.3: decay time 1/|Re lambda| = \"", "64.285714285714`", 
    "\" tau = \"", "128.571428571428`", "\" yr; period 2pi/Im = \"", 
    "37.14924477394067`", "\" yr\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e6576ed5-22a1-4388-97c9-\
-82762a2861bb"],
+  "RowDefault"]], "Print",ExpressionUUID->"48ac5994-8407-4a1b-845b-\
+e54a9d5bc795"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"dimensional vs dimensionless M3 (0-60 yr, nondim units)\"",
     "\"  \"", "\"max diff 2.06e-12\""},
-  "RowDefault"]], "Print",ExpressionUUID->"c847d599-d267-4263-815d-\
-8cc81302ed24"],
+  "RowDefault"]], "Print",ExpressionUUID->"189cde1f-5fdb-48b9-8328-\
+adf73c8e725f"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"h = 0: M3 trajectory = M2 trajectory (dimensional, 0-60 yr)\"", 
    "\"  \"", "\"max diff (nondim units) 0\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d0056bb7-9a54-4d00-ac1c-\
-f1e0f7927ab1"],
+  "RowDefault"]], "Print",ExpressionUUID->"92995999-8421-4daf-8435-\
+d1a394d8e3e5"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"positivity (c = 0.3, tau <= 1500)\"", "\"  \"", 
    "\"min x = 1.01e-1, min y = 6.e-2\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f806b64b-6270-4681-a393-\
-1bea8f549d66"],
+  "RowDefault"]], "Print",ExpressionUUID->"83025785-3a8a-48c4-aee8-\
+889409c8a5bf"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"c = 0.3 frequency from trajectory = Im(lambda)\"", 
    "\"  \"", "\"omega 0.338269 vs 0.338267 (48 maxima)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4f1787cc-cc37-4eee-8d06-\
-fe4b34c03685"],
+  "RowDefault"]], "Print",ExpressionUUID->"3786da26-4bfc-4f13-8724-\
+eb5f772d592a"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"c = 0.3 decay rate from trajectory = Re(lambda)\"", 
    "\"  \"", "\"sigma -0.015563 vs -0.0155556\""},
-  "RowDefault"]], "Print",ExpressionUUID->"8ed28ca6-0af7-4d5b-9601-\
-ba90953a0092"],
+  "RowDefault"]], "Print",ExpressionUUID->"4b1dfed5-5a4c-4e1e-91a0-\
+88e3beb873cf"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -34861,21 +34859,21 @@ Cell[BoxData[
      RowBox[{
        RowBox[{"-", "347.2358072539061`"}], ",", "14.580779995056123`"}], 
      "}"}], "\" (boar, leopards)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"4f2cfd10-bfd4-43b4-bf4f-\
-3b56e85c5d03"],
+  "RowDefault"]], "Print",ExpressionUUID->"a246927f-3f50-4934-99a3-\
+7f0e1814a380"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"c = 0.3: max |x - x*| for tau in [15, 50] = \"", "0.1519840114965709`", 
    "\"; [500, 520] = \"", "0.00006385240676667903`", "\"; [1480, 1500] = \"", 
    "1.9693136010801027`*^-11"},
-  "RowDefault"]], "Print",ExpressionUUID->"e0b82e5c-20ed-4ef1-b75c-\
-ff6c4d5ece76"],
+  "RowDefault"]], "Print",ExpressionUUID->"4c579e9f-0f32-45b5-a614-\
+8a2924fc333c"],
 
 Cell[BoxData[
  TemplateBox[{"\"c = 0 cycle stats (tau in [2500, 3000]):\""},
-  "RowDefault"]], "Print",ExpressionUUID->"28da84eb-6173-46af-9fdb-\
-4cd495a64012"],
+  "RowDefault"]], "Print",ExpressionUUID->"592ae45d-6290-4bb6-b739-\
+46ea0d1ed76e"],
 
 Cell[BoxData[
  TemplateBox[{"\"  from inside : \"", 
@@ -34889,8 +34887,8 @@ Cell[BoxData[
        RowBox[{"\"yMax\"", "\[Rule]", "2.363576600050058`"}], ",", 
        RowBox[{"\"yMin\"", "\[Rule]", "0.4003327525426877`"}], ",", 
        RowBox[{"\"nCycles\"", "\[Rule]", "29"}]}], "\[RightAssociation]"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"464b5bfd-b160-4f4d-8c66-\
-a147c8bd32ae"],
+  "RowDefault"]], "Print",ExpressionUUID->"9e499544-7787-44ce-9f76-\
+8bcc2b934d48"],
 
 Cell[BoxData[
  TemplateBox[{"\"  from outside: \"", 
@@ -34904,8 +34902,8 @@ Cell[BoxData[
        RowBox[{"\"yMax\"", "\[Rule]", "2.3635766000381095`"}], ",", 
        RowBox[{"\"yMin\"", "\[Rule]", "0.40033275254163736`"}], ",", 
        RowBox[{"\"nCycles\"", "\[Rule]", "29"}]}], "\[RightAssociation]"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"22ed74c6-6218-47b2-acf0-\
-962c57522067"],
+  "RowDefault"]], "Print",ExpressionUUID->"07969088-80ce-424f-9be9-\
+02e642f945df"],
 
 Cell[BoxData[
  TemplateBox[{"\"  tight tol   : \"", 
@@ -34919,44 +34917,44 @@ Cell[BoxData[
        RowBox[{"\"yMax\"", "\[Rule]", "2.3635766000388654`"}], ",", 
        RowBox[{"\"yMin\"", "\[Rule]", "0.40033275254226136`"}], ",", 
        RowBox[{"\"nCycles\"", "\[Rule]", "29"}]}], "\[RightAssociation]"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"797ac5d8-a426-4f23-aad9-\
-e3b538e17522"],
+  "RowDefault"]], "Print",ExpressionUUID->"eee19de9-dfae-492d-a1dd-\
+4f41daa4b163"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"c = 0: inside and outside starts reach the same closed orbit\"", 
    "\"  \"", "\"max relative difference of period/extrema 8.96e-12\""},
-  "RowDefault"]], "Print",ExpressionUUID->"38896d4f-c768-42b1-bf76-\
-81ac4e35022e"],
+  "RowDefault"]], "Print",ExpressionUUID->"74d72537-3474-41b5-b841-\
+7bd4c62a6e91"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"c = 0: cycle unchanged under tighter tolerance\"", 
    "\"  \"", "\"max relative difference 2.22e-11\""},
-  "RowDefault"]], "Print",ExpressionUUID->"bb6e9e07-6102-4f8f-8e01-\
-95fa66dac46f"],
+  "RowDefault"]], "Print",ExpressionUUID->"85ab55e7-7087-4fc9-827c-\
+23d56a75580a"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"c = 0: cycle is periodic (spread of successive periods)\"",
     "\"  \"", "\"spread 1.99e-10 on period 17.4438\""},
-  "RowDefault"]], "Print",ExpressionUUID->"ad35cabd-227d-4113-bd5c-\
-9b39a39037fa"],
+  "RowDefault"]], "Print",ExpressionUUID->"17546f19-1669-4172-b20c-\
+cbd79cc1d635"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"c = 0: growth near equilibrium = Re(lambda) > 0\"", 
    "\"  \"", "\"sigma 0.044453 vs 0.0444444 (7 maxima)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"fbd675de-8235-4753-aa15-\
-74b00e8fa0af"],
+  "RowDefault"]], "Print",ExpressionUUID->"0709aba9-d3fc-4e57-a25a-\
+38b093ce7116"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"positivity (c = 0, tau <= 3000)\"", "\"  \"", 
    "\"min x = 2.88e-2, min y = 6.e-2\""},
-  "RowDefault"]], "Print",ExpressionUUID->"37005e95-1ccd-4750-9fd8-\
-1720c2ad806f"],
+  "RowDefault"]], "Print",ExpressionUUID->"6a037295-1a64-4ee4-9325-\
+62d019d55a66"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -34964,26 +34962,26 @@ Cell[BoxData[
    "\" yr; N in [\"", "333.6677825779751`", "\", \"", "7010.144832473296`", 
    "\"] boar; P in [\"", "13.344425084721246`", "\", \"", 
    "78.78588666793699`", "\"] leopards\""},
-  "RowDefault"]], "Print",ExpressionUUID->"8f8c91d2-4ea7-4e9a-b686-\
-0e6ab35d92ec"],
+  "RowDefault"]], "Print",ExpressionUUID->"3d271cb1-ae45-409e-80cc-\
+a5d2cbe788b0"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Linear period at the equilibrium 2pi/Im(lambda) = \"", 
    "14.620309993350618`", "\" tau (cycle period \"", "17.443788406331286`", 
    "\" tau)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"8251ea5a-caca-478b-82ab-\
-543ecd641830"],
+  "RowDefault"]], "Print",ExpressionUUID->"c6f9760a-90f6-4d08-b76d-\
+e90969653c1c"],
 
 Cell[BoxData[
  TemplateBox[{"\"T07: \"", "21", "\"/\"", "21", "\" checks pass.\""},
-  "RowDefault"]], "Print",ExpressionUUID->"926bc7f1-964c-4389-a797-\
-58540501dffc"],
+  "RowDefault"]], "Print",ExpressionUUID->"06e702d4-3253-4744-b199-\
+c10c8b0c12aa"],
 
 Cell["\<\
 Dataset[AssociationThread[{\"check\", \"result\", \"detail\"}, #] & /@ \
 checksM3]\
-\>", "Input",ExpressionUUID->"f5b125ca-1b7b-4fb4-92d1-c48afa11b402"],
+\>", "Input",ExpressionUUID->"75851d41-e93c-417f-8a3f-663d43c79a3a"],
 
 Cell[BoxData[
  TagBox[
@@ -36397,10 +36395,10 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"ac1ca20f-77f4-4aac-a598-\
-0f9a5666c40c"],
+  Selectable->False]], "Output",ExpressionUUID->"2d3a9cb8-606b-4745-8e5a-\
+8dd5ba2af3ef"],
 
-Cell["figPhaseB", "Input",ExpressionUUID->"2082c804-b3f1-4627-9232-406d0abc7f24"],
+Cell["figPhaseB", "Input",ExpressionUUID->"a404459a-c5b6-46f1-96f2-225ccc874854"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -70448,7 +70446,7 @@ dc7PFTZuk50j9Xxsng6qXSH1IoxyBxjh/wHeaaef
        FormBox["\"y = aP/r (predator)\"", TraditionalForm]}, PlotLabel -> 
      FormBox[
        TemplateBox[{
-        "\"T07: M3 phase plane, c = \"", "0.3`", 
+        "\"M3 phase plane, c = \"", "0.3`", 
          "\" (stable focus, \[Tau] \[Element] [0, 400])\""}, "RowDefault"], 
        TraditionalForm], ImageSize -> 520, Frame -> True, Axes -> False, 
      BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12}, GridLines -> 
@@ -70776,9 +70774,9 @@ dc7PFTZuk50j9Xxsng6qXSH1IoxyBxjh/wHeaaef
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"419585b0-fd39-483d-ab2b-720baf622b76"],
+UID->"1da06b75-3e44-42ea-b312-d74cf56d1d9c"],
 
-Cell["figPhase0", "Input",ExpressionUUID->"cd68b148-01a5-4315-89ca-07782ff8b245"],
+Cell["figPhase0", "Input",ExpressionUUID->"eaec5f59-c34e-4034-8911-21451672152b"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -91253,7 +91251,7 @@ Mt+Gg6R9x35otON/5eU/fA==
        FormBox["\"y = aP/r (predator)\"", TraditionalForm]}, PlotLabel -> 
      FormBox[
        TemplateBox[{
-        "\"T07: M3 phase plane, c = 0 (unstable focus \[RightArrow] limit \
+        "\"M3 phase plane, c = 0 (unstable focus \[RightArrow] limit \
 cycle)\""}, "RowDefault"], TraditionalForm], ImageSize -> 520, Frame -> True, 
      Axes -> False, BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12}, 
      GridLines -> Automatic, GridLinesStyle -> Directive[
@@ -91579,9 +91577,9 @@ cycle)\""}, "RowDefault"], TraditionalForm], ImageSize -> 520, Frame -> True,
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"43127122-6914-4533-bd1a-311962b3541a"],
+UID->"bab039fb-aabd-4060-9e1a-ad199d5daa7a"],
 
-Cell["figTs3", "Input",ExpressionUUID->"3ab0bef1-00e1-49c3-9485-4affb80fb9f9"],
+Cell["figTs3", "Input",ExpressionUUID->"9e709194-1ae6-4b6c-b8a7-c56eddaf2033"],
 
 Cell[BoxData[
  TagBox[GridBox[{
@@ -99043,7 +99041,7 @@ vfAOBwtts///gXwNM0fXhXw7HAC8xbLE
               Part[#, 2]]}& )}},
        PlotInteractivity:>True,
        PlotLabel->FormBox[
-        "\"T07: M3 in physical units, P0 = 2 (grey band: 30-yr evaluation \
+        "\"M3 in physical units, P0 = 2 (grey band: 30-yr evaluation \
 window)\"", TraditionalForm],
        PlotRange->{{0., 299.9999992481203}, {0., 10000.}},
        PlotRangeClipping->True,
@@ -101536,8 +101534,8 @@ vfAOBwtts///gXwNM0fXhXw7HAC8xbLE
                  Part[#, 1]], 
                 (Identity[#]& )[
                  Part[#, 2]]}& )}}, PlotLabel -> 
-          "T07: M3 in physical units, P0 = 2 (grey band: 30-yr evaluation \
-window)", PlotRange -> {{0., 299.9999992481203}, {0., 10000.}}, 
+          "M3 in physical units, P0 = 2 (grey band: 30-yr evaluation window)",
+           PlotRange -> {{0., 299.9999992481203}, {0., 10000.}}, 
           PlotRangeClipping -> True, PlotRangePadding -> {{
              Scaled[0.02], 
              Scaled[0.02]}, {Automatic, Automatic}}, Prolog -> {
@@ -107738,12 +107736,12 @@ dp2/
    GridBoxAlignment->{"Columns" -> {{Left}}},
    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
    GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.5}}}],
-  "Column"]], "Output",ExpressionUUID->"aba7c3e4-b953-4a3c-83b9-93d215368413"],
+  "Column"]], "Output",ExpressionUUID->"28b4a498-6ef8-4e74-8d2d-c135a4354a25"],
 
 Cell["\<\
 3. Parameter scans and bifurcations: control u, carrying capacity K, handling \
 time h (T08)\
-\>", "Section",ExpressionUUID->"c75274d6-939a-4628-ad32-bd0c765ca475"],
+\>", "Section",ExpressionUUID->"bb7d6dc2-dc77-40b9-88d6-2265b851de1f"],
 
 Cell["\<\
 What: (E1) the control rate is scanned over c = u/r \[Element] [0, 1.2] (121 \
@@ -107803,33 +107801,33 @@ u_H = 0.111, 0.241, 0.306 /yr at K = 10 000, 15 000, 20 000 (no Hopf for K = \
 \[Bullet] Decay time at baseline (u = 0.15 /yr): 128.6 years for M3 and 30.0 \
 years for M2, so with predators the 30-year window always shows a transient \
 (see T07).\
-\>", "Text",ExpressionUUID->"9805511d-7ce5-4524-93f5-ba6668333afa"],
+\>", "Text",ExpressionUUID->"a54069c3-0d0c-43bc-afaf-b9cb9f4cd753"],
 
 Cell["\<\
 Get[FileNameJoin[{$projectRoot, \"src\", \"experiments\", \"T08_scans.wl\"}]];\
-\>", "Input",ExpressionUUID->"821337db-8432-4ed7-9360-2d37a514fcc1"],
+\>", "Input",ExpressionUUID->"e89425e9-2b84-4bc0-aca5-7e3d665218ac"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"control scan: \"", "121", "\" values x 2 models, \"", "9.9`", "\" s\""},
-  "RowDefault"]], "Print",ExpressionUUID->"315000cc-83c5-4702-be8b-\
-b75b4f1dec3a"],
+  "RowDefault"]], "Print",ExpressionUUID->"f6173e4a-eae9-4aba-b30d-\
+764e7e2f3d97"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"M3 control scan: eigenvalue attractor = long-run integration\"", 
    "\"  \"", "\"117 points away from transitions, 0 mismatches\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1e612af1-53b6-4b6f-8ff6-\
-79f71b04225d"],
+  "RowDefault"]], "Print",ExpressionUUID->"e0934b3c-adc9-41cd-a356-\
+3326b4650b8d"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"M2 control scan: eigenvalue attractor = long-run integration (no \
 cycles)\"", "\"  \"", "\"0 mismatches; theory never predicts a cycle\""},
-  "RowDefault"]], "Print",ExpressionUUID->"32d5313b-1e67-48dd-b380-\
-9bbcdae2506c"],
+  "RowDefault"]], "Print",ExpressionUUID->"1b7ebe47-2548-4d97-aae3-\
+4f47f5ebab08"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -107853,54 +107851,54 @@ measured}: \"",
          RowBox[{
           "1.`", ",", "\"extinct\"", ",", "\"decaying\"", ",", "\"extinct\"", 
            ",", "\"decaying\""}], "}"}]}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"8d4e5111-bbef-49a8-8c92-\
-c673bafe62a5"],
+  "RowDefault"]], "Print",ExpressionUUID->"397c6243-646f-4057-850d-\
+1c72e8d17515"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"M3 stable coexistence: boar settles at x* = 0.2222 for every c in (c_H, \
 c_T3)\"", "\"  \"", "\"max |x(T) - x*| = 2.31e-8 over 55 values of c\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1b5b43e3-b91f-4577-a47c-\
-a642c520feb7"],
+  "RowDefault"]], "Print",ExpressionUUID->"3b4d7e29-4bba-451d-b110-\
+b40c794ed13d"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"Hopf point from Re(lambda) = 0 equals c_H = 2/9\"", 
    "\"  \"", "\"c_H = 0.222222222222, error -2.94e-16\""},
-  "RowDefault"]], "Print",ExpressionUUID->"d8b4be8b-d8b3-4002-8d70-\
-3bef8d501874"],
+  "RowDefault"]], "Print",ExpressionUUID->"2cb65af7-a7ae-4885-a15e-\
+4d820dce3a54"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"M3 transcritical (predator loss) at c_T3 = 1 - x* = 0.7778\"", "\"  \"",
     "\"c_T3 = 0.77777778\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2301fd39-0d28-400d-a11b-\
-110382ed0876"],
+  "RowDefault"]], "Print",ExpressionUUID->"6022d44e-594c-4bcc-ad67-\
+840b55fd00eb"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"M2 transcritical (predator loss) at c_T2 = 1 - delta/alpha = 0.8667\"", 
    "\"  \"", "\"c_T2 = 0.86666667\""},
-  "RowDefault"]], "Print",ExpressionUUID->"e574a463-b688-4f99-aefe-\
-eecb563d1449"],
+  "RowDefault"]], "Print",ExpressionUUID->"5327aaf5-3fbc-40aa-8a58-\
+cb15c8569f61"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"transversality at c_H: d(trace)/dc = -q x*/(1 + q x*) = -0.4\"", 
    "\"  \"", "\"numerical -0.4\""},
-  "RowDefault"]], "Print",ExpressionUUID->"3b9ef24e-5364-4a40-a0d5-\
-f8563765b7f0"],
+  "RowDefault"]], "Print",ExpressionUUID->"3edd6174-5c1a-4c05-b102-\
+f10963f3d6bd"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Hopf rows {c_H - c, c, class(inside start), amplitude inside, amplitude \
 outside, period}:\""},
-  "RowDefault"]], "Print",ExpressionUUID->"43b4f7ce-e7c0-4d97-8851-\
-8d3aa98c4dd5"],
+  "RowDefault"]], "Print",ExpressionUUID->"a4e06876-d292-4f79-b45d-\
+250e51d8105a"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -107909,8 +107907,8 @@ Cell[BoxData[
       "0.004`", ",", "0.2182222222222221`", ",", "\"cycle\"", ",", 
        "0.0844271416208878`", ",", "0.0844271617155283`", ",", 
        "17.209037975578212`"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"eddf6579-5f24-4f07-8fa5-\
-f36d51127a9a"],
+  "RowDefault"]], "Print",ExpressionUUID->"92f87a58-20bd-4134-9c02-\
+48df155c103d"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -107919,8 +107917,8 @@ Cell[BoxData[
       "0.008`", ",", "0.2142222222222221`", ",", "\"cycle\"", ",", 
        "0.11953883415805816`", ",", "0.11953883374723143`", ",", 
        "17.210953324039487`"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"292b1359-a86e-4de5-8be1-\
-253d1e74abd1"],
+  "RowDefault"]], "Print",ExpressionUUID->"f572750e-71eb-40c8-be57-\
+60fff8113442"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -107929,8 +107927,8 @@ Cell[BoxData[
       "0.016`", ",", "0.20622222222222208`", ",", "\"cycle\"", ",", 
        "0.16945045358748054`", ",", "0.16945046240479603`", ",", 
        "17.215051646029348`"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"716665dc-3926-44ef-9bfb-\
-4e67b4025747"],
+  "RowDefault"]], "Print",ExpressionUUID->"ab3c472e-9a5b-45df-8ee4-\
+c100a81c5e72"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -107939,8 +107937,8 @@ Cell[BoxData[
       "0.032`", ",", "0.1902222222222221`", ",", "\"cycle\"", ",", 
        "0.2407552618011881`", ",", "0.24075522918703723`", ",", 
        "17.22432238953577`"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"bb46d126-abb7-49f6-a5fd-\
-dd6c1337a11f"],
+  "RowDefault"]], "Print",ExpressionUUID->"91b3e2b1-920e-41d6-9b7d-\
+5a9de139acf4"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -107949,76 +107947,77 @@ Cell[BoxData[
       "0.064`", ",", "0.1582222222222221`", ",", "\"cycle\"", ",", 
        "0.34359770097850667`", ",", "0.34359773300017665`", ",", 
        "17.24717854477198`"}], "}"}]},
-  "RowDefault"]], "Print",ExpressionUUID->"9827a5f9-cf54-41f3-910c-\
-d6ad44f4387b"],
+  "RowDefault"]], "Print",ExpressionUUID->"aaa73fff-d4e5-44d6-b398-\
+f26ee4af6bcc"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"near c_H: starts inside and outside reach the same cycle\"", "\"  \"", 
    "\"max relative amplitude difference 2.38e-7\""},
-  "RowDefault"]], "Print",ExpressionUUID->"f972b106-04c9-40cd-9cc0-\
-d3d16ed7655d"],
+  "RowDefault"]], "Print",ExpressionUUID->"d22b97f6-a2b1-43f6-8bfe-\
+ba4058846d8e"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"supercritical Hopf: amplitude ~ (c_H - c)^(1/2)\"", 
    "\"  \"", 
    "\"log-log slope (3 smallest distances) = 0.5025; all 5 points: 0.506\""},
-  "RowDefault"]], "Print",ExpressionUUID->"ba0e4de4-2888-4db3-8cdc-\
-92d14811fdf0"],
+  "RowDefault"]], "Print",ExpressionUUID->"d13ddfc0-6e07-4c66-a3a1-\
+595c226aae86"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"cycle period -> 2 pi/omega_H = 17.207 tau (34.41 yr) as c -> c_H\"", 
    "\"  \"", "\"period at c_H - 0.004: 17.209 tau (34.42 yr) vs 17.207\""},
-  "RowDefault"]], "Print",ExpressionUUID->"59bc6a4d-2618-4bd9-8e92-\
-69f24d37288c"],
+  "RowDefault"]], "Print",ExpressionUUID->"c9996d3e-8384-4750-b2eb-\
+ab381d5d23f3"],
 
 Cell[BoxData[
- TemplateBox[{"\"K scan: \"", "69", "\" values, \"", "9.5`", "\" s\""},
-  "RowDefault"]], "Print",ExpressionUUID->"780c3ad7-2228-4a5b-9ce7-\
-003b3719c2db"],
+ TemplateBox[{
+  "\"K scan: \"", "69", "\" values, \"", "9.700000000000001`", "\" s\""},
+  "RowDefault"]], "Print",ExpressionUUID->"642240d0-775b-4294-ab14-\
+6f7ff94b75fd"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", "\"M3 K scan: eigenvalue attractor = long-run integration\"", 
    "\"  \"", "\"67 points away from K_H and K_T (2%), 0 mismatches\""},
-  "RowDefault"]], "Print",ExpressionUUID->"1e6d3d17-2e19-4ceb-86df-\
-4c54962b2ae5"],
+  "RowDefault"]], "Print",ExpressionUUID->"7c07eb49-a784-4706-abc7-\
+9c401d769d53"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"Hopf in K: Re(lambda) = 0 at K_H = (1 + 2ahN*)/(ah(1 - c)) = 11111\"", 
    "\"  \"", "\"K_H = 11111.11 boar (theory 11111.11)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"dcdf9cbc-a125-43bc-99fe-\
-2774d20f3922"],
+  "RowDefault"]], "Print",ExpressionUUID->"e7213a83-0549-4cc4-b657-\
+f278c7b586b0"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"M3 N* = m/(a(e - mh)) = 2222 boar for every K in the stable-coexistence \
 range\"", "\"  \"", "\"max |N(T) - N*| = 9.09e-13 boar\""},
-  "RowDefault"]], "Print",ExpressionUUID->"5baa476f-0701-4ab5-9183-\
-e4e34a92bf75"],
+  "RowDefault"]], "Print",ExpressionUUID->"81cf365d-c130-44cb-8e1f-\
+4e7764e58cf0"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"h = 0 (M2): no Hopf for any K (coexistence always stable)\"", "\"  \"", 
    "\"max Re(lambda) over feasible K = -0.03333 (per tau)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2770052c-5ae0-4c38-aaa6-\
-3d73156639b4"],
+  "RowDefault"]], "Print",ExpressionUUID->"b51d7ba8-594b-4c37-af45-\
+2360ba0b145e"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"c = 0: K_H = 7778 < 10000, consistent with the T07 limit cycle at c = 0\
 \"", "\"  \"", "\"K_H(c = 0) = 7777.78\""},
-  "RowDefault"]], "Print",ExpressionUUID->"ab67f247-a3b7-4ad5-965a-\
-6b6c44c492d4"],
+  "RowDefault"]], "Print",ExpressionUUID->"25a9c90c-6edb-47b3-82ce-\
+e9d36b831e84"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -108027,8 +108026,8 @@ Cell[BoxData[
    RowBox[{"{", 
      RowBox[{"7000.`", ",", "20000.`"}], "}"}], 
    "\" -> share of that range above K_H: \"", "\"0.684\""},
-  "RowDefault"]], "Print",ExpressionUUID->"ea330601-e9e4-4369-908e-\
-a6add2beb7cf"],
+  "RowDefault"]], "Print",ExpressionUUID->"688a2029-c6a8-48f5-b35b-\
+4924859af38c"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -108037,8 +108036,8 @@ Cell[BoxData[
 h_loss\"", "\"  \"", 
    "\"max f(h) = -0.2307 at h = 0.01914; max Re(lambda) = -0.004194; \
 coexistence lost at h = 0.040476\""},
-  "RowDefault"]], "Print",ExpressionUUID->"bc792d80-7f30-4128-9361-\
-b4d0ca1bfdc0"],
+  "RowDefault"]], "Print",ExpressionUUID->"07980236-5840-4156-88cb-\
+89801b6fcb5b"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -108046,8 +108045,8 @@ Cell[BoxData[
    "\"{{0., coex-stable, converged}, {0.01, coex-stable, converged}, {0.02, \
 coex-stable, converged}, {0.03, coex-stable, converged}, {0.039, coex-stable, \
 converged}}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"3c74bb87-f573-42d4-bb4d-\
-608a3cef0ae8"],
+  "RowDefault"]], "Print",ExpressionUUID->"7c73ba00-54f4-4a74-86c2-\
+3f908cf6e368"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -108055,16 +108054,16 @@ Cell[BoxData[
    "\"(u, K) map: eigenvalue regions match the analytic Hopf and \
 transcritical curves\"", "\"  \"", 
    "\"10101 grid points, 0 disagreements away from the curves\""},
-  "RowDefault"]], "Print",ExpressionUUID->"8c524252-360f-460b-a3ee-\
-7e9cbd262138"],
+  "RowDefault"]], "Print",ExpressionUUID->"5c108715-860f-483f-bd5e-\
+93fd5fb47c35"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"PASS  \"", 
    "\"(h, K) map at c = 0.3: eigenvalue regions match the analytic curves\"", 
    "\"  \"", "\"8827 grid points, 0 disagreements away from the curves\""},
-  "RowDefault"]], "Print",ExpressionUUID->"80bec0aa-aa21-464f-8290-\
-82bc34d93b90"],
+  "RowDefault"]], "Print",ExpressionUUID->"613af3f9-81f1-450f-aa65-\
+f00cedc61f99"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -108073,26 +108072,26 @@ Cell[BoxData[
 converged}, {{0.2, 15000.}, cycle, cycle}, {{0.3, 15000.}, coex-stable, \
 converged}, {{0.15, 5000.}, coex-stable, converged}, {{0.45, 10000.}, \
 predator-free, converged}}\""},
-  "RowDefault"]], "Print",ExpressionUUID->"b7f7592c-c0ce-449b-9367-\
-5fa0994405fc"],
+  "RowDefault"]], "Print",ExpressionUUID->"679f7025-714b-4f96-ab63-\
+d6af616c4c61"],
 
 Cell[BoxData[
  TemplateBox[{
   "\"Hopf control rate u_H(K): K = 7000 -> \"", "\"-0.0556\"", 
    "\", 10000 -> \"", "\"0.111\"", "\", 15000 -> \"", "\"0.241\"", 
    "\", 20000 -> \"", "\"0.306\"", "\" /yr (cycle when u < u_H)\""},
-  "RowDefault"]], "Print",ExpressionUUID->"2ae6edf9-a29e-48d5-b85c-\
-d621b985346d"],
+  "RowDefault"]], "Print",ExpressionUUID->"36c4d773-bafc-4a07-b8f0-\
+5cbde1245da5"],
 
 Cell[BoxData[
  TemplateBox[{"\"T08: \"", "20", "\"/\"", "20", "\" checks pass.\""},
-  "RowDefault"]], "Print",ExpressionUUID->"0b0f078d-3243-4a80-84f3-\
-4dfcbc1000ad"],
+  "RowDefault"]], "Print",ExpressionUUID->"c6f549fa-eeb8-4c76-bc9e-\
+b25ed7b2f18e"],
 
 Cell["\<\
 Dataset[AssociationThread[{\"check\", \"result\", \"detail\"}, #] & /@ \
 checksT08]\
-\>", "Input",ExpressionUUID->"80a040c6-8d3e-4503-b271-ac6bc5a309c3"],
+\>", "Input",ExpressionUUID->"b6084bea-3adb-4e6e-8e18-a56d45919b92"],
 
 Cell[BoxData[
  TagBox[
@@ -109273,10 +109272,10 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Dataset`InterpretDataset[1],
   Editable->False,
   SelectWithContents->True,
-  Selectable->False]], "Output",ExpressionUUID->"52aac966-11f7-46e3-907f-\
-795035387d37"],
+  Selectable->False]], "Output",ExpressionUUID->"4b116b08-5028-4a34-9f4d-\
+3fef24f684fa"],
 
-Cell["figControl", "Input",ExpressionUUID->"7ad534fc-4297-4023-b0f3-32e649a4781e"],
+Cell["figControl", "Input",ExpressionUUID->"ba13f4c2-61b7-4def-99c1-b0c1d8e93003"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -110201,10 +110200,9 @@ equilibrium; for M2/M3 a saddle\\nleft of the coloured dot)\"", 9,
          0.42, BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12}, 
          PlotLabel -> FormBox[
            StyleBox[
-           "\"T08 \[CenterDot] E1 control scan: long-run state of M1, M2, M3 \
-against the control rate u\"", 13, StripOnInput -> False], TraditionalForm], 
-         DisplayFunction -> Identity, DisplayFunction -> Identity, 
-         PlotInteractivity :> True, 
+           "\"Control scan: long-run state of M1, M2, M3 against the control \
+rate u\"", 13, StripOnInput -> False], TraditionalForm], DisplayFunction -> 
+         Identity, DisplayFunction -> Identity, PlotInteractivity :> True, 
          DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
          Identity, PlotInteractivity :> True, 
          DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 
@@ -112219,9 +112217,9 @@ m3AfbOD7Q8eTM/s2IU875Bc/H9w5ycb9sMNmmg+b/A8t8L9g
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "Below"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"610d28d9-43e4-42b5-9aac-4d55fc4379e9"],
+UID->"e3d93f8d-bead-45b6-98eb-5ea380170365"],
 
-Cell["figHopf", "Input",ExpressionUUID->"f5c8d7ae-c814-4098-ac13-ee8862cfeac9"],
+Cell["figHopf", "Input",ExpressionUUID->"b3435671-9a9d-4d47-ad8a-c0745b7c5fc0"],
 
 Cell[BoxData[
  GraphicsBox[{{{}, 
@@ -112642,9 +112640,7 @@ f6MGRcZ7bajwwaBgqPLq7XoN+g8ASHJD
   PlotInteractivity:>True,
   PlotLabel->FormBox[
     StyleBox[
-     TemplateBox[{
-      "\"T08 \[CenterDot] M3 near the Hopf point: amplitude \[Proportional] \
-\"", 
+     TemplateBox[{"\"M3 near the Hopf point: amplitude \[Proportional] \"", 
        TemplateBox[{
          TemplateBox[{"\"(\"", 
            SubscriptBox["\"c\"", "\"H\""], "\" \[Minus] c)\""}, "RowDefault"],
@@ -112664,9 +112660,9 @@ f6MGRcZ7bajwwaBgqPLq7XoN+g8ASHJD
      15.954589770191003`, RotateLabel -> 0], 
     Charting`ScaledTicks[{Log, Exp}, {Log, Exp}, "Nice", WorkingPrecision -> 
      15.954589770191003`, RotateLabel -> 0]}]], "Output",ExpressionUUID->\
-"97848363-41e6-4369-8e1a-1cdf0d9eb47f"],
+"38041fce-3b05-4240-a355-790b53054fa6"],
 
-Cell["figK", "Input",ExpressionUUID->"030780bc-2649-4214-9984-e0352b8ebcb3"],
+Cell["figK", "Input",ExpressionUUID->"92568b9a-1177-4d94-b677-569386b0ef2b"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -113645,10 +113641,10 @@ yEn+dG3YcQBD9MSC
          0.4, BaseStyle -> {FontFamily -> "Helvetica", FontSize -> 12}, 
          PlotLabel -> FormBox[
            StyleBox[
-           "\"T08 \[CenterDot] E3 enrichment scan (u = 0.15 /yr): Hopf \
-bifurcation in K with saturating predation\"", 13, StripOnInput -> False], 
-           TraditionalForm], DisplayFunction -> Identity, DisplayFunction -> 
-         Identity, PlotInteractivity :> True, 
+           "\"Enrichment scan (u = 0.15 /yr): Hopf bifurcation in K with \
+saturating predation\"", 13, StripOnInput -> False], TraditionalForm], 
+         DisplayFunction -> Identity, DisplayFunction -> Identity, 
+         PlotInteractivity :> True, 
          DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
          Identity, PlotInteractivity :> True, 
          DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 
@@ -114436,9 +114432,9 @@ NK/2Q8Hur9b6H/bUb50=
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "Below"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"01dca513-7e83-4f83-97ab-51d2e5b629d3"],
+UID->"405357b3-dabf-40c1-a198-1dffcff6f3db"],
 
-Cell["figMaps", "Input",ExpressionUUID->"09fd29ce-5b45-4ad4-9cee-4c9999a73ba5"],
+Cell["figMaps", "Input",ExpressionUUID->"3f940866-28b0-48f6-b352-496793ed3416"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -116080,9 +116076,9 @@ pqStZfBAt3hB0sjkCN7cfcf0QCQP+pf7XBlfMYr/A0TLJ6I=
      Method -> {"IgnoreImageSizeAutomaticLimit" -> True}, ImageSize -> 860], {
     
      StyleBox[
-     "\"T08 \[CenterDot] two-parameter stability maps (colour: eigenvalues on \
-a grid; lines: analytic curves)\"", 13, FontFamily -> "Helvetica", 
-      StripOnInput -> False]}, {Top}], 
+     "\"Two-parameter stability maps (colour: eigenvalues on a grid; lines: \
+analytic curves)\"", 13, FontFamily -> "Helvetica", StripOnInput -> False]}, {
+    Top}], 
    TemplateBox[{
      TemplateBox[{
       "\"stable coexistence\"", "\"limit cycle\"", 
@@ -116349,12 +116345,12 @@ a grid; lines: analytic curves)\"", 13, FontFamily -> "Helvetica",
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "Below"}], "]"}]}], "]"}]& )]], "Output",ExpressionU\
-UID->"a4e39df2-882d-4a60-a876-422087bb3c3a"]
+UID->"5ebb29dd-9d41-4a4c-bb3f-7e5bf8ec272a"]
 },
 WindowSize->{1100, 900},
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
-ExpressionUUID->"4d96aa4d-f522-44c3-9971-abe0d088f40c"
+ExpressionUUID->"22bb4a98-a860-43e3-b35f-de79af4cf7f0"
 ]
 (* End of Notebook Content *)
 
@@ -116367,141 +116363,141 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[554, 20, 163, 3, 70, "Title",ExpressionUUID->"0f3a8902-3e54-4ea6-a412-35085f46bb64"],
-Cell[720, 25, 755, 10, 70, "Text",ExpressionUUID->"4e576d92-c375-40b8-a11e-d997c31e2edb"],
-Cell[1478, 37, 82, 0, 70, "Section",ExpressionUUID->"2828a58a-2d72-47dd-a26e-3c1cb29f023d"],
-Cell[1563, 39, 220, 4, 70, "Input",ExpressionUUID->"dd4eea2b-e037-47e2-a6df-3e454f373b93"],
-Cell[1786, 45, 191, 4, 70, "Output",ExpressionUUID->"4f5fc1e8-117d-43d8-8f1b-cc84703be70f"],
-Cell[1980, 51, 103, 0, 70, "Section",ExpressionUUID->"10b350af-34fb-4f98-a96f-bb199c4239e1"],
-Cell[2086, 53, 1766, 24, 70, "Text",ExpressionUUID->"d9e5b289-76a0-4d53-93f0-5ad5a7b87c10"],
-Cell[3855, 79, 155, 2, 70, "Input",ExpressionUUID->"3988933a-7d75-44b9-8aac-f066d4dc0bb3"],
-Cell[4013, 83, 625, 18, 70, "Print",ExpressionUUID->"b7df1c04-c24a-4c4a-bd9c-99c4247598f7"],
-Cell[4641, 103, 217, 5, 70, "Print",ExpressionUUID->"da7d8484-d125-4e68-a39d-f83c79069225"],
-Cell[4861, 110, 189, 4, 70, "Print",ExpressionUUID->"9c1d6ce8-8776-47c2-85b4-706660bb9f6a"],
-Cell[5053, 116, 220, 5, 70, "Print",ExpressionUUID->"f7644206-906d-4457-9882-ec8277a3dc39"],
-Cell[5276, 123, 251, 5, 70, "Print",ExpressionUUID->"9b4f77f7-24d4-4f6b-bf1a-b65611e5d4c1"],
-Cell[5530, 130, 200, 5, 70, "Print",ExpressionUUID->"73d15a67-b967-4659-baf1-a511ed288bd7"],
-Cell[5733, 137, 220, 5, 70, "Print",ExpressionUUID->"f0e499ff-88a5-4280-89b7-0a8794e7a378"],
-Cell[5956, 144, 260, 6, 70, "Print",ExpressionUUID->"fb2338da-c567-46d9-81d2-25ddc71484ae"],
-Cell[6219, 152, 224, 5, 70, "Print",ExpressionUUID->"7f325be5-5adb-4ee2-aecf-a076c2db374a"],
-Cell[6446, 159, 249, 5, 70, "Print",ExpressionUUID->"80b3f91c-0bf0-48a8-8686-115b4adfb336"],
-Cell[6698, 166, 314, 8, 70, "Print",ExpressionUUID->"20b271a5-830f-42d9-9b5a-122b62a8707d"],
-Cell[7015, 176, 330, 8, 70, "Print",ExpressionUUID->"144168da-f6c4-4d9f-85a0-be4f3272a35e"],
-Cell[7348, 186, 596, 15, 70, "Print",ExpressionUUID->"5d40cf83-6918-48e4-8a37-a587cbbed898"],
-Cell[7947, 203, 332, 6, 70, "Print",ExpressionUUID->"b43c9da9-a13f-4430-921c-e1b4f74f924a"],
-Cell[8282, 211, 225, 5, 70, "Print",ExpressionUUID->"41cad88e-bf73-4f7f-ad3b-8a2b3c80eadd"],
-Cell[8510, 218, 201, 5, 70, "Print",ExpressionUUID->"2464cb57-e65c-40a0-9068-3ccb9fce7c8e"],
-Cell[8714, 225, 256, 5, 70, "Print",ExpressionUUID->"bca6f253-bcb6-49e6-bcca-57ac6472228a"],
-Cell[8973, 232, 237, 5, 70, "Print",ExpressionUUID->"97e33723-5494-4765-be2e-de7551057740"],
-Cell[9213, 239, 219, 5, 70, "Print",ExpressionUUID->"2f95390e-1a5a-4989-a528-48c2f3724d2f"],
-Cell[9435, 246, 197, 5, 70, "Print",ExpressionUUID->"f5eee754-7e35-4cf4-9fa5-2ca4b2606830"],
-Cell[9635, 253, 215, 5, 70, "Print",ExpressionUUID->"b97b0987-41d2-4a34-85ea-b7d8a8f522a7"],
-Cell[9853, 260, 253, 6, 70, "Print",ExpressionUUID->"e5f6c3ec-d247-4034-b36a-930c0e78d2d3"],
-Cell[10109, 268, 254, 5, 70, "Print",ExpressionUUID->"6d8e7640-b2dc-4048-8da4-309591f1d229"],
-Cell[10366, 275, 290, 6, 70, "Print",ExpressionUUID->"07457a18-94d8-486e-b1d0-e191d0d8eec6"],
-Cell[10659, 283, 274, 6, 70, "Print",ExpressionUUID->"8f920e49-c838-413d-b02d-262a201f7586"],
-Cell[10936, 291, 167, 3, 70, "Print",ExpressionUUID->"d102c93a-423a-4c42-8347-78f903090494"],
-Cell[11106, 296, 162, 3, 70, "Input",ExpressionUUID->"b034e1f2-2ccc-47f9-9a96-cb6d08ec8346"],
-Cell[11271, 301, 55911, 1052, 70, "Output",ExpressionUUID->"cabd3e48-ea50-4513-8e83-9e698989ce62"],
-Cell[67185, 1355, 82, 0, 70, "Input",ExpressionUUID->"1d9ad290-f719-4bca-b314-013219a1cbc1"],
-Cell[67270, 1357, 1757458, 29315, 70, "Output",ExpressionUUID->"3163aea5-573d-4cd0-9078-0343ef7b8ac3"],
-Cell[1824731, 30674, 79, 0, 70, "Input",ExpressionUUID->"60cb88d4-5cfd-4237-94a6-f38415f7475f"],
-Cell[1824813, 30676, 201287, 3458, 70, "Output",ExpressionUUID->"89d668f4-90ae-441e-862b-950835551857"],
-Cell[2026103, 34136, 80, 0, 70, "Input",ExpressionUUID->"420e3a68-7b56-40ae-a068-885507b35177"],
-Cell[2026186, 34138, 21693, 465, 70, "Output",ExpressionUUID->"388f9eb3-b6a7-40a6-90f0-02009762f8c2"],
-Cell[2047882, 34605, 120, 0, 70, "Section",ExpressionUUID->"6e02026a-98a2-4e8b-a143-39c6ffeebe4b"],
-Cell[2048005, 34607, 2097, 29, 70, "Text",ExpressionUUID->"9bda2087-c68f-47ce-8329-9e32552cd344"],
-Cell[2050105, 34638, 155, 2, 70, "Input",ExpressionUUID->"52cfe2a6-10ad-4325-83e6-12e7d37514e1"],
-Cell[2050263, 34642, 243, 5, 70, "Print",ExpressionUUID->"499ab726-740e-4e1f-a32a-f850b12952b1"],
-Cell[2050509, 34649, 175, 3, 70, "Print",ExpressionUUID->"d0ee2c81-b775-4a75-b3d5-440c7a516c43"],
-Cell[2050687, 34654, 262, 6, 70, "Print",ExpressionUUID->"5a785204-234a-48a2-b985-cf7df38177fb"],
-Cell[2050952, 34662, 253, 5, 70, "Print",ExpressionUUID->"e5b5e487-f1af-4c44-b7b3-190e81ca61c9"],
-Cell[2051208, 34669, 246, 5, 70, "Print",ExpressionUUID->"688d9312-bca7-4f95-8c4a-c906438ce623"],
-Cell[2051457, 34676, 222, 5, 70, "Print",ExpressionUUID->"cc3b638e-fd4c-431a-9dab-1376aa9b3136"],
-Cell[2051682, 34683, 198, 5, 70, "Print",ExpressionUUID->"3a39741d-f6ab-4577-a6c6-b7e99d0af941"],
-Cell[2051883, 34690, 203, 5, 70, "Print",ExpressionUUID->"d272e801-8138-4654-bfe1-851f8098d834"],
-Cell[2052089, 34697, 233, 5, 70, "Print",ExpressionUUID->"295d90e9-77ff-45d6-9dfb-7a8ce04d4e97"],
-Cell[2052325, 34704, 260, 6, 70, "Print",ExpressionUUID->"45f31944-9f41-4069-aa99-5163899b2dcb"],
-Cell[2052588, 34712, 402, 7, 70, "Print",ExpressionUUID->"1dcbeda5-163f-4ced-833d-3d2f3f19dc62"],
-Cell[2052993, 34721, 632, 14, 70, "Print",ExpressionUUID->"87836ce1-eadd-44de-98a6-552b7dce219f"],
-Cell[2053628, 34737, 615, 12, 70, "Print",ExpressionUUID->"e60da891-3c54-4acc-88dc-771080d220ae"],
-Cell[2054246, 34751, 638, 12, 70, "Print",ExpressionUUID->"c8055b53-7930-43da-b24f-b028e890249b"],
-Cell[2054887, 34765, 653, 14, 70, "Print",ExpressionUUID->"fc09dcc3-a305-4aca-ac04-98f418dc0421"],
-Cell[2055543, 34781, 650, 14, 70, "Print",ExpressionUUID->"ef30eec7-d786-4248-a4b8-c791d2b75d31"],
-Cell[2056196, 34797, 280, 6, 70, "Print",ExpressionUUID->"5c74bafa-b239-4e82-998a-ebe4c3d17760"],
-Cell[2056479, 34805, 285, 6, 70, "Print",ExpressionUUID->"e6576ed5-22a1-4388-97c9-82762a2861bb"],
-Cell[2056767, 34813, 231, 5, 70, "Print",ExpressionUUID->"c847d599-d267-4263-815d-8cc81302ed24"],
-Cell[2057001, 34820, 247, 6, 70, "Print",ExpressionUUID->"d0056bb7-9a54-4d00-ac1c-f1e0f7927ab1"],
-Cell[2057251, 34828, 222, 5, 70, "Print",ExpressionUUID->"f806b64b-6270-4681-a393-1bea8f549d66"],
-Cell[2057476, 34835, 243, 5, 70, "Print",ExpressionUUID->"4f1787cc-cc37-4eee-8d06-fe4b34c03685"],
-Cell[2057722, 34842, 235, 5, 70, "Print",ExpressionUUID->"8ed28ca6-0af7-4d5b-9601-ba90953a0092"],
-Cell[2057960, 34849, 594, 15, 70, "Print",ExpressionUUID->"4f2cfd10-bfd4-43b4-bf4f-3b56e85c5d03"],
-Cell[2058557, 34866, 301, 6, 70, "Print",ExpressionUUID->"e0b82e5c-20ed-4ef1-b75c-ff6c4d5ece76"],
-Cell[2058861, 34874, 160, 3, 70, "Print",ExpressionUUID->"28da84eb-6173-46af-9fdb-4cd495a64012"],
-Cell[2059024, 34879, 699, 13, 70, "Print",ExpressionUUID->"464b5bfd-b160-4f4d-8c66-a147c8bd32ae"],
-Cell[2059726, 34894, 700, 13, 70, "Print",ExpressionUUID->"22ed74c6-6218-47b2-acf0-962c57522067"],
-Cell[2060429, 34909, 699, 13, 70, "Print",ExpressionUUID->"797ac5d8-a426-4f23-aad9-e3b538e17522"],
-Cell[2061131, 34924, 273, 6, 70, "Print",ExpressionUUID->"38896d4f-c768-42b1-bf76-81ac4e35022e"],
-Cell[2061407, 34932, 237, 5, 70, "Print",ExpressionUUID->"bb6e9e07-6102-4f8f-8e01-95fa66dac46f"],
-Cell[2061647, 34939, 247, 5, 70, "Print",ExpressionUUID->"ad35cabd-227d-4113-bd5c-9b39a39037fa"],
-Cell[2061897, 34946, 244, 5, 70, "Print",ExpressionUUID->"fbd675de-8235-4753-aa15-74b00e8fa0af"],
-Cell[2062144, 34953, 220, 5, 70, "Print",ExpressionUUID->"37005e95-1ccd-4750-9fd8-1720c2ad806f"],
-Cell[2062367, 34960, 363, 7, 70, "Print",ExpressionUUID->"8f8c91d2-4ea7-4e9a-b686-0e6ab35d92ec"],
-Cell[2062733, 34969, 267, 6, 70, "Print",ExpressionUUID->"8251ea5a-caca-478b-82ab-543ecd641830"],
-Cell[2063003, 34977, 167, 3, 70, "Print",ExpressionUUID->"926bc7f1-964c-4389-a797-58540501dffc"],
-Cell[2063173, 34982, 162, 3, 70, "Input",ExpressionUUID->"f5b125ca-1b7b-4fb4-92d1-c48afa11b402"],
-Cell[2063338, 34987, 75113, 1413, 70, "Output",ExpressionUUID->"ac1ca20f-77f4-4aac-a598-0f9a5666c40c"],
-Cell[2138454, 36402, 81, 0, 70, "Input",ExpressionUUID->"2082c804-b3f1-4627-9232-406d0abc7f24"],
-Cell[2138538, 36404, 2065423, 34374, 70, "Output",ExpressionUUID->"419585b0-fd39-483d-ab2b-720baf622b76"],
-Cell[4203964, 70780, 81, 0, 70, "Input",ExpressionUUID->"cd68b148-01a5-4315-89ca-07782ff8b245"],
-Cell[4204048, 70782, 1236561, 20799, 70, "Output",ExpressionUUID->"43127122-6914-4533-bd1a-311962b3541a"],
-Cell[5440612, 91583, 78, 0, 70, "Input",ExpressionUUID->"3ab0bef1-00e1-49c3-9485-4affb80fb9f9"],
-Cell[5440693, 91585, 974960, 16155, 70, "Output",ExpressionUUID->"aba7c3e4-b953-4a3c-83b9-93d215368413"],
-Cell[6415656, 107742, 174, 3, 70, "Section",ExpressionUUID->"c75274d6-939a-4628-ad32-bd0c765ca475"],
-Cell[6415833, 107747, 4107, 58, 70, "Text",ExpressionUUID->"9805511d-7ce5-4524-93f5-ba6668333afa"],
-Cell[6419943, 107807, 158, 2, 70, "Input",ExpressionUUID->"821337db-8432-4ed7-9360-2d37a514fcc1"],
-Cell[6420104, 107811, 190, 4, 70, "Print",ExpressionUUID->"315000cc-83c5-4702-be8b-b75b4f1dec3a"],
-Cell[6420297, 107817, 269, 6, 70, "Print",ExpressionUUID->"1e612af1-53b6-4b6f-8ff6-79f71b04225d"],
-Cell[6420569, 107825, 276, 6, 70, "Print",ExpressionUUID->"32d5313b-1e67-48dd-b380-9bbcdae2506c"],
-Cell[6420848, 107833, 933, 23, 70, "Print",ExpressionUUID->"8d4e5111-bbef-49a8-8c92-c673bafe62a5"],
-Cell[6421784, 107858, 283, 6, 70, "Print",ExpressionUUID->"1b5b43e3-b91f-4577-a47c-a642c520feb7"],
-Cell[6422070, 107866, 243, 5, 70, "Print",ExpressionUUID->"d8b4be8b-d8b3-4002-8d70-3bef8d501874"],
-Cell[6422316, 107873, 238, 6, 70, "Print",ExpressionUUID->"2301fd39-0d28-400d-a11b-110382ed0876"],
-Cell[6422557, 107881, 247, 6, 70, "Print",ExpressionUUID->"e574a463-b688-4f99-aefe-eecb563d1449"],
-Cell[6422807, 107889, 237, 6, 70, "Print",ExpressionUUID->"3b9ef24e-5364-4a40-a0d5-f8563765b7f0"],
-Cell[6423047, 107897, 214, 5, 70, "Print",ExpressionUUID->"43b4f7ce-e7c0-4d97-8851-8d3aa98c4dd5"],
-Cell[6423264, 107904, 315, 8, 70, "Print",ExpressionUUID->"eddf6579-5f24-4f07-8fa5-f36d51127a9a"],
-Cell[6423582, 107914, 317, 8, 70, "Print",ExpressionUUID->"292b1359-a86e-4de5-8be1-253d1e74abd1"],
-Cell[6423902, 107924, 318, 8, 70, "Print",ExpressionUUID->"716665dc-3926-44ef-9bfb-4e67b4025747"],
-Cell[6424223, 107934, 315, 8, 70, "Print",ExpressionUUID->"bb46d126-abb7-49f6-a5fd-dd6c1337a11f"],
-Cell[6424541, 107944, 316, 8, 70, "Print",ExpressionUUID->"9827a5f9-cf54-41f3-910c-d6ad44f4387b"],
-Cell[6424860, 107954, 260, 6, 70, "Print",ExpressionUUID->"f972b106-04c9-40cd-9cc0-d3d16ed7655d"],
-Cell[6425123, 107962, 276, 6, 70, "Print",ExpressionUUID->"ba0e4de4-2888-4db3-8cdc-92d14811fdf0"],
-Cell[6425402, 107970, 281, 6, 70, "Print",ExpressionUUID->"59bc6a4d-2618-4bd9-8e92-69f24d37288c"],
-Cell[6425686, 107978, 169, 3, 70, "Print",ExpressionUUID->"780c3ad7-2228-4a5b-9ce7-003b3719c2db"],
-Cell[6425858, 107983, 263, 5, 70, "Print",ExpressionUUID->"1e6d3d17-2e19-4ceb-86df-4c54962b2ae5"],
-Cell[6426124, 107990, 266, 6, 70, "Print",ExpressionUUID->"dcdf9cbc-a125-43bc-99fe-2774d20f3922"],
-Cell[6426393, 107998, 269, 6, 70, "Print",ExpressionUUID->"5baa476f-0701-4ab5-9183-e4e34a92bf75"],
-Cell[6426665, 108006, 271, 6, 70, "Print",ExpressionUUID->"2770052c-5ae0-4c38-aaa6-3d73156639b4"],
-Cell[6426939, 108014, 252, 6, 70, "Print",ExpressionUUID->"ab67f247-a3b7-4ad5-965a-6b6c44c492d4"],
-Cell[6427194, 108022, 350, 8, 70, "Print",ExpressionUUID->"ea330601-e9e4-4369-908e-a6add2beb7cf"],
-Cell[6427547, 108032, 337, 8, 70, "Print",ExpressionUUID->"bc792d80-7f30-4128-9361-b4d0ca1bfdc0"],
-Cell[6427887, 108042, 360, 7, 70, "Print",ExpressionUUID->"3c74bb87-f573-42d4-bb4d-608a3cef0ae8"],
-Cell[6428250, 108051, 299, 7, 70, "Print",ExpressionUUID->"8c524252-360f-460b-a3ee-7e9cbd262138"],
-Cell[6428552, 108060, 284, 6, 70, "Print",ExpressionUUID->"80bec0aa-aa21-464f-8290-82bc34d93b90"],
-Cell[6428839, 108068, 434, 8, 70, "Print",ExpressionUUID->"b7f7592c-c0ce-449b-9367-5fa0994405fc"],
-Cell[6429276, 108078, 313, 6, 70, "Print",ExpressionUUID->"2ae6edf9-a29e-48d5-b85c-d621b985346d"],
-Cell[6429592, 108086, 167, 3, 70, "Print",ExpressionUUID->"0b0f078d-3243-4a80-84f3-4dfcbc1000ad"],
-Cell[6429762, 108091, 163, 3, 70, "Input",ExpressionUUID->"80a040c6-8d3e-4503-b271-ac6bc5a309c3"],
-Cell[6429928, 108096, 61674, 1180, 70, "Output",ExpressionUUID->"52aac966-11f7-46e3-907f-795035387d37"],
-Cell[6491605, 109278, 82, 0, 70, "Input",ExpressionUUID->"7ad534fc-4297-4023-b0f3-32e649a4781e"],
-Cell[6491690, 109280, 140352, 2941, 70, "Output",ExpressionUUID->"610d28d9-43e4-42b5-9aac-4d55fc4379e9"],
-Cell[6632045, 112223, 79, 0, 70, "Input",ExpressionUUID->"f5c8d7ae-c814-4098-ac13-ee8862cfeac9"],
-Cell[6632127, 112225, 20225, 441, 70, "Output",ExpressionUUID->"97848363-41e6-4369-8e1a-1cdf0d9eb47f"],
-Cell[6652355, 112668, 76, 0, 70, "Input",ExpressionUUID->"030780bc-2649-4214-9984-e0352b8ebcb3"],
-Cell[6652434, 112670, 83882, 1768, 70, "Output",ExpressionUUID->"01dca513-7e83-4f83-97ab-51d2e5b629d3"],
-Cell[6736319, 114440, 79, 0, 70, "Input",ExpressionUUID->"09fd29ce-5b45-4ad4-9cee-4c9999a73ba5"],
-Cell[6736401, 114442, 103289, 1909, 70, "Output",ExpressionUUID->"a4e39df2-882d-4a60-a876-422087bb3c3a"]
+Cell[554, 20, 163, 3, 70, "Title",ExpressionUUID->"3d9cf204-09c9-4de6-af47-21340d5cd5cd"],
+Cell[720, 25, 755, 10, 70, "Text",ExpressionUUID->"4d5ff173-4ef4-44e1-a952-9204e91a7967"],
+Cell[1478, 37, 82, 0, 70, "Section",ExpressionUUID->"e58c745d-41d2-4387-8d3b-0ba2f98de1ac"],
+Cell[1563, 39, 220, 4, 70, "Input",ExpressionUUID->"8f93e334-60fd-45b9-8dff-86d763d7c1f9"],
+Cell[1786, 45, 191, 4, 70, "Output",ExpressionUUID->"50df8f6c-ac16-4ff5-9988-0126ab37a963"],
+Cell[1980, 51, 103, 0, 70, "Section",ExpressionUUID->"71d50e69-14fc-44a3-ab7b-0294a6ff358b"],
+Cell[2086, 53, 1766, 24, 70, "Text",ExpressionUUID->"7ace7fa6-e042-4f13-af79-75dd2502fc1c"],
+Cell[3855, 79, 155, 2, 70, "Input",ExpressionUUID->"ca31de3b-e381-4b87-8a8e-c32917e0e798"],
+Cell[4013, 83, 625, 18, 70, "Print",ExpressionUUID->"de2d2835-8d05-4b9f-a81d-6d5320c08953"],
+Cell[4641, 103, 217, 5, 70, "Print",ExpressionUUID->"89dc17df-238e-4f2d-93e3-3657b9362d3e"],
+Cell[4861, 110, 189, 4, 70, "Print",ExpressionUUID->"068399d7-ea52-495e-9546-a03e029c53eb"],
+Cell[5053, 116, 220, 5, 70, "Print",ExpressionUUID->"80199f29-4910-436e-add1-b2a2102e1a0a"],
+Cell[5276, 123, 251, 5, 70, "Print",ExpressionUUID->"b504bb31-90e5-45c2-aa67-b8cc808bbd50"],
+Cell[5530, 130, 200, 5, 70, "Print",ExpressionUUID->"bc5407ee-1d24-4dbc-bff4-d456b8626c5c"],
+Cell[5733, 137, 220, 5, 70, "Print",ExpressionUUID->"6958d420-1306-4e67-b817-7af772361f26"],
+Cell[5956, 144, 260, 6, 70, "Print",ExpressionUUID->"9a6f57a1-fec7-4e5e-ad6f-b5445ac604c2"],
+Cell[6219, 152, 224, 5, 70, "Print",ExpressionUUID->"fc38e1b1-105f-4830-8eb4-4524b02cdfce"],
+Cell[6446, 159, 249, 5, 70, "Print",ExpressionUUID->"6079ffe0-828f-426e-aba1-21de370b667c"],
+Cell[6698, 166, 314, 8, 70, "Print",ExpressionUUID->"668435ff-5d51-4161-b0a5-d582311890fe"],
+Cell[7015, 176, 330, 8, 70, "Print",ExpressionUUID->"f6f4f163-7e5a-4279-a502-a127092d3997"],
+Cell[7348, 186, 596, 15, 70, "Print",ExpressionUUID->"112f952f-f330-4486-8699-22cd526e2094"],
+Cell[7947, 203, 332, 6, 70, "Print",ExpressionUUID->"e0306bca-a8b3-4ff0-85bb-8222b049824c"],
+Cell[8282, 211, 225, 5, 70, "Print",ExpressionUUID->"bfad81a3-0cc7-4798-a33d-d7031b8f6804"],
+Cell[8510, 218, 201, 5, 70, "Print",ExpressionUUID->"e85c850c-1c91-463f-92a3-eae748306da2"],
+Cell[8714, 225, 256, 5, 70, "Print",ExpressionUUID->"23aab780-bfbc-44d8-9f65-b69ff46eb7d9"],
+Cell[8973, 232, 237, 5, 70, "Print",ExpressionUUID->"65037a00-c983-4cce-b8c3-68cae69b5192"],
+Cell[9213, 239, 219, 5, 70, "Print",ExpressionUUID->"ae59ebdb-ce46-4fff-8a71-fabaec825754"],
+Cell[9435, 246, 197, 5, 70, "Print",ExpressionUUID->"5a50b263-9a3a-4f9f-b8a3-4cd3b69bfabb"],
+Cell[9635, 253, 215, 5, 70, "Print",ExpressionUUID->"6fffce21-d538-41e3-84aa-36bb455e9c0d"],
+Cell[9853, 260, 253, 6, 70, "Print",ExpressionUUID->"d2abce0f-557f-41f9-bbfa-00260a65376d"],
+Cell[10109, 268, 254, 5, 70, "Print",ExpressionUUID->"2870ac4a-a7f7-4ac9-93eb-16ab5e42b463"],
+Cell[10366, 275, 290, 6, 70, "Print",ExpressionUUID->"0dd749ad-84ad-4d65-9dc9-1a24317dd3dd"],
+Cell[10659, 283, 274, 6, 70, "Print",ExpressionUUID->"f7ad91e3-7562-4e3a-afe0-59a53a43bb7f"],
+Cell[10936, 291, 167, 3, 70, "Print",ExpressionUUID->"58d57280-08fe-4a2b-bb06-ebec45028106"],
+Cell[11106, 296, 162, 3, 70, "Input",ExpressionUUID->"5df3fa15-1f42-4785-a5dc-f174fffc1489"],
+Cell[11271, 301, 55911, 1052, 70, "Output",ExpressionUUID->"ee567634-0b5d-4803-ab89-7ec3d00b3a50"],
+Cell[67185, 1355, 82, 0, 70, "Input",ExpressionUUID->"e36642ca-41db-4812-a801-194df1ab1984"],
+Cell[67270, 1357, 1757444, 29314, 70, "Output",ExpressionUUID->"4a64ab6e-165c-4c46-b9f6-8efbd03de8d6"],
+Cell[1824717, 30673, 79, 0, 70, "Input",ExpressionUUID->"548f60c2-38b5-4970-9662-8b573616f4e5"],
+Cell[1824799, 30675, 201294, 3458, 70, "Output",ExpressionUUID->"b3bd6342-8e20-4ae1-955f-1e6ba294c9b8"],
+Cell[2026096, 34135, 80, 0, 70, "Input",ExpressionUUID->"da0b348f-b207-4814-a474-4cc016f15773"],
+Cell[2026179, 34137, 21683, 464, 70, "Output",ExpressionUUID->"aba9c399-c30a-4919-8932-7676ce82afbd"],
+Cell[2047865, 34603, 120, 0, 70, "Section",ExpressionUUID->"6b4e1fcf-a0b0-4116-a037-d653b25e0434"],
+Cell[2047988, 34605, 2097, 29, 70, "Text",ExpressionUUID->"af2f7a53-fa02-4488-8926-24fc8023184d"],
+Cell[2050088, 34636, 155, 2, 70, "Input",ExpressionUUID->"0ba10d76-b2e9-4118-b879-e278924f9634"],
+Cell[2050246, 34640, 243, 5, 70, "Print",ExpressionUUID->"2d7384ee-bd77-4085-9294-8463658ed4fd"],
+Cell[2050492, 34647, 175, 3, 70, "Print",ExpressionUUID->"b9e5a8ba-bd37-477d-bc08-dced5010a750"],
+Cell[2050670, 34652, 262, 6, 70, "Print",ExpressionUUID->"aff107e3-6ec0-466f-9e91-972c4b4b5064"],
+Cell[2050935, 34660, 253, 5, 70, "Print",ExpressionUUID->"6984c4a4-831e-40de-a5b7-071bcdaa7105"],
+Cell[2051191, 34667, 246, 5, 70, "Print",ExpressionUUID->"ad8de0ce-86df-48c6-a341-58fe502a14b9"],
+Cell[2051440, 34674, 222, 5, 70, "Print",ExpressionUUID->"598ec961-2016-4100-949a-6681c7a7dc60"],
+Cell[2051665, 34681, 198, 5, 70, "Print",ExpressionUUID->"e200f245-8a74-4414-b45c-7e2eda69bc00"],
+Cell[2051866, 34688, 203, 5, 70, "Print",ExpressionUUID->"d328097b-a55e-4b29-a474-d8c19689d9dc"],
+Cell[2052072, 34695, 233, 5, 70, "Print",ExpressionUUID->"76ed4ee9-a3cf-473d-a842-6164417ad916"],
+Cell[2052308, 34702, 260, 6, 70, "Print",ExpressionUUID->"c2966f5f-3fc8-4f3d-b03b-832cdfe63b7d"],
+Cell[2052571, 34710, 402, 7, 70, "Print",ExpressionUUID->"db1d5200-1c74-48a7-af66-3d4afbb96f05"],
+Cell[2052976, 34719, 632, 14, 70, "Print",ExpressionUUID->"6aaa496f-2887-4c64-8e79-c9639c08cdec"],
+Cell[2053611, 34735, 615, 12, 70, "Print",ExpressionUUID->"c73ecf1e-41a7-42fe-875d-5a1b497fa76a"],
+Cell[2054229, 34749, 638, 12, 70, "Print",ExpressionUUID->"50492ad7-a601-48ac-b9f2-13c14ca431b3"],
+Cell[2054870, 34763, 653, 14, 70, "Print",ExpressionUUID->"ceb315f1-f374-4968-8f20-af16db4aeced"],
+Cell[2055526, 34779, 650, 14, 70, "Print",ExpressionUUID->"0f9a406a-c6ea-4c19-9ed3-401f4f765c35"],
+Cell[2056179, 34795, 280, 6, 70, "Print",ExpressionUUID->"8f234890-8adb-43eb-b7ea-2ddf8d80a4a9"],
+Cell[2056462, 34803, 285, 6, 70, "Print",ExpressionUUID->"48ac5994-8407-4a1b-845b-e54a9d5bc795"],
+Cell[2056750, 34811, 231, 5, 70, "Print",ExpressionUUID->"189cde1f-5fdb-48b9-8328-adf73c8e725f"],
+Cell[2056984, 34818, 247, 6, 70, "Print",ExpressionUUID->"92995999-8421-4daf-8435-d1a394d8e3e5"],
+Cell[2057234, 34826, 222, 5, 70, "Print",ExpressionUUID->"83025785-3a8a-48c4-aee8-889409c8a5bf"],
+Cell[2057459, 34833, 243, 5, 70, "Print",ExpressionUUID->"3786da26-4bfc-4f13-8724-eb5f772d592a"],
+Cell[2057705, 34840, 235, 5, 70, "Print",ExpressionUUID->"4b1dfed5-5a4c-4e1e-91a0-88e3beb873cf"],
+Cell[2057943, 34847, 594, 15, 70, "Print",ExpressionUUID->"a246927f-3f50-4934-99a3-7f0e1814a380"],
+Cell[2058540, 34864, 301, 6, 70, "Print",ExpressionUUID->"4c579e9f-0f32-45b5-a614-8a2924fc333c"],
+Cell[2058844, 34872, 160, 3, 70, "Print",ExpressionUUID->"592ae45d-6290-4bb6-b739-46ea0d1ed76e"],
+Cell[2059007, 34877, 699, 13, 70, "Print",ExpressionUUID->"9e499544-7787-44ce-9f76-8bcc2b934d48"],
+Cell[2059709, 34892, 700, 13, 70, "Print",ExpressionUUID->"07969088-80ce-424f-9be9-02e642f945df"],
+Cell[2060412, 34907, 699, 13, 70, "Print",ExpressionUUID->"eee19de9-dfae-492d-a1dd-4f41daa4b163"],
+Cell[2061114, 34922, 273, 6, 70, "Print",ExpressionUUID->"74d72537-3474-41b5-b841-7bd4c62a6e91"],
+Cell[2061390, 34930, 237, 5, 70, "Print",ExpressionUUID->"85ab55e7-7087-4fc9-827c-23d56a75580a"],
+Cell[2061630, 34937, 247, 5, 70, "Print",ExpressionUUID->"17546f19-1669-4172-b20c-cbd79cc1d635"],
+Cell[2061880, 34944, 244, 5, 70, "Print",ExpressionUUID->"0709aba9-d3fc-4e57-a25a-38b093ce7116"],
+Cell[2062127, 34951, 220, 5, 70, "Print",ExpressionUUID->"6a037295-1a64-4ee4-9325-62d019d55a66"],
+Cell[2062350, 34958, 363, 7, 70, "Print",ExpressionUUID->"3d271cb1-ae45-409e-80cc-a5d2cbe788b0"],
+Cell[2062716, 34967, 267, 6, 70, "Print",ExpressionUUID->"c6f9760a-90f6-4d08-b76d-e90969653c1c"],
+Cell[2062986, 34975, 167, 3, 70, "Print",ExpressionUUID->"06e702d4-3253-4744-b199-c10c8b0c12aa"],
+Cell[2063156, 34980, 162, 3, 70, "Input",ExpressionUUID->"75851d41-e93c-417f-8a3f-663d43c79a3a"],
+Cell[2063321, 34985, 75113, 1413, 70, "Output",ExpressionUUID->"2d3a9cb8-606b-4745-8e5a-8dd5ba2af3ef"],
+Cell[2138437, 36400, 81, 0, 70, "Input",ExpressionUUID->"a404459a-c5b6-46f1-96f2-225ccc874854"],
+Cell[2138521, 36402, 2065418, 34374, 70, "Output",ExpressionUUID->"1da06b75-3e44-42ea-b312-d74cf56d1d9c"],
+Cell[4203942, 70778, 81, 0, 70, "Input",ExpressionUUID->"eaec5f59-c34e-4034-8911-21451672152b"],
+Cell[4204026, 70780, 1236556, 20799, 70, "Output",ExpressionUUID->"bab039fb-aabd-4060-9e1a-ad199d5daa7a"],
+Cell[5440585, 91581, 78, 0, 70, "Input",ExpressionUUID->"9e709194-1ae6-4b6c-b8a7-c56eddaf2033"],
+Cell[5440666, 91583, 974959, 16155, 70, "Output",ExpressionUUID->"28b4a498-6ef8-4e74-8d2d-c135a4354a25"],
+Cell[6415628, 107740, 174, 3, 70, "Section",ExpressionUUID->"bb7d6dc2-dc77-40b9-88d6-2265b851de1f"],
+Cell[6415805, 107745, 4107, 58, 70, "Text",ExpressionUUID->"a54069c3-0d0c-43bc-afaf-b9cb9f4cd753"],
+Cell[6419915, 107805, 158, 2, 70, "Input",ExpressionUUID->"e89425e9-2b84-4bc0-aca5-7e3d665218ac"],
+Cell[6420076, 107809, 190, 4, 70, "Print",ExpressionUUID->"f6173e4a-eae9-4aba-b30d-764e7e2f3d97"],
+Cell[6420269, 107815, 269, 6, 70, "Print",ExpressionUUID->"e0934b3c-adc9-41cd-a356-3326b4650b8d"],
+Cell[6420541, 107823, 276, 6, 70, "Print",ExpressionUUID->"1b7ebe47-2548-4d97-aae3-4f47f5ebab08"],
+Cell[6420820, 107831, 933, 23, 70, "Print",ExpressionUUID->"397c6243-646f-4057-850d-1c72e8d17515"],
+Cell[6421756, 107856, 283, 6, 70, "Print",ExpressionUUID->"3b4d7e29-4bba-451d-b110-b40c794ed13d"],
+Cell[6422042, 107864, 243, 5, 70, "Print",ExpressionUUID->"2cb65af7-a7ae-4885-a15e-4d820dce3a54"],
+Cell[6422288, 107871, 238, 6, 70, "Print",ExpressionUUID->"6022d44e-594c-4bcc-ad67-840b55fd00eb"],
+Cell[6422529, 107879, 247, 6, 70, "Print",ExpressionUUID->"5327aaf5-3fbc-40aa-8a58-cb15c8569f61"],
+Cell[6422779, 107887, 237, 6, 70, "Print",ExpressionUUID->"3edd6174-5c1a-4c05-b102-f10963f3d6bd"],
+Cell[6423019, 107895, 214, 5, 70, "Print",ExpressionUUID->"a4e06876-d292-4f79-b45d-250e51d8105a"],
+Cell[6423236, 107902, 315, 8, 70, "Print",ExpressionUUID->"92f87a58-20bd-4134-9c02-48df155c103d"],
+Cell[6423554, 107912, 317, 8, 70, "Print",ExpressionUUID->"f572750e-71eb-40c8-be57-60fff8113442"],
+Cell[6423874, 107922, 318, 8, 70, "Print",ExpressionUUID->"ab3c472e-9a5b-45df-8ee4-c100a81c5e72"],
+Cell[6424195, 107932, 315, 8, 70, "Print",ExpressionUUID->"91b3e2b1-920e-41d6-9b7d-5a9de139acf4"],
+Cell[6424513, 107942, 316, 8, 70, "Print",ExpressionUUID->"aaa73fff-d4e5-44d6-b398-f26ee4af6bcc"],
+Cell[6424832, 107952, 260, 6, 70, "Print",ExpressionUUID->"d22b97f6-a2b1-43f6-8bfe-ba4058846d8e"],
+Cell[6425095, 107960, 276, 6, 70, "Print",ExpressionUUID->"d13ddfc0-6e07-4c66-a3a1-595c226aae86"],
+Cell[6425374, 107968, 281, 6, 70, "Print",ExpressionUUID->"c9996d3e-8384-4750-b2eb-ab381d5d23f3"],
+Cell[6425658, 107976, 186, 4, 70, "Print",ExpressionUUID->"642240d0-775b-4294-ab14-6f7ff94b75fd"],
+Cell[6425847, 107982, 263, 5, 70, "Print",ExpressionUUID->"7c07eb49-a784-4706-abc7-9c401d769d53"],
+Cell[6426113, 107989, 266, 6, 70, "Print",ExpressionUUID->"e7213a83-0549-4cc4-b657-f278c7b586b0"],
+Cell[6426382, 107997, 269, 6, 70, "Print",ExpressionUUID->"81cf365d-c130-44cb-8e1f-4e7764e58cf0"],
+Cell[6426654, 108005, 271, 6, 70, "Print",ExpressionUUID->"b51d7ba8-594b-4c37-af45-2360ba0b145e"],
+Cell[6426928, 108013, 252, 6, 70, "Print",ExpressionUUID->"25a9c90c-6edb-47b3-82ce-e9d36b831e84"],
+Cell[6427183, 108021, 350, 8, 70, "Print",ExpressionUUID->"688a2029-c6a8-48f5-b35b-4924859af38c"],
+Cell[6427536, 108031, 337, 8, 70, "Print",ExpressionUUID->"07980236-5840-4156-88cb-89801b6fcb5b"],
+Cell[6427876, 108041, 360, 7, 70, "Print",ExpressionUUID->"7c73ba00-54f4-4a74-86c2-3f908cf6e368"],
+Cell[6428239, 108050, 299, 7, 70, "Print",ExpressionUUID->"5c108715-860f-483f-bd5e-93fd5fb47c35"],
+Cell[6428541, 108059, 284, 6, 70, "Print",ExpressionUUID->"613af3f9-81f1-450f-aa65-f00cedc61f99"],
+Cell[6428828, 108067, 434, 8, 70, "Print",ExpressionUUID->"679f7025-714b-4f96-ab63-d6af616c4c61"],
+Cell[6429265, 108077, 313, 6, 70, "Print",ExpressionUUID->"36c4d773-bafc-4a07-b8f0-5cbde1245da5"],
+Cell[6429581, 108085, 167, 3, 70, "Print",ExpressionUUID->"c6f549fa-eeb8-4c76-bc9e-b25ed7b2f18e"],
+Cell[6429751, 108090, 163, 3, 70, "Input",ExpressionUUID->"b6084bea-3adb-4e6e-8e18-a56d45919b92"],
+Cell[6429917, 108095, 61674, 1180, 70, "Output",ExpressionUUID->"4b116b08-5028-4a34-9f4d-3fef24f684fa"],
+Cell[6491594, 109277, 82, 0, 70, "Input",ExpressionUUID->"ba13f4c2-61b7-4def-99c1-b0c1d8e93003"],
+Cell[6491679, 109279, 140322, 2940, 70, "Output",ExpressionUUID->"e3d93f8d-bead-45b6-98eb-5ea380170365"],
+Cell[6632004, 112221, 79, 0, 70, "Input",ExpressionUUID->"b3435671-9a9d-4d47-ad8a-c0745b7c5fc0"],
+Cell[6632086, 112223, 20199, 439, 70, "Output",ExpressionUUID->"38041fce-3b05-4240-a355-790b53054fa6"],
+Cell[6652288, 112664, 76, 0, 70, "Input",ExpressionUUID->"92568b9a-1177-4d94-b677-569386b0ef2b"],
+Cell[6652367, 112666, 83860, 1768, 70, "Output",ExpressionUUID->"405357b3-dabf-40c1-a198-1dffcff6f3db"],
+Cell[6736230, 114436, 79, 0, 70, "Input",ExpressionUUID->"3f940866-28b0-48f6-b352-496793ed3416"],
+Cell[6736312, 114438, 103270, 1909, 70, "Output",ExpressionUUID->"5ebb29dd-9d41-4a4c-bb3f-7e5bf8ec272a"]
 }
 ]
 *)

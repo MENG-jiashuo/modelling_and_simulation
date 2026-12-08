@@ -63,7 +63,7 @@ figSystem = Graphics[{
     {83, 32.5}, {-1, 1}, 10]},
   PlotRange -> {{-1, 120}, {-6, 57}}, ImageSize -> 1000,
   Epilog -> {lab["Model ladder:  M0 growth only  \[Rule]  M1 + control u  \[Rule]  M2 + predation F = aN  \[Rule]  M3 saturating F = aN/(1 + ahN)  \[Rule]  M4 control strategies compared in M3   (side branches: M1b, M5)", {59, -3.5}, {0, 0}, 10]},
-  PlotLabel -> Style["T12 \[CenterDot] system boundary and the growth, predation and control relations (M3; dN/dt = growth \[Minus] predation \[Minus] removal, dP/dt = gain \[Minus] mortality)", 13, FontFamily -> "Helvetica"]];
+  PlotLabel -> Style["System boundary and the growth, predation and control relations (M3; dN/dt = growth \[Minus] predation \[Minus] removal, dP/dt = gain \[Minus] mortality)", 13, FontFamily -> "Helvetica"]];
 
 
 exportFig["T12_system_diagram", figSystem];

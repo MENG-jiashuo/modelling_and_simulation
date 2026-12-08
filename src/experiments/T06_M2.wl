@@ -120,7 +120,7 @@ trajsM2 = Join[{{solB, 150., Directive[Black, AbsoluteThickness[2]]}},
   {solve2D[rhsB, #, 150., refOpts[]], 150., trajStyle} & /@ otherICs];
 figPhaseM2 = phasePortrait2D[rhsB, {{0, 1.}, {0, 1.2}}, (1 - cB - #) &, deB/alB, trajsM2,
   {{eqB[[1]], "saddle"}, {eqB[[2]], "saddle"}, {eqB[[3]], "stable"}},
-  Row[{"T06: M2 phase plane (c = ", cB, ", \[Alpha] = ", NumberForm[alB, {2, 1}], ", \[Delta] = ", deB, ")"}],
+  Row[{"M2 phase plane (c = ", cB, ", \[Alpha] = ", NumberForm[alB, {2, 1}], ", \[Delta] = ", deB, ")"}],
   {Text[Style["baseline start (N0 = 7000, P0 = 2) \[RightArrow]", 10], {x0B, y0B}, {1.05, 0.4}]}];
 
 (* 物理单位时间序列：基线 P0 = 2 与 P0 = 0（即 M1）；30 年评价窗口加阴影 *)
@@ -131,7 +131,7 @@ figTsM2 = Column[{
      PlotStyle -> {Directive[colN, AbsoluteThickness[1.8]], Directive[colN, Dashed, AbsoluteThickness[1.4]]},
      PlotLegends -> Placed[LineLegend[{"N(t), with predator P0 = 2 (M2)", "N(t), no predator P0 = 0 (= M1)"}, LabelStyle -> 10], {0.62, 0.75}],
      Prolog -> win, PlotRange -> {0, 7600}, FrameLabel -> {None, "wild boar N (head)"}, ImagePadding -> {{60, 12}, {25, 30}},
-     PlotLabel -> "T06: M2 baseline in physical units (grey: 30-yr evaluation window)",
+     PlotLabel -> "M2 baseline in physical units (grey: 30-yr evaluation window)",
      Evaluate[Sequence @@ $plotStyle], ImageSize -> 600],
    Plot[p["r"]/p["a"] solB[[2]][rB t], {t, 0, tMaxYr},
      PlotStyle -> Directive[colP, AbsoluteThickness[1.8]], Prolog -> win, PlotRange -> {0, All}, ImagePadding -> {{60, 12}, {45, 5}},
@@ -146,7 +146,7 @@ figInvM2 = Show[
     Inset[SwatchLegend[{Black, RGBColor[0.85, 0.37, 0.01]}, {"theory \[Alpha] x_b \[Minus] \[Delta]", "measured (log-slope of y)"},
      LabelStyle -> 10], Scaled[{0.97, 0.97}], {Right, Top}]},
   PlotRange -> {{0, 1.4}, {-0.6, 2.6}}, FrameLabel -> {"control intensity c = u/r", "predator invasion rate (per \[Tau])"},
-  PlotLabel -> "T06: predator invasion rate at the predator-free state",
+  PlotLabel -> "Predator invasion rate at the predator-free state",
   Evaluate[Sequence @@ $plotStyle]];
 
 exportFig["T06_M2_phase_portrait", figPhaseM2];

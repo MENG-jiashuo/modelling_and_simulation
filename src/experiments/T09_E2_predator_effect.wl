@@ -143,7 +143,7 @@ panelTsN = Plot[Evaluate[Table[solsA[[i, 1]][t], {i, 3}]], {t, 0, tEnd}, PlotRan
   FrameLabel -> {None, "wild boar N (head)"}, Epilog -> {targetLine[8000], firstMarks},
   FrameTicks -> {{Automatic, Automatic}, {Table[{t, ""}, {t, 0, 30, 5}], Automatic}},
   ImagePadding -> {{70, 15}, {8, 30}}, AspectRatio -> 0.45,
-  PlotLabel -> Style["T09 \[CenterDot] E2: same control u = 0.15 /yr, with and without predators (N0 = 7000)", 13]];
+  PlotLabel -> Style["Same control u = 0.15 /yr, with and without predators (N0 = 7000)", 13]];
 panelTsP = Plot[Evaluate[Table[solsA[[i, 2]][t], {i, 3}]], {t, 0, tEnd}, PlotRange -> {0, 55},
   PlotStyle -> (Directive[#, Thickness[0.005]] & /@ cols), Evaluate[baseOpts],
   FrameLabel -> {"time t (yr)", "predator P (leopards)"}, ImagePadding -> {{70, 15}, {45, 8}}, AspectRatio -> 0.3];
@@ -166,7 +166,7 @@ nStarCurves = {{colM1, Dashed, Line[Table[{u, kEff[u]}, {u, 0, 0.3, 0.01}]]},
   Text[Style["dashed: long-run equilibrium N*", 9, GrayLevel[0.3]], {0.297, 9500}, {1, 0}]};
 figU = Legended[Column[{
     Show[uPanel["Texc", Row[{"time above target ", Subscript["T", "exc"], " (yr)"}], {0, 31}, uHline[{0, 31}]],
-      PlotLabel -> Style["T09 \[CenterDot] E2: increment from predators at the same control rate (30-yr window)", 13], ImagePadding -> {{70, 15}, {8, 30}}],
+      PlotLabel -> Style["Increment from predators at the same control rate (30-yr window)", 13], ImagePadding -> {{70, 15}, {8, 30}}],
     uPanel["H", "removed in 30 yr H (head)", {0, 42000}, uHline[{0, 42000}]],
     uPanel["NT", "N(30) (head)", {0, 10500}, Join[uHline[{0, 10500}], nStarCurves], True]}, Spacings -> 0],
   Placed[PointLegend[cols, {"no predator (= M1)", "M2, P0 = 2", "M3, P0 = 2"}, LegendMarkers -> ({#, 12} & /@ mk), LegendLayout -> "Row"], Below]];
@@ -184,7 +184,7 @@ p0Panel[mod_, lab_, last_] := Module[{rows = Select[tabB, #[[1]]["model"] === mo
     ImagePadding -> {{70, 15}, {If[last, 45, 8], If[last, 8, 30]}}, AspectRatio -> 0.35]];
 figP0 = Legended[Column[{
     Show[p0Panel["M2", "M2 (linear predation), invasion rate 0.85 /yr", False],
-      PlotLabel -> Style["T09 \[CenterDot] E2: effect of the number of arriving predators P0 (u = 0.15 /yr)", 13]],
+      PlotLabel -> Style["Effect of the number of arriving predators P0 (u = 0.15 /yr)", 13]],
     p0Panel["M3", "M3 (Holling II), invasion rate 0.139 /yr", True]}, Spacings -> 0],
   Placed[LineLegend[Directive[#, Thickness[0.004]] & /@ p0Cols, ("P0 = " <> ToString[Round[#]]) & /@ p0List, LegendLayout -> "Row"], Below]];
 

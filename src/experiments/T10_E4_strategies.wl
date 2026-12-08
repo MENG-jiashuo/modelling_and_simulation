@@ -167,7 +167,7 @@ figTrade = Legended[Labeled[GraphicsRow[{
         Row[{"(a) time above ", sub["N", "target"], " = 3500"}], offA1, offA3],
       tradePanel["tailMean", "mean N over years 20\[Dash]30 (head)", {0, 10500}, "(b) boar level late in the window",
         offB1, offB3]}, Spacings -> 15, ImageSize -> 900],
-    Style["T10 \[CenterDot] E4: effect against effort for constant control (curves: u = 0\[Dash]0.48 /yr; dots: u = 0, 0.05, \[Ellipsis], 0.45; labels: u)", 13, FontFamily -> "Helvetica"], Top],
+    Style["Effect against effort for constant control (curves: u = 0\[Dash]0.48 /yr; dots: u = 0, 0.05, \[Ellipsis], 0.45; labels: u)", 13, FontFamily -> "Helvetica"], Top],
   Placed[Row[{LineLegend[{Directive[colM1, Thickness[0.004]], Directive[colM3, Thickness[0.004]]}, {label["M1"], label["M3"]}, LegendLayout -> "Row"],
      Spacer[20], PointLegend[{Black}, {Row[{"circled: current ", sub["u", "0"], " = 0.15 /yr"}]}, LegendMarkers -> {Graphics[{Black, Thickness[0.08], Circle[]}]}]}], Below]];
 
@@ -200,7 +200,7 @@ figU = Legended[Column[{
         Text[Style[Row[{sub["u", "H"], " Hopf"}], 9, colM3], {uH + 0.004, 4}, {-1, 0}],
         Text[Style["predator\nlost (long run)", 9, colM3], {uT3 + 0.004, 22}, {-1, 0}],
         Text[Style[Row[{"current ", sub["u", "0"]}], 9], {u0B + 0.004, 4}, {-1, 0}]}, False, True],
-      PlotLabel -> Style["T10 \[CenterDot] E4: indicators against the constant control rate u", 13]],
+      PlotLabel -> Style["Indicators against the constant control rate u", 13]],
     uPanel["H", "H in 30 yr (head)", {0, 42000}],
     uPanel["tailMean", "N, years 20\[Dash]30 (head)", {0, 10500}, {bandM1, bandM3,
       Text[Style["line: mean; band: min\[Dash]max", 9, GrayLevel[0.3]], {0.47, 9800}, {1, 0}]}],
@@ -226,7 +226,7 @@ tsPanel[idx_, ylab_, yr_, last_, top_, title_: None] := Plot[Evaluate[Table[tsCu
   PlotLabel -> If[title === None, None, Style[title, 13]]];
 figTs = Legended[Column[{
     tsPanel[1, "wild boar N (head)", {0, 10000}, False, True,
-      "T10 \[CenterDot] E4: M3 (P0 = 2) under four constant control rates for 30 years, then control stopped"],
+      "M3 (P0 = 2) under four constant control rates for 30 years, then control stopped"],
     tsPanel[2, "predator P (leopards)", {0, 90}, True, False]}, Spacings -> 0],
   Placed[LineLegend[Directive[#, Thickness[0.004]] & /@ sCols, ("u = " <> uStr[#] <> " /yr") & /@ showU, LegendLayout -> "Row"], Below]];
 

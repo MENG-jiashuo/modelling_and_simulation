@@ -99,7 +99,7 @@ manipT12 = Manipulate[panelT12[u, k, h, p0, tMax],
   {{p0, 2, "arriving leopards P0"}, 0, 10, 1, Appearance -> "Labeled"},
   {{tMax, 30, "window shown (yr)"}, 30, 100, 10, Appearance -> "Labeled"},
   TrackedSymbols :> {u, k, h, p0, tMax}, SaveDefinitions -> True, ContinuousAction -> False,
-  FrameLabel -> {None, None, Style["T12 \[CenterDot] M3 explorer: boar\[Dash]leopard dynamics under constant control (r = 0.5 /yr, a = 0.015, e = 0.01, m = 0.2 /yr, N0 = 7000)", 12, FontFamily -> "Helvetica"], None}];
+  FrameLabel -> {None, None, Style["M3 explorer: boar\[Dash]leopard dynamics under constant control (r = 0.5 /yr, a = 0.015, e = 0.01, m = 0.2 /yr, N0 = 7000)", 12, FontFamily -> "Helvetica"], None}];
 
 (* ================= 3. 核验与预测对照 ================= *)
 (* 3.1 滑块网格：解析分类 = 特征值分类 *)
@@ -166,7 +166,7 @@ snapCol[j_] := {Style[snapHeads[[j]], 12, Bold, FontFamily -> "Helvetica"],
    tsPPlot[snapSols[[j]], ppB, snapU[[j]], snapTMax, ImageSize -> 330],
    phasePlot[snapSols[[j]], ppB, snapU[[j]], snapTMax, ImageSize -> 330]};
 figSnap = Labeled[Grid[Transpose[snapCol /@ Range[3]], Spacings -> {1, 0.6}, Alignment -> Center],
-  {Style["T12 \[CenterDot] three settings of the M3 explorer (K = 10 000, h = 0.02 yr, P0 = 2, N0 = 7000; 60-yr window)", 13, FontFamily -> "Helvetica"],
+  {Style["Three settings of the M3 explorer (K = 10 000, h = 0.02 yr, P0 = 2, N0 = 7000; 60-yr window)", 13, FontFamily -> "Helvetica"],
    Column[{legendT12, Style["Phase plane: black dot = start; filled = stable equilibrium; open = unstable coexistence point (trajectory approaches a limit cycle). The interactive version is in notebook 04, section 4.", 10, FontFamily -> "Helvetica"]}, Alignment -> Center]},
   {Top, Bottom}];
 

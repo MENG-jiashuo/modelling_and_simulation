@@ -178,12 +178,12 @@ figPhaseB = phasePortrait2D[rhsM3c[cB], {{0, 1.}, {0, 1.8}}, nullM3[cB], xStarB,
   Join[{{solB3, 400., Directive[Black, AbsoluteThickness[1.6]]}},
     {solve2D[rhsM3c[cB], #, 400., refOpts[]], 400., trajStyle} & /@ otherICs3],
   {{{0, 0}, "saddle"}, {{1 - cB, 0}, "saddle"}, {{xStarB, infoB["ys"]}, "stable"}},
-  Row[{"T07: M3 phase plane, c = ", cB, " (stable focus, \[Tau] \[Element] [0, 400])"}],
+  Row[{"M3 phase plane, c = ", cB, " (stable focus, \[Tau] \[Element] [0, 400])"}],
   {Text[Style["baseline start \[RightArrow]", 10], {x0B, y0B}, {1.05, 0.2}]}];
 figPhase0 = phasePortrait2D[rhsM3c[0.], {{0, 1.05}, {0, 2.5}}, nullM3[0.], xStarB,
   {{runIn["sol"], 600., trajStyle}, {runOut["sol"], 300., Directive[GrayLevel[0.35], AbsoluteThickness[1]]}},
   {{{0, 0}, "saddle"}, {{1, 0}, "saddle"}, {{xStarB, ys0}, "unstable"}},
-  Row[{"T07: M3 phase plane, c = 0 (unstable focus \[RightArrow] limit cycle)"}],
+  Row[{"M3 phase plane, c = 0 (unstable focus \[RightArrow] limit cycle)"}],
   {Black, AbsoluteThickness[2.2], Line[Through[runOut["sol"][#]] & /@ Range[2500., 2500. + csOut["period"], 0.02]]}];
 
 tMaxYr3 = 300.;
@@ -196,7 +196,7 @@ figTs3 = Column[{
         LabelStyle -> 10], {0.65, 0.85}],
      Prolog -> win, PlotRange -> {0, 10000}, PlotPoints -> 400, FrameLabel -> {None, "wild boar N (head)"},
      ImagePadding -> {{60, 12}, {25, 30}},
-     PlotLabel -> "T07: M3 in physical units, P0 = 2 (grey band: 30-yr evaluation window)",
+     PlotLabel -> "M3 in physical units, P0 = 2 (grey band: 30-yr evaluation window)",
      Evaluate[Sequence @@ $plotStyle], ImageSize -> 640],
    Plot[{p["r"]/p["a"] solB3[[2]][rB t], p["r"]/p["a"] sol0long[[2]][rB t]}, {t, 0, tMaxYr3},
      PlotStyle -> {Directive[colP, AbsoluteThickness[1.6]], Directive[GrayLevel[0.45], AbsoluteThickness[1.1]]},
