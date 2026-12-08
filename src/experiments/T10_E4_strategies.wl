@@ -244,5 +244,7 @@ stratRow[mod_, u_, run_] := Join[{label[mod], u}, fmt /@ (run["met"] /@ metKeys)
 stratHeader = Join[{"arm", "u_per_yr"}, metKeys, {"long_run_state", "long_run_Nstar", "long_run_removal_per_yr"}];
 exportCSV["T10_strategies", stratHeader, Flatten[Table[stratRow[mod, u, named[{mod, u}]], {mod, {"M1", "M3"}}, {u, uNamed}], 1]];
 exportCSV["T10_u_grid", stratHeader, Flatten[Table[stratRow[mod, u, fine[{mod, u}]], {mod, {"M1", "M3"}}, {u, uFine}], 1]];
+(* T14 溯源：停控后 60 年内未反弹的 M3 情形，400 年诊断积分的结果（报告 7.3 节的 68.6 年），原来只打印未存档 *)
+exportCSV["T10_rebound_extended", {"u_per_yr", "N30", "P30", "nondim_distance_to_u0_equilibrium", "rebound_yr_in_400yr_run"}, slowReb];
 exportCSV["T10_matched_budget", {"H_target", "arm", "u_per_yr", "H", "Texc", "N30", "tail_mean_20_30", "P30", "rebound_yr"},
   Map[fmt, budgetRows, {2}]];
