@@ -1052,3 +1052,25 @@ docs/ 中 E5 只规定了"可行参数抽样、固定种子、说明分布来源
   - AI 使用声明；
   - 文件名。
 - **T14**：在 Mathematica 前端重启 kernel，按顺序运行 notebook 01–05；写仓库 README。
+
+## 2026-12-08 · T13：在 Overleaf 报告源文件里完成修改（用户授权直接编辑）
+
+- **预测 / 目标**：只做事实和格式层面的修改，不写新的分析或结论段落；改完后编译无错误、无未定义引用，图 13 和交互快照图能显示。
+- **上传的图**（Overleaf `figures/`，用 "From external URL" 从 GitHub raw 拉取）：`T11_E5_prcc.png`、`T12_manipulate_snapshots.png`。
+- **改动**：
+  - 图 13：换成 `figures/T11_E5_prcc.png`；图注补一句 bootstrap 区间与数据来源（1000 次 M3 运行，u = 0.15，notebook 04 §3b）；正文 PRCC 句加 `\citep{marino2008methodology}`。
+  - 摘要：反弹一句改为 "In the baseline runs of the latter model, …"（T10 显示反弹时间对 u 不单调）。结论和讨论原本已限定在基线两次运行，没改。
+  - 表 1：加 Source 列（N0 = Han et al. 2024；r = Bieber & Ruf 2005 基线与上限、Servanty et al. 2011 下限；其余 sc = scenario）；图注说明缩写；`\tabcolsep` 3.5pt → 2.8pt 以免超宽。
+  - 图 1：移出双栏，宽度 0.8\textwidth（引言后结束 multicols，图后重新开始）。
+  - 参考文献：加入课程仓库（Imperial College London 2026，fourier-space/Modelling-and-Simulation v3.1.0）、Marino et al. 2008、Wolfram Research Mathematica 15.0.1。
+  - 附录 A：仓库链接、交互图云链接、环境（Mathematica 15.0.1、SeedRandom[2026]、params.wl、integrators.wl 按标准公式自写）、notebook 01–05 运行顺序与对应章节表、数字出处说明；交互快照图作为图 15 放在附录（单栏全宽）。参考文献后结束双栏，附录为单栏。
+  - 公式 (14)（干预指标）检查过源文件：两个 `\int_0^T` 都在，之前 PDF 文本提取丢了积分号，不是源文件问题。
+- **结果**：编译 15 页；日志无错误、无 undefined reference/citation、无 Overfull（改动中出现过两处超宽：表 1 4.4pt、附录云链接 57.7pt，已修）；逐页看过图 1、表 1、图 13、附录和图 15。
+- **遗留（用户说"一会儿再说"）**：图内任务 ID 标题（含交互快照图和云页面标题 "T12 ·"）；M5 一节"离混沌的距离"；正文字数约 4100；AI 使用声明；提交文件名。
+- **注意**：Overleaf 搜索替换框是字面匹配（不转义 `\\`、`\n`），多行插入要在编辑器里直接输入。
+
+## 下次从这里开始（2026-12-08 晚）
+
+- **T13 已完成**（见上一条）。
+- **待用户决定**：上面"遗留"的几项建议修改。
+- **T14**：在 Mathematica 前端重启 kernel，按顺序运行 notebook 01–05；写仓库 README；最终溯源检查；Blackboard 提交（目标 12/9 晚）。
