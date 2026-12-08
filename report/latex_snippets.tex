@@ -1,0 +1,96 @@
+% =====================================================================
+% report/latex_snippets.tex
+% Pieces to paste into the report's LaTeX source (the .tex file is not in this repository).
+% The report already loads hyperref, so \url and \href work.
+% Copy the figure files from figures/ into the LaTeX project:
+%   figures/T11_E5_prcc.pdf             (replaces the current Figure 13)
+%   figures/T12_manipulate_snapshots.pdf (new figure: interactive explorer)
+% =====================================================================
+
+
+% ---------------------------------------------------------------------
+% 1. Figure 13 (PRCC): replace the image file only; the caption can stay as it is,
+%    with one added sentence on how it was computed.
+% ---------------------------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{T11_E5_prcc.pdf}
+  \caption{Partial rank correlations between the parameters and target attainment at the
+  baseline culling rate. Bars give 95\% bootstrap intervals (2000 resamples). Computed from
+  the 1000 M3 runs at $u = 0.15\,\mathrm{yr}^{-1}$ (notebook~04, Section~3b).}
+  \label{fig:prcc}
+\end{figure}
+
+% Reference for the PRCC method (add to the reference list):
+%   Marino, S., Hogue, I. B., Ray, C. J. and Kirschner, D. E. (2008). A methodology for
+%   performing global uncertainty and sensitivity analysis in systems biology.
+%   Journal of Theoretical Biology, 254(1), 178--196. doi:10.1016/j.jtbi.2008.04.011.
+% Suggested in-text citation where PRCC is first mentioned: "(Marino et al., 2008)".
+
+
+% ---------------------------------------------------------------------
+% 2. Interactive explorer: snapshot figure with a link.
+%    Replace INTERACTIVE_URL with the Wolfram Cloud link once it is deployed.
+%    Until then, the second sentence of the caption can point to the notebook only.
+% ---------------------------------------------------------------------
+\begin{figure*}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{T12_manipulate_snapshots.pdf}
+  \caption{Snapshots of the interactive M3 explorer at $u = 0.05$, $0.15$ and
+  $0.40\,\mathrm{yr}^{-1}$ (columns): boar $N(t)$, leopards $P(t)$ and the phase plane with
+  both nullclines. The interactive version, with sliders for $u$, $K$, $h$, $P_0$ and the
+  time window, is in notebook~04 (Section~4) and online at
+  \href{INTERACTIVE_URL}{\nolinkurl{INTERACTIVE_URL}}.}
+  \label{fig:interactive}
+\end{figure*}
+
+
+% ---------------------------------------------------------------------
+% 3. Appendix A (replaces the current empty appendix)
+% ---------------------------------------------------------------------
+\section{Reproducibility and Notebook Guide}
+
+\paragraph{Repository.}
+\url{https://github.com/MENG-jiashuo/modelling_and_simulation}
+
+\paragraph{Interactive explorer.}
+\href{INTERACTIVE_URL}{\nolinkurl{INTERACTIVE_URL}} (also notebook~04, Section~4).
+
+\paragraph{Environment.}
+Wolfram Mathematica 15.0.1; random seed 2026 (\texttt{SeedRandom[2026]}).
+All parameter values are set in one file, \texttt{src/params.wl}, with their unit, source
+and range.
+
+\paragraph{Running order.}
+Open the notebooks in \texttt{notebooks/} in the order below and evaluate each one from a
+fresh kernel. Each notebook loads \texttt{src/init.wl} and regenerates its figures
+(\texttt{figures/}) and numerical results (\texttt{results/}).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.62\linewidth}@{}}
+\hline
+Notebook & Contents (report sections) \\
+\hline
+\texttt{01\_M0\_M1\_M1b.nb} & System diagram (Fig.~1); parameters (Table~1); M0/M1 and the
+  transcritical bifurcation (Sec.~6.1); non-dimensionalisation checks (Sec.~4); M1b
+  hysteresis (Sec.~6.3) \\
+\texttt{02\_numerics.nb} & Euler and RK4: convergence order, cost, stability with large
+  steps, the one-year step in M3 (Sec.~5) \\
+\texttt{03\_M2\_M3.nb} & M2 and M3 equilibria, phase portraits, limit cycle; scans in $u$,
+  $K$ and $h$, Hopf points (Sec.~6.1--6.2) \\
+\texttt{04\_interventions\_ensemble.nb} & Predator effect at equal culling (Sec.~7.1);
+  constant-culling strategies, equal removals and rebound (Sec.~7.2--7.3); parameter and
+  initial-condition ensemble and PRCC (Sec.~8); interactive explorer; cross-check of shared
+  numbers \\
+\texttt{05\_M5\_chaos.nb} & Annual map: period doubling, Lyapunov exponent, distance from
+  the parameter ranges (Sec.~6.4) \\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Where the numbers come from.}
+Every number and figure in this report can be traced to a file in \texttt{results/} or
+\texttt{figures/}; the file names carry the task identifier used in the notebooks
+(e.g.\ \texttt{T09\_baseline\_metrics.csv} for Table~2). A cross-check of quantities shared
+between experiments is in \texttt{results/T12\_cross\_check.csv}.

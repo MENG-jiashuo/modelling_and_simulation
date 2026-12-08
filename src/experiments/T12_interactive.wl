@@ -72,16 +72,16 @@ phasePlot[sol_, pp_, u_, tMax_, opts___] := Module[{tg = Subdivide[0., N[tMax], 
     {Black, AbsoluteThickness[1.5], If[stable, {AbsolutePointSize[10], Point[eq]}, {AbsolutePointSize[11], Point[eq], White, AbsolutePointSize[7], Point[eq]}]}},
    PlotRange -> {{0, nmax}, {0, pmax}}, Frame -> True, FrameLabel -> {"boar N (head)", "leopard P"}, BaseStyle -> fontT12,
    AspectRatio -> 0.75, ImageSize -> 380, GridLines -> None, opts]];
-infoT12[sol_, pp_, u_] := Module[{met = mgmtMetrics[sol, pp, tWin, 20.], cls = classM3[pp, u], ev = eigAt[pp, u], ns = nStarOf[pp]},
+infoT12[sol_, pp_, u_] := Module[{metT12 = mgmtMetrics[sol, pp, tWin, 20.], cls = classM3[pp, u], ev = eigAt[pp, u], ns = nStarOf[pp]},
   Grid[{
     {Style["long-run state (T08 conditions):", Bold], Style[classLabel[cls], Bold]},
     {"long-run equilibrium (N, P):", "(" <> numStr[eqOf[pp, u][[1]], 0] <> ", " <> sigStr[eqOf[pp, u][[2]], 3] <> ")"},
     {"eigenvalues there (1/yr):", StringRiffle[sigStr[#, 3] & /@ Chop[ev, 1.*^-12], ",  "]},
     {"coexistence N* = m/(a(e \[Minus] mh)):", If[ns === Infinity, "none (e \[LessEqual] m h)", numStr[ns, 0] <> " head"]},
     {"K(1 \[Minus] u/r) / Hopf K_H(u):", numStr[kEffOf[pp, u], 0] <> " / " <> If[ns === Infinity, "\[Dash]", numStr[kHopfOf[pp, u], 0]] <> " head"},
-    {"first 30 yr: years above 3500, T_exc:", sigStr[met["Texc"], 4] <> " yr"},
-    {"first 30 yr: removal H = \[Integral]uN dt:", numStr[met["H"], 0] <> " head"},
-    {"N(30), P(30):", numStr[met["NT"], 0] <> " head, " <> sigStr[met["PT"], 3]}},
+    {"first 30 yr: years above 3500, T_exc:", sigStr[metT12["Texc"], 4] <> " yr"},
+    {"first 30 yr: removal H = \[Integral]uN dt:", numStr[metT12["H"], 0] <> " head"},
+    {"N(30), P(30):", numStr[metT12["NT"], 0] <> " head, " <> sigStr[metT12["PT"], 3]}},
    Alignment -> {{Right, Left}}, Spacings -> {1, 0.4}, BaseStyle -> fontT12]];
 legendT12 = Row[{LineLegend[{Directive[colN, AbsoluteThickness[2]], Directive[colRef, Dashed], Directive[colTarget, Dotted, AbsoluteThickness[1.5]], Directive[colP, AbsoluteThickness[2]], Directive[colNull, AbsoluteThickness[1.5]], Directive[colNull, Dashed]},
      {"M3 boar N", "same u, no predator", "target N = 3500", "leopard P", "boar nullcline", "leopard nullcline N = N*"}, LegendLayout -> "Row", LabelStyle -> fontT12]}];

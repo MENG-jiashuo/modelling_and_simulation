@@ -169,7 +169,7 @@
 ### 10 结论 Conclusion（约 150 词）——组员自己写
 
 ### 附录（不计字数）
-- **A. 仓库与 notebook 导航**：链接、5 个 notebook 的顺序和各节标题（见本文件第 3.1 节）、运行环境。
+- **A. 仓库与 notebook 导航**：链接、5 个 notebook 的顺序和各节标题（见本文件第 3.1 节）、运行环境。现成的 LaTeX 见 `report/latex_snippets.tex`。
 - **B. 交互图**：`T12_manipulate_snapshots` 加一句说明"交互版在 notebook 04 第 4 节"。
 - **C. 跨实验核对表**：`T12_cross_check.csv`，44 一致、0 不一致、1 排除。
 - **D. 次要图**：正文没放的图（第 3.3 节列出）。
@@ -359,6 +359,15 @@
   - `T11_E5_indicators_by_strategy`（分位数）；
   - `T11_E5_initial_conditions`（N₀ × P₀ 网格，`T11_initial_conditions.csv`）；
   - `T11_E5_sample_size`（样本量稳定性）。
+
+**图 11′ `T11_E5_prcc`：参数敏感性（偏秩相关，报告草稿中的图 13）**
+- 来源：`src/experiments/T11_E5_prcc.wl`；notebook 04 §3b。只读 T11 的 CSV，不重新积分。
+- 计算：
+  - 数据：1000 个样本，M3 组，u = 0.15；输出量是是否达标（第 20–30 年 N ≤ 3500，0/1）；
+  - 秩变换（并列取平均秩），每个参数和输出量分别对其余 5 个参数的秩做线性回归，两组残差的相关系数即 PRCC（Marino et al. 2008）；
+  - bootstrap 2000 次给出 95% 区间；t 检验，自由度 n − 7。
+- 结果（`results/T11_prcc.csv`）：h −0.650，e +0.591，m −0.371，a +0.338，r −0.188，K −0.186；所有 p < 1e-8。
+- 检查：与队友草稿图、Python 独立实现一致到两位小数（`T11_prcc_predictions.csv`）。
 
 **图 12 `T11b_M5_feigenbaum_lyapunov`：M5 的倍周期、混沌与现实参数范围**（核心图 9，支线）
 - 来源：`T11b_M5.wl`；notebook 05。

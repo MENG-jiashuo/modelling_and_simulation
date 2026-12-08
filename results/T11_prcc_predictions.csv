@@ -1,0 +1,4 @@
+"quantity","prediction","result","verdict"
+"PRCC values (2 decimals)","h -0.65, e +0.59, m -0.37, a +0.34, r -0.19, K -0.19 (Python check and draft figure)","h -0.650, e 0.591, m -0.371, a 0.338, r -0.188, K -0.186","matches"
+"95% bootstrap interval half-width about 1.96(1 - rho^2)/sqrt(n); no interval contains 0","0.035 at |rho| = 0.65, 0.06 at |rho| = 0.19","r 0.063, K 0.064, a 0.055, h 0.033, e 0.041, m 0.052; intervals containing 0: 0","matches"
+"signs: a, e positive; h, m, K, r negative","as stated","r -, K -, a +, h -, e +, m -","matches"

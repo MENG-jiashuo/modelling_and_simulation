@@ -1,0 +1,3 @@
+"check","result","detail"
+"data: 1000 samples, M3 arm, u = 0.15; share meeting 3500 equals T11 (48.4%)","PASS","n = 1000, share = 0.484"
+"rank transform: average ranks sum to n(n+1)/2 for every column (ties in the 0/1 outcome handled)","PASS","6 parameters + outcome"
