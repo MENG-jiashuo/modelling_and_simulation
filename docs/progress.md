@@ -1074,3 +1074,17 @@ docs/ 中 E5 只规定了"可行参数抽样、固定种子、说明分布来源
 - **T13 已完成**（见上一条）。
 - **待用户决定**：上面"遗留"的几项建议修改。
 - **T14**：在 Mathematica 前端重启 kernel，按顺序运行 notebook 01–05；写仓库 README；最终溯源检查；Blackboard 提交（目标 12/9 晚）。
+
+## 2026-12-08 · T13 补充：审阅"建议改"逐项处理（用户逐项确认）
+
+- **图内任务 ID 标题**：10 个 `src/experiments/*.wl` 里 31 个图标题去掉 "T09 · E2:" 一类前缀（Print 行不动），重建 notebook 01–05 和全部图（提交 0238193，数字不变）；云端交互页重新部署。Overleaf `figures/` 里 14 张旧图删除后从 GitHub raw 重新导入（用户同意"删旧传新"），共 40 张 PNG，逐一核对存在。
+- **M5"离混沌的距离"**：在 "within the stable fixed-point range." 后加一句（用户同意原文）：倍周期需 μ ≥ 3（r ≥ 1.10 /yr），混沌 μ ≈ 3.57（r ≈ 1.27 /yr），约为参数范围上限的 2.5 倍。数字出自 `results/T11b_M5_distance_to_chaos.csv`（r = 1.0986、1.2726；上限 0.5）。
+- **字数**：按用户要求不动（图注、附录不计；上限非硬性）。
+- **AI 使用声明**：按用户口述内容起草，放在文末新附录 `\section{Use of Generative AI}`，源文件上方有 `% DRAFT` 注释，等用户修改定稿。
+- **文件名**：目标 `DESE71019_Meng_Shao_WildBoar.pdf`。Overleaf 菜单里 "Rename" 为灰色（当前账号不是项目所有者），未改；需项目所有者改名，或下载 PDF 后在本地改名。
+- **排版**：加 M5 一句后第 10 页出现 Overfull \vbox 13.0pt（全宽图 T10_E4_tradeoff）；把该图宽度 0.88 → 0.82\textwidth，重新编译：15 页，无错误、无 Overfull、无 undefined，只剩若干 Underfull \hbox（参考文献和附录长链接，不影响版面）。
+
+## 下次从这里开始（2026-12-08 晚，更新）
+
+- **T13 及审阅建议已处理完**；待用户：改定 AI 使用声明（删掉 `% DRAFT` 注释行）；PDF 文件名（所有者改项目名，或本地改名）；确认课程 AI 使用规定；撤销之前贴出的 GitHub token。
+- **T14**：写仓库 README；在 Mathematica 前端重启 kernel 按顺序运行 notebook 01–05；最终溯源检查；Blackboard 提交（目标 12/9 晚）。
