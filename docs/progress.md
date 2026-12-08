@@ -1012,3 +1012,43 @@ docs/ 中 E5 只规定了"可行参数抽样、固定种子、说明分布来源
 **报告相关**：
 - `report/latex_snippets.tex`：图 13 的替换代码、交互快照图（带链接占位符）、附录 A 全文。报告的 .tex 源文件不在仓库里，需要粘贴进去。
 - 已核对：PRCC 方法的文献 Marino et al. (2008)，J. Theor. Biol. 254(1):178–196（Crossref）。
+
+## 2026-12-08 · 交互图发布到 Wolfram Cloud（经用户同意）
+
+- **链接**：https://www.wolframcloud.com/obj/jialeshao24/boar-leopard-M3-explorer
+- **发布方式**：
+  - 脚本 `src/tools/deploy_manipulate.wl` 把 notebook 04 第 4 节的同一个 `manipT12` 用 CloudDeploy 发布；
+  - 上方加了一段说明：基线参数、滑块范围、仓库链接；
+  - 权限是 Public（所有人可以 Read、Interact，不能修改）。
+- **测试**：
+  - 在内置浏览器里，未登录状态下打开，页面正常；
+  - 把 u 从 0.15 拖到 0.03，面板在云端重算，显示极限环和不稳定平衡点，与 notebook 一致。
+- **说明**：
+  - 重复运行脚本会覆盖同一对象，链接不变；
+  - 删除用 `DeleteObject[CloudObject["boar-leopard-M3-explorer"]]`；
+  - 链接中的 `jialeshao24` 是 Wolfram 账号的用户名。
+- **报告**：`report/latex_snippets.tex` 里的占位符已替换成这个链接（交互快照图的图注和附录 A）。
+
+## 下次从这里开始（2026-12-08）
+
+- **已完成**：
+  - T01–T12、T08b、T11b；
+  - PRCC 补进仓库（notebook 04 §3b）；
+  - 交互图已发布到云端；
+  - 附录 A、图 13、交互快照图的 LaTeX 已写好（`report/latex_snippets.tex`）。
+- **待队友在报告源文件里做**：
+  - 粘贴 `latex_snippets.tex`；
+  - 把图 13 换成 `figures/T11_E5_prcc.pdf`；
+  - 加入交互快照图；
+  - 摘要和结论里"控制率翻倍、停控后反弹更早"一句加上"仅这两次运行"的限定（T10：反弹时间对 u 不单调，u = 0.15 的 68.6 年是特例）。
+- **审阅里"建议改"的部分还没处理**：
+  - 图 1 太小；
+  - 图内还有任务 ID 标题；
+  - 表 1 缺来源列；
+  - 参考文献缺课程仓库和 Mathematica；
+  - M5 一节可补"离混沌的距离"；
+  - 公式 (14) 的积分号要检查；
+  - 字数；
+  - AI 使用声明；
+  - 文件名。
+- **T14**：在 Mathematica 前端重启 kernel，按顺序运行 notebook 01–05；写仓库 README。
