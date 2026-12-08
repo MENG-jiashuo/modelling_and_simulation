@@ -1088,3 +1088,11 @@ docs/ 中 E5 只规定了"可行参数抽样、固定种子、说明分布来源
 
 - **T13 及审阅建议已处理完**；待用户：PDF 文件名（所有者改项目名，或本地改名）；确认课程 AI 使用规定；撤销之前贴出的 GitHub token。
 - **T14**：写仓库 README；在 Mathematica 前端重启 kernel 按顺序运行 notebook 01–05；最终溯源检查；Blackboard 提交（目标 12/9 晚）。
+
+## 2026-12-08 · T14（进行中）：仓库 README
+
+- **目标**：根目录 README 面向老师，写清问题、模型、运行顺序、文件导航、数字出处、参数来源、局限（CLAUDE.md §11、experiments.md §4）。英文，与报告一致。
+- **内容**：问题；M0–M5 方程表；只读 / 全量重跑两种用法；notebook 01–05 与 `src/experiments/` 脚本、报告章节的对照表；命令行运行与脚本间依赖（T10 读 T09，PRCC 读 T11，cross-check 读前面各任务）；目录说明；`*_checks.csv` / `*_predictions.csv` 约定；参数来源（N₀ = 新华每日电讯 Han et al. 2024，r = Bieber & Ruf 2005 / Servanty et al. 2011，其余 scenario）；局限；Danby、课程仓库、Mathematica 引用。
+- **核对**：README 中所有文件名均存在；表 2 = `T09_baseline_metrics.csv`（M1/M2/M3 的 T_exc、H、N(30) 与报告一致）；图 13 = `T11_E5_prcc.png`；M5 数字取自 `T11b_M5_distance_to_chaos.csv`（1.0986、1.2726，约为上限 0.5 的 2.5 倍）；运行时间取自本日志（T05 约 153 s，T11 ensemble 64 s）；交互图最慢更新 199 ms。
+- **未写入**：作者学号（公开仓库，不放个人信息）；管理结论（报告由组员负责）。
+- **T14 剩余**：用户在 Mathematica 前端重启 kernel，按顺序运行 notebook 01–05；最终溯源检查；Blackboard 提交。
