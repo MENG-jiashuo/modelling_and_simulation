@@ -1126,3 +1126,10 @@ docs/ 中 E5 只规定了"可行参数抽样、固定种子、说明分布来源
 - **引用**：9 条参考文献全部被引用，无缺失；无悬空 \ref；含 Danby (1997)、课程仓库、Mathematica。
 - **链接**：仓库、云端交互页、课程仓库、新华网原文 4 个链接均返回 HTTP 200。
 - **T14 剩余**：Blackboard 提交（用户操作）；PDF 文件名需在本地改为 DESE71019_Meng_Shao_WildBoar.pdf（Overleaf 改名需项目所有者）。
+
+## 2026-12-08 · T14 补充：notebook 01–05 发布到 Wolfram Cloud（用户要求）
+
+- **做法**：新脚本 `src/tools/deploy_notebooks.wl`，把 `notebooks/` 里的 5 个 .nb 原样（含已保存输出，不重新计算）发布到 `CloudObject["DESE71019/<名字>.nb"]`，Permissions -> "Public"（所有人 Read + Interact，只有所有者可写）。
+- **检查**：5 个链接 curl 均 HTTP 200；在浏览器里未登录打开 notebook 04：标题、正文、21 张图、表格和 Manipulate（滑块与图）都能显示。云端副本只供阅读，重新运行需要仓库里的 `src/`。
+- **报告**：Overleaf 附录 A 表格中 5 个 notebook 名改为指向云端副本的链接，Running order 段末加一句说明（只读、含输出、无需登录）。重新编译 15 页，无错误、无 Overfull、无 undefined。
+- **README**：加入 5 个云端链接和部署脚本说明。
